@@ -6,7 +6,7 @@ import { SourceBlocked, SourceBusy, SourceError } from "@stackwatch/core/sync/so
 import type { SourceKey } from "@stackwatch/core/sync/sourceKey";
 import { type Fill, feePrice, type ImportedTrade } from "@stackwatch/core/trades/trade";
 import { loadedTo } from "@stackwatch/core/trades/tradeHistory";
-import { attempt } from "./attempt.ts";
+import { attempt, bySource } from "./attempt.ts";
 import { accountsOf, type Exchange, feedsOf, type History, type Page } from "./exchange.ts";
 import { BROKE, type SyncLog } from "./log.ts";
 import type { Market, MarketSource } from "./prices.ts";
@@ -122,7 +122,8 @@ export const historyUseCases = ({
     let [more, read, skipped, steps] = [true, 0, 0, 0];
     try {
       while (more && steps < most.steps && read < (most.rows ?? Infinity)) {
-        const page = await next(cursor, now);
+        const at = cursor;
+        const page = await bySource(exchange.id, () => next(at, now));
         // Nothing to ask for costs no write.
         if (page.cursor !== cursor || page.rows.length > 0 || from?.busySince)
           await keep(page.rows, page);
@@ -154,9 +155,9 @@ export const historyUseCases = ({
    * time.
    */
   async function checkKey(exchange: Exchange, now: number) {
-    if (!exchange.key) return;
     try {
-      await keys.put({ source: exchange.id, checkedAt: now, ...(await exchange.key()) });
+      const key = await bySource(exchange.id, async () => exchange.key?.());
+      if (key) await keys.put({ source: exchange.id, checkedAt: now, ...key });
     } catch (error) {
       const reason = error instanceof SourceError ? error.message : error;
       console.error("The check of the API key failed:", reason);

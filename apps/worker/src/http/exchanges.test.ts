@@ -157,6 +157,34 @@ it.each<[string, Partial<Exchange>, string[]]>([
   expect(log).not.toContain("secret");
 });
 
+it.each<[string, Partial<Exchange>, string | null]>([
+  ["the trades", { trades: badNumber }, "Something broke on the server"],
+  [
+    "the interest",
+    { interest: [{ protocol: "Savings", earn: false, daily: true, history: badNumber }] },
+    "Something broke on the server",
+  ],
+  ["the moves", { moves: badNumber }, "Deposits and withdrawals: Something broke on the server"],
+  // It goes beside the histories: only the log tells.
+  ["the key", { key: badNumber }, null],
+])(
+  "a bug in %s is told in the status, and the log does not quote the exchange",
+  async (_, bug, told) => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    bybitAnswers(wallets);
+    const ask = withBybit(fakeExchange([["USDT", "50"]], bug));
+    expect(await sync(ask)).toBe(200);
+    expect(await errors(ask)).toEqual([
+      ["bybit", null],
+      ["fake", told],
+      ["prices", null],
+    ]);
+    const log = logged.mock.calls.flat().join("\n");
+    expect(log).toContain("fake broke: Error\n    at ");
+    expect(log).not.toContain("secret");
+  },
+);
+
 it("an exchange that tells no contracts does not stop another that does, and is asked again", async () => {
   vi.spyOn(console, "error").mockImplementation(() => undefined);
   bybitAnswers({ defillama: { coins: {} } });
