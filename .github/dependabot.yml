@@ -1,0 +1,30 @@
+# New versions once a week, as pull requests. Dependabot waits 3 days after a
+# release by itself, like minimumReleaseAge in pnpm-workspace.yaml.
+# Not covered, update by hand: .node-version, packageManager in package.json,
+# gitleaks in workflows/verify.yml.
+version: 2
+updates:
+  # Every package: the root has the only lockfile and the catalog of versions.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    versioning-strategy: increase
+    commit-message:
+      prefix: chore
+      include: scope
+    # A major version comes in a pull request of its own.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions:
+        patterns: ["*"]
