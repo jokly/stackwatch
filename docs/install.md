@@ -8,7 +8,27 @@ From nothing to a dashboard of your own, on your computer and then on Cloudflare
 4. [Deploy](#deploy)
 5. [On a phone](#on-a-phone) and [in Claude Code](#in-claude-code)
 
+Rather not type it all? [An AI agent](#with-an-ai-agent) can do these steps with you.
+
 Later: [update](#update), [change a key](#change-a-key), [disconnect an exchange](#disconnect-an-exchange).
+
+## With an AI agent
+
+An agent that runs commands on your computer, such as Claude Code, can go through this page for you. The accounts, the payment method, the keys and the logins stay yours. Give it this:
+
+```text
+Install stackwatch for me from https://github.com/jokly/stackwatch: clone it, do "Try it" of README.md without the demo, then follow docs/install.md from "What you need", step by step and in its order.
+
+- First ask what I want to connect: Bybit, wallets, both or neither.
+- Never ask for a key in this chat, and never open or print apps/worker/.dev.vars. Make it with the commands of the guide, tell me which lines to fill in, and wait.
+- Accounts, payments, keys and logins are mine: tell me what to open, and wait.
+- Before you create anything in Cloudflare, show me the account you are logged in to, and wait for my yes.
+- Do not deploy until all three Access applications are there and I have looked at them.
+- Right after the deploy do the check of step 6. If the address is not closed, take the Worker down at once, as that step says, and tell me.
+- If a command fails or answers something the guide does not expect, stop and show me. Do not look for a way around.
+```
+
+Read what it is about to run, as you would with any agent: it works in your Cloudflare account.
 
 ## What you need
 
