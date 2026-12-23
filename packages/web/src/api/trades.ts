@@ -25,6 +25,12 @@ export type TradeFilter = Pick<TradesQuery, "asset" | "side"> & {
 const timesOf = (day: string | undefined) =>
   day === undefined || day < "1970-01-02" ? undefined : calendarTimes(day);
 
+/** "From" later than "To": the server refuses such days. The same day in both is that day whole. */
+export function isBackwards({ from, to }: TradeFilter): boolean {
+  const [first, last] = [timesOf(from), timesOf(to)];
+  return first !== undefined && last !== undefined && first.from >= last.to;
+}
+
 /** The days become their midnights here: the server does not know the time zone. */
 const paramsOf = ({ from, to, ...filter }: TradeFilter) => ({
   ...filter,
