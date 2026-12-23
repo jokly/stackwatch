@@ -91,6 +91,8 @@ It takes a Cloudflare account and, for what you want to connect, a read-only key
 
 **[The installation, step by step](docs/install.md)**. The order matters. It also tells how to put the app on a phone, connect Claude Code, update and change a key.
 
+Prefer to have it done? [Give the steps to an AI agent](docs/install.md#with-an-ai-agent): the accounts, the keys and the logins stay with you.
+
 ## How it works
 
 ```mermaid
