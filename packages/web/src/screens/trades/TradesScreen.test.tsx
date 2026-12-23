@@ -92,6 +92,30 @@ it("takes the days of the address whole, and the fees of all their trades", asyn
   expect(router.state.location.search).toEqual({ asset: "BTC" });
 });
 
+it("says that the dates are backwards and asks for nothing with them", async () => {
+  // A request with the dates would be an error: the answers have none for it.
+  const router = open("/assets/trades?asset=BTC&from=2026-12-16&to=2026-12-15", {
+    ...SCREEN,
+    "trades?asset=BTC": page([trade(1)]),
+  });
+  expect(await screen.findByText("The start date is later than the end date")).toBeTruthy();
+  expect(screen.queryByText("Could not load the trades")).toBeNull();
+  expect(screen.queryByRole("table", { name: "Trades" })).toBeNull();
+  expect(screen.queryByText("Fees paid")).toBeNull();
+
+  await userEvent.click(screen.getByRole("button", { name: "Show all dates" }));
+  expect(await rows()).toHaveLength(1);
+  expect(router.state.location.search).toEqual({ asset: "BTC" });
+});
+
+it("one day in both dates is that day whole", async () => {
+  open("/assets/trades?from=2026-12-15&to=2026-12-15", {
+    ...SCREEN,
+    "trades?from=1797292800000&to=1797379200000": page([trade(1)]),
+  });
+  expect(await rows()).toHaveLength(1);
+});
+
 const at = (day: number, hour: number) => Date.UTC(2026, 11, day, hour);
 
 it("one heading a day, also where a page ends inside one", async () => {

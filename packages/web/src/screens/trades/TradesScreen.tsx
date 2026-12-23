@@ -2,6 +2,7 @@ import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import {
+  isBackwards,
   tradedAssetsQuery,
   tradeFeesQuery,
   type TradeFilter,
@@ -36,9 +37,14 @@ const SIDES = [
 export function TradesScreen() {
   const filter = route.useSearch();
   const navigate = route.useNavigate();
-  const trades = useInfiniteQuery(tradesQuery(filter));
+  const backwards = isBackwards(filter);
+  const trades = useInfiniteQuery({ ...tradesQuery(filter), enabled: !backwards });
+  const loading = trades.isPending && !backwards;
   // A reward has no fee: not even a zero.
-  const fees = useQuery({ ...tradeFeesQuery(filter), enabled: filter.side !== "reward" });
+  const fees = useQuery({
+    ...tradeFeesQuery(filter),
+    enabled: !backwards && filter.side !== "reward",
+  });
 
   /** In place of the old one: "Back" leaves the screen and does not go through every choice. */
   const choose = (change: TradeFilter) =>
@@ -55,6 +61,17 @@ export function TradesScreen() {
       {/* About the list: without one its own error says enough. */}
       {trades.data && <HistoryNotice />}
       <Section title="History" actions={<Filters filter={filter} onChoose={choose} />}>
+        {backwards && (
+          <Notice
+            tone="warn"
+            title="The start date is later than the end date"
+            action={
+              <Button size="sm" onClick={() => choose({ from: undefined, to: undefined })}>
+                Show all dates
+              </Button>
+            }
+          />
+        )}
         {trades.isError && !trades.isFetchNextPageError && (
           <Failed retrying={trades.isFetching} onRetry={() => void trades.refetch()}>
             {trades.error.message}
@@ -100,9 +117,7 @@ export function TradesScreen() {
             </Stat>
           </div>
         )}
-        {(trades.isPending || shown.length > 0) && (
-          <TradeTable trades={shown} loading={trades.isPending} />
-        )}
+        {(loading || shown.length > 0) && <TradeTable trades={shown} loading={loading} />}
         {trades.isFetchNextPageError ? (
           <Failed retrying={trades.isFetching} onRetry={() => void trades.fetchNextPage()}>
             {trades.error.message}
@@ -119,7 +134,7 @@ export function TradesScreen() {
           )
         )}
       </Section>
-      <Moves asset={filter.asset} ready={trades.data !== undefined || trades.isError} />
+      <Moves asset={filter.asset} ready={!loading} />
     </>
   );
 }
