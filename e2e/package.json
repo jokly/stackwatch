@@ -1,0 +1,19 @@
+{
+  "name": "@stackwatch/e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "PLAYWRIGHT_SKIP_BROWSER_GC=1 playwright install --only-shell chromium && playwright test",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@stackwatch/worker": "workspace:*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "catalog:",
+    "@cloudflare/test-server": "catalog:",
+    "@cloudflare/workers-types": "catalog:",
+    "@playwright/test": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

@@ -1,0 +1,948 @@
+{
+  "links": {
+    "self": "https://api.zerion.io/v1/wallets/0xabcdef0123456789abcdef0123456789abcdef01/positions/"
+  },
+  "data": [
+    {
+      "type": "positions",
+      "id": "position-1",
+      "attributes": {
+        "parent": null,
+        "protocol": null,
+        "pool_address": null,
+        "group_id": null,
+        "name": "Asset",
+        "position_type": "wallet",
+        "quantity": {
+          "int": "0",
+          "decimals": 6,
+          "float": 100.0,
+          "numeric": "100"
+        },
+        "value": 100.0,
+        "price": 1.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "icon": {
+            "url": "https://cdn.zerion.io/usdc.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "arbitrum",
+              "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "decimals": 6
+            },
+            {
+              "chain_id": "base",
+              "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "decimals": 6
+            },
+            {
+              "chain_id": "ethereum",
+              "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "decimals": 6
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 101
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/ethereum"
+          },
+          "data": {
+            "type": "chains",
+            "id": "ethereum"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-2",
+      "attributes": {
+        "parent": null,
+        "protocol": null,
+        "pool_address": null,
+        "group_id": null,
+        "name": "Asset",
+        "position_type": "wallet",
+        "quantity": {
+          "int": "0",
+          "decimals": 6,
+          "float": 50.5,
+          "numeric": "50.5"
+        },
+        "value": 50.5,
+        "price": 1.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "icon": {
+            "url": "https://cdn.zerion.io/usdc.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "arbitrum",
+              "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "decimals": 6
+            },
+            {
+              "chain_id": "base",
+              "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "decimals": 6
+            },
+            {
+              "chain_id": "ethereum",
+              "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "decimals": 6
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 102
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-3",
+      "attributes": {
+        "parent": null,
+        "protocol": null,
+        "pool_address": null,
+        "group_id": null,
+        "name": "Asset",
+        "position_type": "wallet",
+        "quantity": {
+          "int": "0",
+          "decimals": 18,
+          "float": 0.1,
+          "numeric": "0.1"
+        },
+        "value": 300.0,
+        "price": 3000.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "Ethereum",
+          "symbol": "ETH",
+          "icon": {
+            "url": "https://cdn.zerion.io/eth.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "arbitrum",
+              "address": null,
+              "decimals": 18
+            },
+            {
+              "chain_id": "base",
+              "address": null,
+              "decimals": 18
+            },
+            {
+              "chain_id": "ethereum",
+              "address": null,
+              "decimals": 18
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 103
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/ethereum"
+          },
+          "data": {
+            "type": "chains",
+            "id": "ethereum"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-4",
+      "attributes": {
+        "parent": null,
+        "protocol": null,
+        "pool_address": null,
+        "group_id": null,
+        "name": "Asset",
+        "position_type": "wallet",
+        "quantity": {
+          "int": "0",
+          "decimals": 18,
+          "float": 0.2,
+          "numeric": "0.2"
+        },
+        "value": 600.0,
+        "price": 3000.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "Ethereum",
+          "symbol": "ETH",
+          "icon": {
+            "url": "https://cdn.zerion.io/eth.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "arbitrum",
+              "address": null,
+              "decimals": 18
+            },
+            {
+              "chain_id": "base",
+              "address": null,
+              "decimals": 18
+            },
+            {
+              "chain_id": "ethereum",
+              "address": null,
+              "decimals": 18
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 104
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-5",
+      "attributes": {
+        "parent": null,
+        "protocol": null,
+        "pool_address": null,
+        "group_id": null,
+        "name": "Asset",
+        "position_type": "wallet",
+        "quantity": {
+          "int": "0",
+          "decimals": 18,
+          "float": 90.0,
+          "numeric": "90"
+        },
+        "value": 99.0,
+        "price": 1.1,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "Savings USDS",
+          "symbol": "sUSDS",
+          "icon": {
+            "url": "https://cdn.zerion.io/susds.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "base",
+              "address": "0x5875eee11cf8398102fdad704c9e96607675467a",
+              "decimals": 18
+            },
+            {
+              "chain_id": "ethereum",
+              "address": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+              "decimals": 18
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 105
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/ethereum"
+          },
+          "data": {
+            "type": "chains",
+            "id": "ethereum"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-6",
+      "attributes": {
+        "parent": null,
+        "protocol": "Superform",
+        "pool_address": null,
+        "group_id": "0000000000000000000000000000000000000000000000000000000000000006",
+        "name": "Deposit",
+        "position_type": "deposit",
+        "quantity": {
+          "int": "0",
+          "decimals": 6,
+          "float": 1000.0,
+          "numeric": "1000"
+        },
+        "value": 1000.0,
+        "price": 1.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "icon": {
+            "url": "https://cdn.zerion.io/usdc.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "arbitrum",
+              "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "decimals": 6
+            },
+            {
+              "chain_id": "base",
+              "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "decimals": 6
+            },
+            {
+              "chain_id": "ethereum",
+              "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "decimals": 6
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 106,
+        "application_metadata": {
+          "name": "Superform",
+          "icon": {
+            "url": "https://cdn.zerion.io/app.png"
+          },
+          "url": "https://example.com"
+        },
+        "receipt": {
+          "fungible_info": {
+            "name": "Share",
+            "symbol": "SHARE",
+            "icon": null,
+            "flags": {
+              "verified": true
+            },
+            "implementations": [
+              {
+                "chain_id": "base",
+                "address": "0x5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f",
+                "decimals": 6
+              }
+            ]
+          }
+        }
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-7",
+      "attributes": {
+        "parent": null,
+        "protocol": "Superform",
+        "pool_address": null,
+        "group_id": "0000000000000000000000000000000000000000000000000000000000000007",
+        "name": "Deposit",
+        "position_type": "deposit",
+        "quantity": {
+          "int": "0",
+          "decimals": 6,
+          "float": 250.0,
+          "numeric": "250"
+        },
+        "value": 250.0,
+        "price": 1.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "icon": {
+            "url": "https://cdn.zerion.io/usdc.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "arbitrum",
+              "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "decimals": 6
+            },
+            {
+              "chain_id": "base",
+              "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "decimals": 6
+            },
+            {
+              "chain_id": "ethereum",
+              "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "decimals": 6
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 107,
+        "application_metadata": {
+          "name": "Superform",
+          "icon": {
+            "url": "https://cdn.zerion.io/app.png"
+          },
+          "url": "https://example.com"
+        }
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/ethereum"
+          },
+          "data": {
+            "type": "chains",
+            "id": "ethereum"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-8",
+      "attributes": {
+        "parent": null,
+        "protocol": null,
+        "pool_address": null,
+        "group_id": null,
+        "name": "Asset",
+        "position_type": "wallet",
+        "quantity": {
+          "int": "0",
+          "decimals": 6,
+          "float": 980.0,
+          "numeric": "980"
+        },
+        "value": 1000.0,
+        "price": 1.02,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "SuperUSDC",
+          "symbol": "superUSDC",
+          "icon": {
+            "url": "https://cdn.zerion.io/superusdc.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "base",
+              "address": "0x5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f5f",
+              "decimals": 6
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 108
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-9",
+      "attributes": {
+        "parent": null,
+        "protocol": null,
+        "pool_address": null,
+        "group_id": null,
+        "name": "Asset",
+        "position_type": "wallet",
+        "quantity": {
+          "int": "0",
+          "decimals": 18,
+          "float": 70.0,
+          "numeric": "70"
+        },
+        "value": 70.0,
+        "price": 1.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "Aave Ethereum DAI",
+          "symbol": "aEthDAI",
+          "icon": {
+            "url": "https://cdn.zerion.io/aethdai.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "ethereum",
+              "address": "0xa7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7",
+              "decimals": 18
+            }
+          ]
+        },
+        "flags": {
+          "displayable": false,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 109
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/ethereum"
+          },
+          "data": {
+            "type": "chains",
+            "id": "ethereum"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-10",
+      "attributes": {
+        "parent": null,
+        "protocol": "Morpho",
+        "pool_address": null,
+        "group_id": "000000000000000000000000000000000000000000000000000000000000000a",
+        "name": "Deposit",
+        "position_type": "deposit",
+        "quantity": {
+          "int": "0",
+          "decimals": 8,
+          "float": 0.01,
+          "numeric": "0.01"
+        },
+        "value": 1000.0,
+        "price": 100000.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "Coinbase Wrapped BTC",
+          "symbol": "cbBTC",
+          "icon": {
+            "url": "https://cdn.zerion.io/cbbtc.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "base",
+              "address": "0xb7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+              "decimals": 8
+            },
+            {
+              "chain_id": "ethereum",
+              "address": "0xb7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7",
+              "decimals": 8
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 110,
+        "application_metadata": {
+          "name": "Morpho",
+          "icon": {
+            "url": "https://cdn.zerion.io/app.png"
+          },
+          "url": "https://example.com"
+        }
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-11",
+      "attributes": {
+        "parent": null,
+        "protocol": "Morpho",
+        "pool_address": null,
+        "group_id": "000000000000000000000000000000000000000000000000000000000000000b",
+        "name": "Loan",
+        "position_type": "loan",
+        "quantity": {
+          "int": "0",
+          "decimals": 6,
+          "float": 200.0,
+          "numeric": "200"
+        },
+        "value": 200.0,
+        "price": 1.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "icon": {
+            "url": "https://cdn.zerion.io/usdc.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "arbitrum",
+              "address": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "decimals": 6
+            },
+            {
+              "chain_id": "base",
+              "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+              "decimals": 6
+            },
+            {
+              "chain_id": "ethereum",
+              "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+              "decimals": 6
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 111,
+        "application_metadata": {
+          "name": "Morpho",
+          "icon": {
+            "url": "https://cdn.zerion.io/app.png"
+          },
+          "url": "https://example.com"
+        }
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-12",
+      "attributes": {
+        "parent": null,
+        "protocol": "Merkl",
+        "pool_address": null,
+        "group_id": "000000000000000000000000000000000000000000000000000000000000000c",
+        "name": "Reward",
+        "position_type": "reward",
+        "quantity": {
+          "int": "0",
+          "decimals": 18,
+          "float": 10.0,
+          "numeric": "10"
+        },
+        "value": 15.0,
+        "price": 1.5,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "Morpho Token",
+          "symbol": "MORPHO",
+          "icon": {
+            "url": "https://cdn.zerion.io/morpho.png"
+          },
+          "flags": {
+            "verified": true
+          },
+          "implementations": [
+            {
+              "chain_id": "base",
+              "address": "0xbabababababababababababababababababababa",
+              "decimals": 18
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 112,
+        "application_metadata": {
+          "name": "Merkl",
+          "icon": {
+            "url": "https://cdn.zerion.io/app.png"
+          },
+          "url": "https://example.com"
+        }
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-13",
+      "attributes": {
+        "parent": null,
+        "protocol": null,
+        "pool_address": null,
+        "group_id": null,
+        "name": "Asset",
+        "position_type": "wallet",
+        "quantity": {
+          "int": "0",
+          "decimals": 6,
+          "float": 7.0,
+          "numeric": "7"
+        },
+        "value": 7.0,
+        "price": 1.0,
+        "changes": {
+          "absolute_1d": 0.01,
+          "percent_1d": 0.02
+        },
+        "fungible_info": {
+          "name": "USD Coin",
+          "symbol": "USDC",
+          "icon": {
+            "url": "https://cdn.zerion.io/usdc.png"
+          },
+          "flags": {
+            "verified": false
+          },
+          "implementations": [
+            {
+              "chain_id": "base",
+              "address": "0xbad0000000000000000000000000000000000bad",
+              "decimals": 6
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 113
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "positions",
+      "id": "position-14",
+      "attributes": {
+        "parent": null,
+        "protocol": null,
+        "pool_address": null,
+        "group_id": null,
+        "name": "Asset",
+        "position_type": "wallet",
+        "quantity": {
+          "int": "0",
+          "decimals": 18,
+          "float": 5000.0,
+          "numeric": "5000"
+        },
+        "value": null,
+        "price": null,
+        "changes": null,
+        "fungible_info": {
+          "name": "Visit example.com to claim",
+          "symbol": "CLAIM",
+          "icon": {
+            "url": "https://cdn.zerion.io/claim.png"
+          },
+          "flags": {
+            "verified": false
+          },
+          "implementations": [
+            {
+              "chain_id": "base",
+              "address": "0xe3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3",
+              "decimals": 18
+            }
+          ]
+        },
+        "flags": {
+          "displayable": true,
+          "is_trash": false
+        },
+        "updated_at": "2026-12-16T10:00:00Z",
+        "updated_at_block": 114
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    }
+  ]
+}

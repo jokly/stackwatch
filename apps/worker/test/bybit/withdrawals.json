@@ -1,0 +1,29 @@
+{
+  "retCode": 0,
+  "retMsg": "success",
+  "result": {
+    "rows": [
+      {
+        "coin": "USDT",
+        "chain": "TRX",
+        "amount": "1.2345",
+        "txID": "<txID>",
+        "status": "success",
+        "toAddress": "<toAddress>",
+        "tag": "",
+        "withdrawFee": "1.2345",
+        "createTime": "1700000000000",
+        "updateTime": "1700000060000",
+        "withdrawId": "<withdrawId>",
+        "withdrawType": 0,
+        "tax": "0",
+        "taxRate": "0",
+        "taxType": "",
+        "expectedBroadcastAt": "0"
+      }
+    ],
+    "nextPageCursor": "<cursor>"
+  },
+  "retExtInfo": {},
+  "time": 1797571397118
+}

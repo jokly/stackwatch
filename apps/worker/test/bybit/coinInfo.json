@@ -1,0 +1,98 @@
+{
+  "BOGUS": {
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+      "rows": [
+        {
+          "name": "BOGUS",
+          "coin": "BOGUS",
+          "remainAmount": "-1",
+          "chains": [
+            {
+              "chainType": "Ethereum ",
+              "confirmation": "6",
+              "withdrawFee": "10",
+              "depositMin": "1",
+              "withdrawMin": "20",
+              "chain": "ETH",
+              "chainDeposit": "0",
+              "chainWithdraw": "1",
+              "minAccuracy": "8",
+              "withdrawPercentageFee": "0",
+              "contractAddress": "0xB0B0b0b0B0B0b0b0B0B0b0b0B0B0b0b0B0B0b0b0",
+              "safeConfirmNumber": "64",
+              "withdrawMax": "-1"
+            }
+          ]
+        }
+      ]
+    },
+    "retExtInfo": {},
+    "time": 1797575073948
+  },
+  "ECHOX": {
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+      "rows": [
+        {
+          "name": "ECHOX",
+          "coin": "ECHOX",
+          "remainAmount": "-1",
+          "chains": [
+            {
+              "chainType": "Ethereum",
+              "confirmation": "6",
+              "withdrawFee": "50",
+              "depositMin": "0.000001",
+              "withdrawMin": "50",
+              "chain": "ETH",
+              "chainDeposit": "0",
+              "chainWithdraw": "0",
+              "minAccuracy": "8",
+              "withdrawPercentageFee": "0",
+              "contractAddress": "0xecececececececececececececececececececec",
+              "safeConfirmNumber": "64",
+              "withdrawMax": "-1"
+            }
+          ]
+        }
+      ]
+    },
+    "retExtInfo": {},
+    "time": 1797575076764
+  },
+  "ELMAK": {
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+      "rows": [
+        {
+          "name": "ELMAK",
+          "coin": "ELMAK",
+          "remainAmount": "-1",
+          "chains": [
+            {
+              "chainType": "Solana",
+              "confirmation": "200",
+              "withdrawFee": "1907.68795929",
+              "depositMin": "5",
+              "withdrawMin": "8000",
+              "chain": "SOL",
+              "chainDeposit": "0",
+              "chainWithdraw": "1",
+              "minAccuracy": "8",
+              "withdrawPercentageFee": "0",
+              "contractAddress": "ELMAK111111111111111111111111111111111111111",
+              "safeConfirmNumber": "200",
+              "withdrawMax": "-1"
+            }
+          ]
+        }
+      ]
+    },
+    "retExtInfo": {},
+    "time": 1797575078654
+  }
+}

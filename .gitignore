@@ -1,0 +1,25 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Notes and rules of one's own. No slash at the end: in a worktree they are links (orca.yaml)
+docs/plans
+CLAUDE.local.md
+
+# Cloudflare: build output, generated types, local D1
+.cloudflare/
+.wrangler/
+
+# Secrets
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+# End-to-end tests: what a failed one leaves
+e2e/test-results/
+
+# scripts/verify: each step's output of the last run
+.verify/

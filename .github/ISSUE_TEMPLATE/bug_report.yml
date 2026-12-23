@@ -1,0 +1,41 @@
+name: Bug
+description: Something is broken, or a number is wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public. Send no real data:** no addresses, transactions, amounts, API keys, tokens or answers of an exchange. Replace them with made-up ones. Screenshots of `pnpm demo` only.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For a wrong number, describe it with made-up amounts that show the same mistake.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it
+      description: Does it happen in `pnpm demo` too?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit
+      description: What `git rev-parse --short HEAD` prints
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: The browser, or what "Settings" says about the source, without your data
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send it
+      options:
+        - label: There is no real data in this issue or its screenshots
+          required: true

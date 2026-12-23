@@ -1,0 +1,56 @@
+# Runs the code of strangers: only read access, no secrets, nothing from the
+# pull request's title or branch in a command, every action pinned to a commit.
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push stops the run of the same pull request; on main every run finishes.
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Empty on main.
+      BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Before anything of the pull request runs. Its commits, or on main the whole history.
+      - name: Look for secrets
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  $archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          commits="${BASE:+$BASE..}HEAD"
+          git rev-list --count "$commits" # fails on a bad range, where gitleaks finds "no leaks"
+          "$RUNNER_TEMP/gitleaks" git --verbose --redact --no-banner --log-opts="--diff-merges=first-parent $commits"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - name: Install
+        run: |
+          npm install --global "$(node -p 'require("./package.json").packageManager')"
+          pnpm install --frozen-lockfile
+          pnpm --filter @stackwatch/e2e exec playwright install-deps chromium
+
+      - name: Verify
+        run: VERIFY_BASE=$BASE scripts/verify --all

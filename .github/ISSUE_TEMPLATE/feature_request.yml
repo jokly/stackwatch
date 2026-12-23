@@ -1,0 +1,27 @@
+name: Idea
+description: A new exchange, chain or screen, or something that could be better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public. Send no real data:** no addresses, transactions, amounts, API keys, tokens or answers of an exchange. Screenshots of `pnpm demo` only.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing?
+      description: What you want to do, and what you do now instead
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: For an exchange or a chain, a link to its documentation
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Your part
+      options:
+        - label: I would like to write it myself
+        - label: For an exchange, I have an account there and can try it

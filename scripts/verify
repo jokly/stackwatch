@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+# The gate before a commit: format, types and lint of the whole repo, the debt
+# list (scripts/debt/debt.ts), the tests the change reaches, and the build with
+# the e2e suite when the app's code changed. Prints one line per step and the
+# output of failed steps only; every step runs even after one fails. Each step's
+# whole output stays in .verify/<step>.log after the run, also when the run was
+# stopped. Bash 3.2 (the macOS one): no mapfile, no `${a[@]}` of an empty array
+# without a guard.
+#
+#   scripts/verify            what changed against HEAD, or against main from a branch
+#   scripts/verify --no-e2e   the same without e2e (the pre-commit hook)
+#   scripts/verify --all      every test and e2e, whatever changed
+#   VERIFY_BASE=<ref>         compare against <ref> instead
+set -u
+
+self=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+
+e2e=1
+all=0
+for arg in "$@"; do
+  case "$arg" in
+    --no-e2e) e2e=0 ;;
+    --all) all=1 ;;
+    *)
+      echo "verify: unknown option $arg" >&2
+      exit 2
+      ;;
+  esac
+done
+
+# Node from .node-version: an agent's shell often has another one.
+want=$(tr -d '[:space:]' <.node-version)
+have=$(node -p 'process.versions.node' 2>/dev/null || echo none)
+if [ "$have" != "$want" ]; then
+  if [ -n "${VERIFY_NODE_SWITCHED:-}" ] || ! command -v fnm >/dev/null; then
+    echo "verify: needs Node $want, have $have. Install it: fnm install $want" >&2
+    exit 1
+  fi
+  VERIFY_NODE_SWITCHED=1 exec fnm exec --using="$want" "$self" "$@"
+fi
+
+# What changed: against HEAD on main; from a branch, everything since it left main.
+base=${VERIFY_BASE:-}
+if [ -z "$base" ]; then
+  branch=$(git symbolic-ref --short -q HEAD || true)
+  if [ "$branch" != "main" ] && git rev-parse -q --verify main >/dev/null; then
+    base=$(git merge-base main HEAD)
+  else
+    base=HEAD
+  fi
+fi
+if ! git rev-parse -q --verify "$base^{commit}" >/dev/null; then
+  echo "verify: no commit $base to compare against" >&2
+  exit 2
+fi
+
+# --no-renames: a rename is a deletion too, and the old path's importers break.
+changed=()
+deleted=0
+while IFS= read -r file; do
+  [ -z "$file" ] && continue
+  if [ -e "$file" ]; then changed+=("$file"); else deleted=1; fi
+done < <({
+  git diff --name-only --no-renames "$base"
+  git ls-files --others --exclude-standard
+} | sort -u)
+
+# Files of one kind among the changed ones.
+pick() {
+  local pattern=$1 file
+  for file in ${changed[@]+"${changed[@]}"}; do
+    if [[ "$file" =~ $pattern ]]; then echo "$file"; fi
+  done
+}
+
+# Changes the import graph does not show: the whole test suite runs.
+everything='(^|/)(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|tsconfig[^/]*\.json|vitest\.config\.ts|\.node-version)$|^packages/[^/]+/test/|^scripts/verify$'
+# What the Worker is made of. Its tests call it through the runtime, not by an
+# import, so `vitest related` misses them: all of them run. The dashboard is the
+# one package the Worker's code does not import.
+worker='^(apps|packages)/'
+not_worker='^packages/web/|\.md$'
+# The app as the e2e suite runs it; unit tests and docs do not count.
+app='^(apps|packages|e2e)/|^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.node-version)$'
+not_app='^(apps|packages)/[^/]+/test/|\.test\.tsx?$|/vitest\.config\.ts$|\.md$'
+
+# Removed at the start, not at the end: a stopped run still shows how far it got.
+out="$root/.verify"
+mkdir -p "$out"
+rm -f "$out"/*.log
+failed=0
+
+# step <name> <command...>: runs it, prints one line, and the output on failure.
+step() {
+  local name=$1
+  shift
+  if "$@" >"$out/$name.log" 2>&1; then
+    echo "verify: $name ok"
+  else
+    echo "verify: $name FAIL"
+    tail -n 200 "$out/$name.log"
+    failed=1
+    return 1
+  fi
+}
+skip() { echo "verify: $1 skipped ($2)"; }
+
+# The packages and scripts/: both, so one's errors do not hide the other's.
+typecheck() {
+  local status=0
+  pnpm -r --parallel typecheck || status=1
+  pnpm exec tsc -p scripts || status=1
+  return $status
+}
+
+export NO_COLOR=1 FORCE_COLOR=0
+
+step format pnpm exec oxfmt --check
+# Before lint: it writes the Worker's types, which a fresh checkout does not have and lint needs.
+step typecheck typecheck
+step lint pnpm exec oxlint --type-aware --deny-warnings
+step debt node scripts/debt/debt.ts --base "$base"
+
+# Several agents share the machine: a few workers each.
+vitest=(--reporter=agent --silent=passed-only --maxWorkers=4)
+if [ $all -eq 1 ] || [ $deleted -eq 1 ] || [ -n "$(pick "$everything")" ]; then
+  step tests pnpm exec vitest run "${vitest[@]}"
+else
+  # Not only code: a recorded answer is a JSON file a test imports.
+  sources=()
+  while IFS= read -r f; do [ -n "$f" ] && sources+=("$f"); done < <(pick '^(apps|packages|scripts)/' | grep -v '\.md$')
+  # Every test of the Worker depends on its setup file: naming it runs them all.
+  if [ -n "$(pick "$worker" | grep -Ev "$not_worker")" ]; then sources+=(apps/worker/test/setup.ts); fi
+  if [ ${#sources[@]} -gt 0 ]; then
+    step tests pnpm exec vitest related --run --passWithNoTests "${vitest[@]}" "${sources[@]}"
+  else
+    skip tests "no source changed"
+  fi
+fi
+
+if [ $all -eq 1 ] || [ $deleted -eq 1 ] || [ -n "$(pick "$app" | grep -Ev "$not_app")" ]; then
+  if ! step build pnpm build; then
+    skip e2e "the build failed"
+  elif [ $e2e -eq 0 ]; then
+    skip e2e "--no-e2e"
+  else
+    step e2e pnpm --filter @stackwatch/e2e test:e2e
+  fi
+else
+  skip build "the app's code did not change"
+  skip e2e "the app's code did not change"
+fi
+
+exit $failed

@@ -1,0 +1,5 @@
+{
+  // No DOM, Node or Workers types: both sides run this code.
+  "extends": "../../tsconfig.base.json",
+  "include": ["src"]
+}

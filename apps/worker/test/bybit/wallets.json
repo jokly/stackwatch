@@ -1,0 +1,102 @@
+{
+  "unified": {
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+      "list": [
+        {
+          "totalEquity": "5600",
+          "accountIMRate": "0",
+          "totalMarginBalance": "5600",
+          "accountType": "UNIFIED",
+          "totalWalletBalance": "5600",
+          "coin": [
+            {
+              "bonus": "0",
+              "accruedInterest": "0",
+              "equity": "1.5",
+              "usdValue": "6000",
+              "spotHedgingQty": "0",
+              "unrealisedPnl": "0",
+              "collateralSwitch": true,
+              "borrowAmount": "0.0",
+              "walletBalance": "1.5",
+              "cumRealisedPnl": "0",
+              "locked": "0",
+              "marginCollateral": true,
+              "coin": "ETH",
+              "spotBorrow": "0"
+            },
+            {
+              "bonus": "0",
+              "accruedInterest": "0",
+              "equity": "-400",
+              "usdValue": "-400",
+              "spotHedgingQty": "0",
+              "unrealisedPnl": "0",
+              "collateralSwitch": true,
+              "borrowAmount": "500",
+              "walletBalance": "100",
+              "cumRealisedPnl": "0",
+              "locked": "0",
+              "marginCollateral": true,
+              "coin": "USDC",
+              "spotBorrow": "500"
+            },
+            {
+              "bonus": "0",
+              "accruedInterest": "0",
+              "equity": "0",
+              "usdValue": "",
+              "spotHedgingQty": "0",
+              "unrealisedPnl": "0",
+              "collateralSwitch": true,
+              "borrowAmount": "0.0",
+              "walletBalance": "0",
+              "cumRealisedPnl": "0",
+              "locked": "0",
+              "marginCollateral": true,
+              "coin": "BTC",
+              "spotBorrow": "0"
+            }
+          ]
+        }
+      ]
+    },
+    "retExtInfo": {},
+    "time": 1797332400000
+  },
+  "funding": {
+    "retCode": 0,
+    "retMsg": "success",
+    "result": {
+      "memberId": "1",
+      "accountType": "FUND",
+      "balance": [
+        { "coin": "USDT", "transferBalance": "300", "walletBalance": "300", "bonus": "" },
+        { "coin": "SOL", "transferBalance": "20", "walletBalance": "20", "bonus": "" },
+        { "coin": "ETH", "transferBalance": "0.5", "walletBalance": "0.5", "bonus": "" },
+        { "coin": "GIFT", "transferBalance": "7", "walletBalance": "7", "bonus": "" },
+        { "coin": "ADA", "transferBalance": "0", "walletBalance": "0", "bonus": "" }
+      ]
+    },
+    "retExtInfo": {},
+    "time": 1797332400000
+  },
+  "tickers": {
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+      "category": "spot",
+      "list": [
+        { "symbol": "ETHUSDT", "lastPrice": "4100", "usdIndexPrice": "4000" },
+        { "symbol": "MNTUSDT", "lastPrice": "50", "usdIndexPrice": "50" },
+        { "symbol": "GIFTUSDT", "lastPrice": "", "usdIndexPrice": "" },
+        { "symbol": "SOLBTC", "lastPrice": "0.002", "usdIndexPrice": "" },
+        { "symbol": "SOLUSDT", "lastPrice": "105", "usdIndexPrice": "105" }
+      ]
+    },
+    "retExtInfo": {},
+    "time": 1797332400000
+  }
+}

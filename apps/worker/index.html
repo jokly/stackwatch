@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <!-- --color-canvas: the browser paints its own bars with it. -->
+    <meta name="theme-color" content="#1a130f" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%238de0f4' stroke-width='3' stroke-linecap='round'><circle cx='14' cy='14' r='14' fill='%231a130f' stroke='none'/><path d='M14 5A9 9 0 1 1 6.6 19.2M14 14L9.9 16.9'/></svg>"
+    />
+    <!-- Installed on a phone: docs/agents/cloudflare.md. Without its cookie the manifest would be
+         the login page of Cloudflare Access. -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="/public/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="stackwatch" />
+    <!-- Light text on a dark bar, also on a phone with the light theme. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <!-- What iOS shows while it opens the installed app: the splash below, drawn by
+         e2e/startup-image.ts, for an upright 402×874 screen at 3×: iPhone 17, also the 17 Pro and 16 Pro. -->
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)"
+      href="/public/startup-iphone-17.png"
+    />
+    <!-- The splash, shown until the script runs: everything it needs is in this page. -->
+    <style>
+      .splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #1a130f;
+      }
+    </style>
+    <title>stackwatch</title>
+  </head>
+  <body>
+    <!-- React replaces the splash with its first screen. The dial of assets/icon.svg. -->
+    <div id="root">
+      <div class="splash" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="90 90 332 332"
+          width="96"
+          height="96"
+          fill="none"
+          stroke-width="32"
+          stroke-linecap="round"
+        >
+          <circle cx="256" cy="256" r="150" stroke="#463b34" />
+          <path stroke="#8de0f4" d="M256 106A150 150 0 1 1 133.1 342M256 256L177.4 311.1" />
+        </svg>
+      </div>
+    </div>
+    <script type="module">
+      import "@stackwatch/web/main";
+    </script>
+  </body>
+</html>

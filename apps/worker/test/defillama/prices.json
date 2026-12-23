@@ -1,0 +1,18 @@
+{
+  "coins": {
+    "ethereum:0xB0B0b0b0B0B0b0b0B0B0b0b0B0B0b0b0B0B0b0b0": {
+      "decimals": 18,
+      "symbol": "BOGUS",
+      "price": 0.0001,
+      "timestamp": 1797566872,
+      "confidence": 0.99
+    },
+    "solana:ELMAK111111111111111111111111111111111111111": {
+      "decimals": 9,
+      "symbol": "ELMAK",
+      "price": 0.0002,
+      "timestamp": 1797574963,
+      "confidence": 0.99
+    }
+  }
+}

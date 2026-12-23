@@ -1,0 +1,43 @@
+{
+  "retCode": 0,
+  "retMsg": "",
+  "result": {
+    "id": "10000001",
+    "note": "stackwatch",
+    "apiKey": "test-key",
+    "readOnly": 1,
+    "secret": "",
+    "permissions": {
+      "ContractTrade": [],
+      "Spot": ["SpotTrade"],
+      "Wallet": ["AccountTransfer"],
+      "Options": [],
+      "Derivatives": [],
+      "CopyTrading": [],
+      "BlockTrade": [],
+      "Exchange": ["ExchangeHistory"],
+      "NFT": [],
+      "Affiliate": [],
+      "Earn": []
+    },
+    "ips": ["*"],
+    "type": 1,
+    "deadlineDay": 89,
+    "expiredAt": "2027-03-15T10:00:00Z",
+    "createdAt": "2026-12-15T10:00:00Z",
+    "unified": 0,
+    "uta": 1,
+    "userID": 1,
+    "inviterID": 0,
+    "vipLevel": "No VIP",
+    "mktMakerLevel": "0",
+    "affiliateID": 0,
+    "rsaPublicKey": "",
+    "isMaster": true,
+    "parentUid": "0",
+    "kycLevel": "LEVEL_1",
+    "kycRegion": ""
+  },
+  "retExtInfo": {},
+  "time": 1797422400000
+}

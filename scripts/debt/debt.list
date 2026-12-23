@@ -1,0 +1,4 @@
+# Old violations the checks still allow: "rule count file". This list only
+# shrinks. Fixed one, or renamed a listed file? node scripts/debt/debt.ts --update
+# Never add a line to get past the check: fix the code instead.
+

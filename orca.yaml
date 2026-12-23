@@ -1,0 +1,14 @@
+# Only for those who work in Orca (https://github.com/stablyai/orca): it runs `setup` in every new
+# worktree, and the agent starts after it. The keys in .dev.vars and one's own notes are not in git:
+# the worktree gets links to the main checkout's. A link to keys that are not there yet works once
+# they are.
+scripts:
+  setup: |
+    fnm install
+    fnm exec --using=.node-version pnpm install --frozen-lockfile
+    main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+    if [ -d "$main/docs/plans" ] && [ ! -e docs/plans ]; then ln -s "$main/docs/plans" docs/plans; fi
+    if [ -f "$main/CLAUDE.local.md" ] && [ ! -e CLAUDE.local.md ]; then ln -s "$main/CLAUDE.local.md" CLAUDE.local.md; fi
+    vars=apps/worker/.dev.vars
+    if [ "$main" != "$PWD" ] && [ ! -e $vars ] && [ ! -L $vars ]; then ln -s "$main/$vars" $vars; fi
+setupAgentStartupPolicy: wait-for-setup

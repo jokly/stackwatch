@@ -1,0 +1,25 @@
+{
+  "retCode": 0,
+  "retMsg": "success",
+  "result": {
+    "rows": [
+      {
+        "id": "<id>",
+        "amount": "1.2345",
+        "type": 1,
+        "coin": "USDT",
+        "address": "<address>",
+        "status": 2,
+        "createdTime": "1700000000",
+        "txID": "",
+        "fromMemberId": "<memberId>",
+        "taxDepositRecordsId": "0",
+        "taxStatus": 0,
+        "complianceStatus": 0
+      }
+    ],
+    "nextPageCursor": "<cursor>"
+  },
+  "retExtInfo": {},
+  "time": 1797571391698
+}

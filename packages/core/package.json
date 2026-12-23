@@ -1,0 +1,17 @@
+{
+  "name": "@stackwatch/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "bignumber.js": "catalog:"
+  },
+  "devDependencies": {
+    "vitest": "catalog:"
+  }
+}

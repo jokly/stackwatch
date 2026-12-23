@@ -1,0 +1,14 @@
+{
+  // What Node runs: these scripts and every tool's config in the repo.
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": [
+    "**/*.ts",
+    "../*.config.ts",
+    "../*/*/vitest.config.ts",
+    "../apps/worker/vite.config.ts",
+    "../apps/worker/drizzle.config.ts"
+  ]
+}

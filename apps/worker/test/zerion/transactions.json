@@ -1,0 +1,2304 @@
+{
+  "links": {
+    "self": "https://api.zerion.io/v1/wallets/0xabcdef0123456789abcdef0123456789abcdef01/transactions/?currency=usd&filter%5Basset_types%5D=fungible&filter%5Bchain_ids%5D=base%2Cethereum&filter%5Btrash%5D=only_non_trash&page%5Bafter%5D=TEST&page%5Bsize%5D=100",
+    "next": "https://api.zerion.io/v1/wallets/0xabcdef0123456789abcdef0123456789abcdef01/transactions/?currency=usd&filter%5Basset_types%5D=fungible&filter%5Bchain_ids%5D=base%2Cethereum&filter%5Btrash%5D=only_non_trash&page%5Bafter%5D=TEST&page%5Bsize%5D=100"
+  },
+  "data": [
+    {
+      "type": "transactions",
+      "id": "00000000000000000000000000000001",
+      "attributes": {
+        "address": "0xabcdef0123456789abcdef0123456789abcdef01",
+        "operation_type": "deposit",
+        "hash": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "mined_at_block": 105,
+        "transaction_index": 11,
+        "mined_at": "2026-12-16T15:00:00Z",
+        "sent_from": "0xabcdef0123456789abcdef0123456789abcdef01",
+        "sent_to": "0x2b08a911f48de25a7e305d910afb5597abe8ea7b",
+        "status": "confirmed",
+        "nonce": 1,
+        "fee": {
+          "fungible_info": {
+            "id": "eth",
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "icon": {
+              "url": "https://cdn.zerion.io/eth.png"
+            },
+            "flags": {
+              "verified": true
+            },
+            "implementations": [
+              {
+                "chain_id": "abstract",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "arbitrum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "astar-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "aurora",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "base",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "blast",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "bob",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "cyber",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ethereum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ink",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "katana",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "linea",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "lisk",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "manta-pacific",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "megaeth",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "mode",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "morph",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "optimism",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polygon-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polynomial",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "rari",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "redstone",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "robinhood",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "scroll",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "soneium",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "swellchain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "taiko",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "unichain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "wonder",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "world",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zero",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zkcandy",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zklink-nova",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zksync-era",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zora",
+                "address": "",
+                "decimals": 18
+              }
+            ]
+          },
+          "quantity": {
+            "int": "1000000000000",
+            "decimals": 18,
+            "float": 1e-6,
+            "numeric": "0.000001"
+          },
+          "price": 3000,
+          "value": 0.003
+        },
+        "transfers": [
+          {
+            "fungible_info": {
+              "id": "7a064241-1eca-42da-a026-9e2ff45b9f89",
+              "name": "Steakhouse Prime USDC",
+              "symbol": "steakUSDC",
+              "icon": null,
+              "flags": {
+                "verified": false
+              },
+              "implementations": [
+                {
+                  "chain_id": "base",
+                  "address": "0xbeef0e0834849acc03f0089f01f4f1eeb06873c9",
+                  "decimals": 18
+                }
+              ]
+            },
+            "direction": "in",
+            "quantity": {
+              "int": "950123456789012345678",
+              "decimals": 18,
+              "float": 950.1234567890124,
+              "numeric": "950.123456789012345678"
+            },
+            "value": null,
+            "price": null,
+            "sender": "0x0000000000000000000000000000000000000000",
+            "recipient": "0xabcdef0123456789abcdef0123456789abcdef01",
+            "act_id": "0"
+          },
+          {
+            "fungible_info": {
+              "id": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "name": "USDC",
+              "symbol": "USDC",
+              "icon": {
+                "url": "https://cdn.zerion.io/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.png"
+              },
+              "flags": {
+                "verified": true
+              },
+              "implementations": [
+                {
+                  "chain_id": "0g",
+                  "address": "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "abstract",
+                  "address": "0x84a71ccd554cc1b02749b35d22f684cc8ec987e1",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ape",
+                  "address": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "arbitrum",
+                  "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "arc",
+                  "address": "0x3600000000000000000000000000000000000000",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "aurora",
+                  "address": "0xb12bfca5a55806aaf64e99521918a4bf0fc40802",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "avalanche",
+                  "address": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "base",
+                  "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "berachain",
+                  "address": "0x549943e04f40284185054145c6e4e9568c1d3241",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "binance-smart-chain",
+                  "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "celo",
+                  "address": "0xceba9300f2b948710d2653dd7b07f33a8b32118c",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "degen",
+                  "address": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ethereum",
+                  "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "gravity-alpha",
+                  "address": "0xfbda5f676cb37624f28265a144a48b0d6e87d3b6",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "hypercore",
+                  "address": "",
+                  "decimals": 8
+                },
+                {
+                  "chain_id": "hyperevm",
+                  "address": "0xb88339cb7199b77e23db6e890353e22632ba630f",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ink",
+                  "address": "0x2d270e6886d130d724215a266106e6832161eaed",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "kaia",
+                  "address": "0x608792deb376cce1c9fa4d0e6b7b44f507cffa6a",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "katana",
+                  "address": "0x203a662b0bd271a6ed5a60edfbd04bfce608fd36",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "kinetiq-elysium",
+                  "address": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "lens",
+                  "address": "0x88f08e304ec4f90d644cec3fb69b8ad414acf884",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "linea",
+                  "address": "0x176211869ca2b568f2a7d4ee941e073a821ee1ff",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "manta-pacific",
+                  "address": "0xb73603c5d87fa094b7314c74ace2e64d165016fb",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "mantle",
+                  "address": "0x09bc4e0d864854c6afb6eb9a9cdf58ac190d0df9",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "metis-andromeda",
+                  "address": "0xea32a96608495e54156ae48931a7c20f0dcc1a21",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "mode",
+                  "address": "0xd988097fb8612cc24eec14542bc03424c656005f",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "monad",
+                  "address": "0x754704bc059f8c67012fed69bc8a327a5aafb603",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "morph",
+                  "address": "0xcfb1186f4e93d60e60a8bdd997427d1f33bc372b",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "okbchain",
+                  "address": "0x74b7f16337b8972027f6196a17a631ac6de26d22",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "optimism",
+                  "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "plasma",
+                  "address": "0x2d661c89d812261039af9764eceaaee884f5f67f",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "polygon",
+                  "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "polygon-zkevm",
+                  "address": "0xa8ce8aee21bc2a48a5ef670afcc9274c7bbbc035",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "rari",
+                  "address": "0xfbda5f676cb37624f28265a144a48b0d6e87d3b6",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ronin",
+                  "address": "0x0b7007c13325c48911f73a2dad5fa5dcbf808adc",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "scroll",
+                  "address": "0x06efdbff2a14a7c8e15944d1f4a48f9f95f663a4",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "sei",
+                  "address": "0xe15fc38f6d8c56af07bbcbe3baf5708a2bf42392",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "solana",
+                  "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "soneium",
+                  "address": "0xba9986d2381edf1da03b0b9c1f8b00dc4aacc369",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "sonic",
+                  "address": "0x29219dd400f2bf60e5a23d13be72b486d4038894",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "stellar",
+                  "address": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+                  "decimals": 7
+                },
+                {
+                  "chain_id": "taiko",
+                  "address": "0x07d83526730c7438048d55a4fc0b850e2aab6f0b",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "tempo",
+                  "address": "0x20c000000000000000000000b9537d11c60e8b50",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "unichain",
+                  "address": "0x078d782b760474a361dda0af3839290b0ef57ad6",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "wonder",
+                  "address": "0x3b50ac254a535200461c1cd3819ecd5eb1bc5ba3",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "world",
+                  "address": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "xdai",
+                  "address": "0xddafbb505ad214d7b80b1f830fccc89b60fb7a83",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "xinfin-xdc",
+                  "address": "0xfa2958cb79b0491cc627c1557f441ef849ca8eb1",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "zero",
+                  "address": "0x6a6394f47dd0baf794808f2749c09bd4ee874e70",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "zksync-era",
+                  "address": "0x1d17cbcf0d6d143135ae902365d2e5e2a16538d4",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "zora",
+                  "address": "0xcccccccc7021b32ebb4e8c08314bd62f7c653ec4",
+                  "decimals": 6
+                }
+              ]
+            },
+            "direction": "out",
+            "quantity": {
+              "int": "1000000000",
+              "decimals": 6,
+              "float": 1000.0,
+              "numeric": "1000"
+            },
+            "value": 1000.1,
+            "price": 1.0001,
+            "sender": "0xabcdef0123456789abcdef0123456789abcdef01",
+            "recipient": "0x2b08a911f48de25a7e305d910afb5597abe8ea7b",
+            "act_id": "0"
+          }
+        ],
+        "approvals": [],
+        "flags": {
+          "is_trash": false
+        },
+        "acts": [
+          {
+            "id": "0",
+            "type": "deposit",
+            "counterparty_address": "0x2b08a911f48de25a7e305d910afb5597abe8ea7b"
+          }
+        ]
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "transactions",
+      "id": "00000000000000000000000000000002",
+      "attributes": {
+        "address": "0xabcdef0123456789abcdef0123456789abcdef01",
+        "operation_type": "approve",
+        "hash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "mined_at_block": 104,
+        "transaction_index": 22,
+        "mined_at": "2026-12-16T12:30:00Z",
+        "sent_from": "0xabcdef0123456789abcdef0123456789abcdef01",
+        "sent_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "status": "confirmed",
+        "nonce": 0,
+        "fee": {
+          "fungible_info": {
+            "id": "eth",
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "icon": {
+              "url": "https://cdn.zerion.io/eth.png"
+            },
+            "flags": {
+              "verified": true
+            },
+            "implementations": [
+              {
+                "chain_id": "abstract",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "arbitrum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "astar-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "aurora",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "base",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "blast",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "bob",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "cyber",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ethereum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ink",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "katana",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "linea",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "lisk",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "manta-pacific",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "megaeth",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "mode",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "morph",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "optimism",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polygon-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polynomial",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "rari",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "redstone",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "robinhood",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "scroll",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "soneium",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "swellchain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "taiko",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "unichain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "wonder",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "world",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zero",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zkcandy",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zklink-nova",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zksync-era",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zora",
+                "address": "",
+                "decimals": 18
+              }
+            ]
+          },
+          "quantity": {
+            "int": "1000000000000",
+            "decimals": 18,
+            "float": 1e-6,
+            "numeric": "0.000001"
+          },
+          "price": 3000,
+          "value": 0.003
+        },
+        "transfers": [],
+        "approvals": [
+          {
+            "fungible_info": {
+              "id": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "name": "USDC",
+              "symbol": "USDC",
+              "icon": {
+                "url": "https://cdn.zerion.io/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.png"
+              },
+              "flags": {
+                "verified": true
+              },
+              "implementations": [
+                {
+                  "chain_id": "0g",
+                  "address": "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "abstract",
+                  "address": "0x84a71ccd554cc1b02749b35d22f684cc8ec987e1",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ape",
+                  "address": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "arbitrum",
+                  "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "arc",
+                  "address": "0x3600000000000000000000000000000000000000",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "aurora",
+                  "address": "0xb12bfca5a55806aaf64e99521918a4bf0fc40802",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "avalanche",
+                  "address": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "base",
+                  "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "berachain",
+                  "address": "0x549943e04f40284185054145c6e4e9568c1d3241",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "binance-smart-chain",
+                  "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "celo",
+                  "address": "0xceba9300f2b948710d2653dd7b07f33a8b32118c",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "degen",
+                  "address": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ethereum",
+                  "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "gravity-alpha",
+                  "address": "0xfbda5f676cb37624f28265a144a48b0d6e87d3b6",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "hypercore",
+                  "address": "",
+                  "decimals": 8
+                },
+                {
+                  "chain_id": "hyperevm",
+                  "address": "0xb88339cb7199b77e23db6e890353e22632ba630f",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ink",
+                  "address": "0x2d270e6886d130d724215a266106e6832161eaed",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "kaia",
+                  "address": "0x608792deb376cce1c9fa4d0e6b7b44f507cffa6a",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "katana",
+                  "address": "0x203a662b0bd271a6ed5a60edfbd04bfce608fd36",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "kinetiq-elysium",
+                  "address": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "lens",
+                  "address": "0x88f08e304ec4f90d644cec3fb69b8ad414acf884",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "linea",
+                  "address": "0x176211869ca2b568f2a7d4ee941e073a821ee1ff",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "manta-pacific",
+                  "address": "0xb73603c5d87fa094b7314c74ace2e64d165016fb",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "mantle",
+                  "address": "0x09bc4e0d864854c6afb6eb9a9cdf58ac190d0df9",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "metis-andromeda",
+                  "address": "0xea32a96608495e54156ae48931a7c20f0dcc1a21",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "mode",
+                  "address": "0xd988097fb8612cc24eec14542bc03424c656005f",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "monad",
+                  "address": "0x754704bc059f8c67012fed69bc8a327a5aafb603",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "morph",
+                  "address": "0xcfb1186f4e93d60e60a8bdd997427d1f33bc372b",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "okbchain",
+                  "address": "0x74b7f16337b8972027f6196a17a631ac6de26d22",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "optimism",
+                  "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "plasma",
+                  "address": "0x2d661c89d812261039af9764eceaaee884f5f67f",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "polygon",
+                  "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "polygon-zkevm",
+                  "address": "0xa8ce8aee21bc2a48a5ef670afcc9274c7bbbc035",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "rari",
+                  "address": "0xfbda5f676cb37624f28265a144a48b0d6e87d3b6",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ronin",
+                  "address": "0x0b7007c13325c48911f73a2dad5fa5dcbf808adc",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "scroll",
+                  "address": "0x06efdbff2a14a7c8e15944d1f4a48f9f95f663a4",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "sei",
+                  "address": "0xe15fc38f6d8c56af07bbcbe3baf5708a2bf42392",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "solana",
+                  "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "soneium",
+                  "address": "0xba9986d2381edf1da03b0b9c1f8b00dc4aacc369",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "sonic",
+                  "address": "0x29219dd400f2bf60e5a23d13be72b486d4038894",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "stellar",
+                  "address": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+                  "decimals": 7
+                },
+                {
+                  "chain_id": "taiko",
+                  "address": "0x07d83526730c7438048d55a4fc0b850e2aab6f0b",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "tempo",
+                  "address": "0x20c000000000000000000000b9537d11c60e8b50",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "unichain",
+                  "address": "0x078d782b760474a361dda0af3839290b0ef57ad6",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "wonder",
+                  "address": "0x3b50ac254a535200461c1cd3819ecd5eb1bc5ba3",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "world",
+                  "address": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "xdai",
+                  "address": "0xddafbb505ad214d7b80b1f830fccc89b60fb7a83",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "xinfin-xdc",
+                  "address": "0xfa2958cb79b0491cc627c1557f441ef849ca8eb1",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "zero",
+                  "address": "0x6a6394f47dd0baf794808f2749c09bd4ee874e70",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "zksync-era",
+                  "address": "0x1d17cbcf0d6d143135ae902365d2e5e2a16538d4",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "zora",
+                  "address": "0xcccccccc7021b32ebb4e8c08314bd62f7c653ec4",
+                  "decimals": 6
+                }
+              ]
+            },
+            "quantity": {
+              "int": "1000000000",
+              "decimals": 6,
+              "float": 1000.0,
+              "numeric": "1000"
+            },
+            "sender": "0x2b08a911f48de25a7e305d910afb5597abe8ea7b",
+            "act_id": "0"
+          }
+        ],
+        "flags": {
+          "is_trash": false
+        },
+        "acts": [
+          {
+            "id": "0",
+            "type": "approve",
+            "counterparty_address": "0x2b08a911f48de25a7e305d910afb5597abe8ea7b"
+          }
+        ]
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "transactions",
+      "id": "00000000000000000000000000000003",
+      "attributes": {
+        "address": "0xabcdef0123456789abcdef0123456789abcdef01",
+        "operation_type": "receive",
+        "hash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "mined_at_block": 103,
+        "transaction_index": 4,
+        "mined_at": "2026-12-16T12:20:00Z",
+        "sent_from": "0x1111111111111111111111111111111111111111",
+        "sent_to": "0xabcdef0123456789abcdef0123456789abcdef01",
+        "status": "confirmed",
+        "nonce": 3,
+        "fee": {
+          "fungible_info": {
+            "id": "eth",
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "icon": {
+              "url": "https://cdn.zerion.io/eth.png"
+            },
+            "flags": {
+              "verified": true
+            },
+            "implementations": [
+              {
+                "chain_id": "abstract",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "arbitrum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "astar-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "aurora",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "base",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "blast",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "bob",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "cyber",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ethereum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ink",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "katana",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "linea",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "lisk",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "manta-pacific",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "megaeth",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "mode",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "morph",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "optimism",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polygon-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polynomial",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "rari",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "redstone",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "robinhood",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "scroll",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "soneium",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "swellchain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "taiko",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "unichain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "wonder",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "world",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zero",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zkcandy",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zklink-nova",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zksync-era",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zora",
+                "address": "",
+                "decimals": 18
+              }
+            ]
+          },
+          "quantity": {
+            "int": "1000000000000",
+            "decimals": 18,
+            "float": 1e-6,
+            "numeric": "0.000001"
+          },
+          "price": 3000,
+          "value": 0.003
+        },
+        "transfers": [
+          {
+            "fungible_info": {
+              "id": "eth",
+              "name": "Ethereum",
+              "symbol": "ETH",
+              "icon": {
+                "url": "https://cdn.zerion.io/eth.png"
+              },
+              "flags": {
+                "verified": true
+              },
+              "implementations": [
+                {
+                  "chain_id": "abstract",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "arbitrum",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "astar-zkevm",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "aurora",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "base",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "blast",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "bob",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "cyber",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "ethereum",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "ink",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "katana",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "linea",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "lisk",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "manta-pacific",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "megaeth",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "mode",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "morph",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "optimism",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "polygon-zkevm",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "polynomial",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "rari",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "redstone",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "robinhood",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "scroll",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "soneium",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "swellchain",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "taiko",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "unichain",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "wonder",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "world",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "zero",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "zkcandy",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "zklink-nova",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "zksync-era",
+                  "address": "",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "zora",
+                  "address": "",
+                  "decimals": 18
+                }
+              ]
+            },
+            "direction": "in",
+            "quantity": {
+              "int": "10000000000000000",
+              "decimals": 18,
+              "float": 0.01,
+              "numeric": "0.01"
+            },
+            "value": 30.0,
+            "price": 3000,
+            "sender": "0x1111111111111111111111111111111111111111",
+            "recipient": "0xabcdef0123456789abcdef0123456789abcdef01",
+            "act_id": "0"
+          }
+        ],
+        "approvals": [],
+        "flags": {
+          "is_trash": false
+        },
+        "acts": [
+          {
+            "id": "0",
+            "type": "receive",
+            "counterparty_address": "0x1111111111111111111111111111111111111111"
+          }
+        ]
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "transactions",
+      "id": "00000000000000000000000000000004",
+      "attributes": {
+        "address": "0xabcdef0123456789abcdef0123456789abcdef01",
+        "operation_type": "receive",
+        "hash": "0x0000000000000000000000000000000000000000000000000000000000000004",
+        "mined_at_block": 102,
+        "transaction_index": 7,
+        "mined_at": "2026-12-16T12:10:00Z",
+        "sent_from": "0x1111111111111111111111111111111111111111",
+        "sent_to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "status": "confirmed",
+        "nonce": 2,
+        "fee": {
+          "fungible_info": {
+            "id": "eth",
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "icon": {
+              "url": "https://cdn.zerion.io/eth.png"
+            },
+            "flags": {
+              "verified": true
+            },
+            "implementations": [
+              {
+                "chain_id": "abstract",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "arbitrum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "astar-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "aurora",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "base",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "blast",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "bob",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "cyber",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ethereum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ink",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "katana",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "linea",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "lisk",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "manta-pacific",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "megaeth",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "mode",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "morph",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "optimism",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polygon-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polynomial",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "rari",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "redstone",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "robinhood",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "scroll",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "soneium",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "swellchain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "taiko",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "unichain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "wonder",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "world",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zero",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zkcandy",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zklink-nova",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zksync-era",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zora",
+                "address": "",
+                "decimals": 18
+              }
+            ]
+          },
+          "quantity": {
+            "int": "1000000000000",
+            "decimals": 18,
+            "float": 1e-6,
+            "numeric": "0.000001"
+          },
+          "price": 3000,
+          "value": 0.003
+        },
+        "transfers": [
+          {
+            "fungible_info": {
+              "id": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+              "name": "USDC",
+              "symbol": "USDC",
+              "icon": {
+                "url": "https://cdn.zerion.io/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.png"
+              },
+              "flags": {
+                "verified": true
+              },
+              "implementations": [
+                {
+                  "chain_id": "0g",
+                  "address": "0x1f3aa82227281ca364bfb3d253b0f1af1da6473e",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "abstract",
+                  "address": "0x84a71ccd554cc1b02749b35d22f684cc8ec987e1",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ape",
+                  "address": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "arbitrum",
+                  "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "arc",
+                  "address": "0x3600000000000000000000000000000000000000",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "aurora",
+                  "address": "0xb12bfca5a55806aaf64e99521918a4bf0fc40802",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "avalanche",
+                  "address": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "base",
+                  "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "berachain",
+                  "address": "0x549943e04f40284185054145c6e4e9568c1d3241",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "binance-smart-chain",
+                  "address": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+                  "decimals": 18
+                },
+                {
+                  "chain_id": "celo",
+                  "address": "0xceba9300f2b948710d2653dd7b07f33a8b32118c",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "degen",
+                  "address": "0xf1815bd50389c46847f0bda824ec8da914045d14",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ethereum",
+                  "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "gravity-alpha",
+                  "address": "0xfbda5f676cb37624f28265a144a48b0d6e87d3b6",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "hypercore",
+                  "address": "",
+                  "decimals": 8
+                },
+                {
+                  "chain_id": "hyperevm",
+                  "address": "0xb88339cb7199b77e23db6e890353e22632ba630f",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ink",
+                  "address": "0x2d270e6886d130d724215a266106e6832161eaed",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "kaia",
+                  "address": "0x608792deb376cce1c9fa4d0e6b7b44f507cffa6a",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "katana",
+                  "address": "0x203a662b0bd271a6ed5a60edfbd04bfce608fd36",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "kinetiq-elysium",
+                  "address": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "lens",
+                  "address": "0x88f08e304ec4f90d644cec3fb69b8ad414acf884",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "linea",
+                  "address": "0x176211869ca2b568f2a7d4ee941e073a821ee1ff",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "manta-pacific",
+                  "address": "0xb73603c5d87fa094b7314c74ace2e64d165016fb",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "mantle",
+                  "address": "0x09bc4e0d864854c6afb6eb9a9cdf58ac190d0df9",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "metis-andromeda",
+                  "address": "0xea32a96608495e54156ae48931a7c20f0dcc1a21",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "mode",
+                  "address": "0xd988097fb8612cc24eec14542bc03424c656005f",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "monad",
+                  "address": "0x754704bc059f8c67012fed69bc8a327a5aafb603",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "morph",
+                  "address": "0xcfb1186f4e93d60e60a8bdd997427d1f33bc372b",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "okbchain",
+                  "address": "0x74b7f16337b8972027f6196a17a631ac6de26d22",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "optimism",
+                  "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "plasma",
+                  "address": "0x2d661c89d812261039af9764eceaaee884f5f67f",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "polygon",
+                  "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "polygon-zkevm",
+                  "address": "0xa8ce8aee21bc2a48a5ef670afcc9274c7bbbc035",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "rari",
+                  "address": "0xfbda5f676cb37624f28265a144a48b0d6e87d3b6",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "ronin",
+                  "address": "0x0b7007c13325c48911f73a2dad5fa5dcbf808adc",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "scroll",
+                  "address": "0x06efdbff2a14a7c8e15944d1f4a48f9f95f663a4",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "sei",
+                  "address": "0xe15fc38f6d8c56af07bbcbe3baf5708a2bf42392",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "solana",
+                  "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "soneium",
+                  "address": "0xba9986d2381edf1da03b0b9c1f8b00dc4aacc369",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "sonic",
+                  "address": "0x29219dd400f2bf60e5a23d13be72b486d4038894",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "stellar",
+                  "address": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+                  "decimals": 7
+                },
+                {
+                  "chain_id": "taiko",
+                  "address": "0x07d83526730c7438048d55a4fc0b850e2aab6f0b",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "tempo",
+                  "address": "0x20c000000000000000000000b9537d11c60e8b50",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "unichain",
+                  "address": "0x078d782b760474a361dda0af3839290b0ef57ad6",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "wonder",
+                  "address": "0x3b50ac254a535200461c1cd3819ecd5eb1bc5ba3",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "world",
+                  "address": "0x79a02482a880bce3f13e09da970dc34db4cd24d1",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "xdai",
+                  "address": "0xddafbb505ad214d7b80b1f830fccc89b60fb7a83",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "xinfin-xdc",
+                  "address": "0xfa2958cb79b0491cc627c1557f441ef849ca8eb1",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "zero",
+                  "address": "0x6a6394f47dd0baf794808f2749c09bd4ee874e70",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "zksync-era",
+                  "address": "0x1d17cbcf0d6d143135ae902365d2e5e2a16538d4",
+                  "decimals": 6
+                },
+                {
+                  "chain_id": "zora",
+                  "address": "0xcccccccc7021b32ebb4e8c08314bd62f7c653ec4",
+                  "decimals": 6
+                }
+              ]
+            },
+            "direction": "in",
+            "quantity": {
+              "int": "1000000000",
+              "decimals": 6,
+              "float": 1000.0,
+              "numeric": "1000"
+            },
+            "value": 1000.1,
+            "price": 1.0001,
+            "sender": "0x1111111111111111111111111111111111111111",
+            "recipient": "0xabcdef0123456789abcdef0123456789abcdef01",
+            "act_id": "0"
+          }
+        ],
+        "approvals": [],
+        "flags": {
+          "is_trash": false
+        },
+        "acts": [
+          {
+            "id": "0",
+            "type": "receive",
+            "counterparty_address": "0x1111111111111111111111111111111111111111"
+          }
+        ]
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    },
+    {
+      "type": "transactions",
+      "id": "00000000000000000000000000000005",
+      "attributes": {
+        "address": "0xabcdef0123456789abcdef0123456789abcdef01",
+        "operation_type": "receive",
+        "hash": "0x0000000000000000000000000000000000000000000000000000000000000005",
+        "mined_at_block": 101,
+        "transaction_index": 7,
+        "mined_at": "2026-12-12T12:00:00Z",
+        "sent_from": "0x1111111111111111111111111111111111111111",
+        "sent_to": "0xc4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4",
+        "status": "confirmed",
+        "nonce": 1,
+        "fee": {
+          "fungible_info": {
+            "id": "eth",
+            "name": "Ethereum",
+            "symbol": "ETH",
+            "icon": {
+              "url": "https://cdn.zerion.io/eth.png"
+            },
+            "flags": {
+              "verified": true
+            },
+            "implementations": [
+              {
+                "chain_id": "abstract",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "arbitrum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "astar-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "aurora",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "base",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "blast",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "bob",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "cyber",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ethereum",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "ink",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "katana",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "linea",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "lisk",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "manta-pacific",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "megaeth",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "mode",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "morph",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "optimism",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polygon-zkevm",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "polynomial",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "rari",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "redstone",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "robinhood",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "scroll",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "soneium",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "swellchain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "taiko",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "unichain",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "wonder",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "world",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zero",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zkcandy",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zklink-nova",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zksync-era",
+                "address": "",
+                "decimals": 18
+              },
+              {
+                "chain_id": "zora",
+                "address": "",
+                "decimals": 18
+              }
+            ]
+          },
+          "quantity": {
+            "int": "1000000000000",
+            "decimals": 18,
+            "float": 1e-6,
+            "numeric": "0.000001"
+          },
+          "price": 3000,
+          "value": 0.003
+        },
+        "transfers": [
+          {
+            "fungible_info": {
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Avox",
+              "symbol": "AVOX",
+              "icon": {
+                "url": "https://cdn.zerion.io/00000000-0000-0000-0000-000000000001.png"
+              },
+              "flags": {
+                "verified": true
+              },
+              "implementations": [
+                {
+                  "chain_id": "base",
+                  "address": "0xc4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4",
+                  "decimals": 18
+                }
+              ]
+            },
+            "direction": "in",
+            "quantity": {
+              "int": "50000000000000000000",
+              "decimals": 18,
+              "float": 50.0,
+              "numeric": "50"
+            },
+            "value": 2.5,
+            "price": 0.05,
+            "sender": "0x1111111111111111111111111111111111111111",
+            "recipient": "0xabcdef0123456789abcdef0123456789abcdef01",
+            "act_id": "0"
+          }
+        ],
+        "approvals": [],
+        "flags": {
+          "is_trash": false
+        },
+        "acts": [
+          {
+            "id": "0",
+            "type": "receive",
+            "counterparty_address": "0x1111111111111111111111111111111111111111"
+          }
+        ]
+      },
+      "relationships": {
+        "chain": {
+          "links": {
+            "related": "https://api.zerion.io/v1/chains/base"
+          },
+          "data": {
+            "type": "chains",
+            "id": "base"
+          }
+        }
+      }
+    }
+  ]
+}

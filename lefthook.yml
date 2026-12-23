@@ -1,0 +1,5 @@
+pre-commit:
+  commands:
+    verify:
+      # The whole gate but e2e: scripts/verify runs that before the commit.
+      run: scripts/verify --no-e2e

@@ -1,0 +1,66 @@
+packages:
+  - apps/*
+  - packages/*
+  - e2e
+
+engineStrict: true
+
+# A version must be out 3 days (in minutes) before it is installed: a hijacked
+# release is usually caught and pulled within that. An urgent fix goes in by
+# name under minimumReleaseAgeExclude, written by hand with a comment on why,
+# never by accepting pnpm's prompt.
+minimumReleaseAge: 4320
+
+# Packages allowed to run install scripts. Everything else is blocked.
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  workerd: true
+
+# One version of each dependency for the whole repo.
+catalog:
+  "@axe-core/playwright": ^4.14.1
+  "@base-ui/react": ^1.10.0
+  # An experimental package: its API may change in a minor version.
+  "@cloudflare/test-server": 0.3.0
+  "@cloudflare/vite-plugin": ^2.2.0
+  "@cloudflare/vitest-plugin": ^1.13.0
+  "@cloudflare/workers-types": ^5.20261217.1
+  "@fontsource-variable/archivo": ^5.3.1
+  "@hono/zod-validator": ^0.9.1
+  "@hookform/resolvers": ^7.0.22
+  "@playwright/test": ^1.66.1
+  "@tailwindcss/vite": ^4.3.5
+  "@tanstack/react-query": ^5.108.9
+  "@tanstack/react-router": ^1.171.0
+  "@testing-library/react": ^16.3.3
+  "@testing-library/user-event": ^14.6.15
+  "@types/d3-array": ^3.2.2
+  "@types/d3-time": ^3.0.4
+  "@types/node": ^26.6.12
+  "@types/react": ^19.3.4
+  "@types/react-dom": ^19.3.0
+  "@vitejs/plugin-react": ^6.3.1
+  "@modelcontextprotocol/server": ^2.6.0
+  bignumber.js: ^11.1.5
+  cf: ^1.2.0
+  d3-array: ^3.2.5
+  d3-time: ^3.1.1
+  drizzle-kit: ^0.31.11
+  drizzle-orm: ^0.45.4
+  happy-dom: ^21.0.4
+  hono: ^5.0.2
+  ky: ^2.3.0
+  lefthook: ^2.3.3
+  lucide-react: ^1.94.0
+  oxfmt: ^0.83.0
+  oxlint: ^1.98.0
+  oxlint-tsgolint: ^7.1.2000
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  react-hook-form: ^7.94.0
+  tailwindcss: ^4.3.5
+  typescript: ^7.1.2
+  vite: ^8.4.4
+  vitest: ^5.1.2
+  zod: ^4.6.7

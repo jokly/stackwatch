@@ -1,0 +1,47 @@
+import type { AssetDetail, Assets } from "@stackwatch/contract/assets";
+import type { Holding } from "@stackwatch/core/portfolio/holding";
+import { Hono } from "hono";
+import type { Services } from "../services.ts";
+
+const rowOf = (holding: Holding) => ({
+  asset: holding.asset,
+  qty: holding.qty.toFixed(),
+  priceUsd: holding.priceUsd?.toFixed() ?? null,
+  valueUsd: holding.valueUsd?.toFixed() ?? null,
+  share: holding.share?.toFixed() ?? null,
+  stale: holding.stale,
+  averagePriceUsd: holding.averagePriceUsd?.toFixed() ?? null,
+  unrealizedPnl: holding.unrealizedPnl && {
+    usd: holding.unrealizedPnl.usd.toFixed(),
+    ratio: holding.unrealizedPnl.ratio?.toFixed() ?? null,
+  },
+  tradesQty: holding.tradesQty?.toFixed() ?? null,
+});
+
+export const assetRoutes = ({ assets }: Pick<Services, "assets">) =>
+  new Hono()
+    .get("/assets", async (c) => {
+      const { historyComplete, assets: held } = await assets.list(Date.now());
+      return c.json({ historyComplete, assets: held.map(rowOf) } satisfies Assets);
+    })
+    .get("/assets/:asset", async (c) => {
+      const coin = await assets.coin(c.req.param("asset"), Date.now());
+      return c.json({
+        historyComplete: coin.historyComplete,
+        held: coin.holding && {
+          ...rowOf(coin.holding),
+          investedUsd: coin.holding.investedUsd?.toFixed() ?? null,
+        },
+        averagePriceUsd: coin.averagePriceUsd?.toFixed() ?? null,
+        averageSellPriceUsd: coin.averageSellPriceUsd?.toFixed() ?? null,
+        realizedPnlUsd: coin.realizedPnlUsd?.toFixed() ?? null,
+        positions: coin.positions.map((position) => ({
+          account: position.account,
+          protocol: position.protocol,
+          type: position.type,
+          qty: position.qty.toFixed(),
+          valueUsd: position.valueUsd?.toFixed() ?? null,
+          stale: position.stale,
+        })),
+      } satisfies AssetDetail);
+    });

@@ -1,0 +1,33 @@
+{
+  "retCode": 0,
+  "retMsg": "success",
+  "result": {
+    "rows": [
+      {
+        "coin": "USDT",
+        "chain": "TRX",
+        "amount": "1.2345",
+        "txID": "<txID>",
+        "status": 3,
+        "toAddress": "<toAddress>",
+        "tag": "",
+        "depositFee": "",
+        "successAt": "1700000000000",
+        "confirmations": "23",
+        "txIndex": "0",
+        "blockHash": "<blockHash>",
+        "batchReleaseLimit": "-1",
+        "depositType": "0",
+        "fromAddress": "",
+        "taxDepositRecordsId": "0",
+        "taxStatus": 0,
+        "id": "<id>",
+        "travelRuleStatus": "0",
+        "requestId": "<requestId>"
+      }
+    ],
+    "nextPageCursor": "<cursor>"
+  },
+  "retExtInfo": {},
+  "time": 1797571385258
+}

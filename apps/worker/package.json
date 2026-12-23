@@ -1,0 +1,34 @@
+{
+  "name": "@stackwatch/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm db:local && vite",
+    "demo": "vite --mode demo --port 5180 --strictPort",
+    "build": "vite build",
+    "typecheck": "cf workers types && tsc -p .",
+    "db:generate": "drizzle-kit generate",
+    "db:local": "CI=1 cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "catalog:",
+    "@modelcontextprotocol/server": "catalog:",
+    "@stackwatch/contract": "workspace:*",
+    "@stackwatch/core": "workspace:*",
+    "@stackwatch/web": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "hono": "catalog:",
+    "ky": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "catalog:",
+    "@cloudflare/vitest-plugin": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "cf": "catalog:",
+    "drizzle-kit": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

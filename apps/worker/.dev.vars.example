@@ -1,0 +1,12 @@
+# Copy to .dev.vars and uncomment what you have. A line is not left empty: a deploy with this file would
+# put nothing in place of the key that is there.
+# Only for an account on Bybit. A read-only key: no trading, no withdrawals. It needs the right to Earn
+# too: without it every snapshot is partial.
+# BYBIT_API_KEY=
+# BYBIT_API_SECRET=
+# Only when the account is on a regional site, such as Indonesia's:
+# BYBIT_API_BASE=https://api.bybit.id
+# Opens /mcp to Claude Code, 32 random bytes: openssl rand -hex 32. Empty: /mcp is closed.
+MCP_TOKEN=
+# Only for wallets, from dashboard.zerion.io.
+# ZERION_API_KEY=

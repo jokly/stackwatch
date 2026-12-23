@@ -1,0 +1,113 @@
+{
+  "earn": {
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+      "list": [
+        {
+          "coin": "USDT",
+          "productId": "428",
+          "amount": "2000.5",
+          "totalPnl": "12.5",
+          "claimableYield": "0.04",
+          "id": "0",
+          "status": "",
+          "orderId": "",
+          "estimateRedeemTime": "0",
+          "estimateStakeTime": "0",
+          "estimateInterestCalculationTime": "0",
+          "settlementTime": "0",
+          "effectiveAmount": "2000.5",
+          "yesterdayYield": "0.080000000000000001",
+          "yesterdayYieldDate": "2026-12-15",
+          "autoReinvest": "",
+          "availableAmount": "2000.5",
+          "freezeDetails": []
+        },
+        { "coin": "SOL", "productId": "9", "amount": "4", "totalPnl": "0", "claimableYield": "0" },
+        { "coin": "BTC", "productId": "8", "amount": "0", "totalPnl": "1", "claimableYield": "0" }
+      ]
+    },
+    "retExtInfo": {},
+    "time": 1797332400000
+  },
+  "yields": {
+    "retCode": 0,
+    "retMsg": "",
+    "result": {
+      "list": [
+        {
+          "productId": "428",
+          "coin": "USDT",
+          "id": "1003",
+          "amount": "0.5",
+          "yieldType": "Normal",
+          "distributionMode": "Auto",
+          "effectiveStakingAmount": "2000",
+          "orderId": "",
+          "status": "Pending",
+          "createdAt": "1797381000000"
+        },
+        {
+          "productId": "428",
+          "coin": "USDT",
+          "id": "1002",
+          "amount": "0.08",
+          "yieldType": "Normal",
+          "distributionMode": "Auto",
+          "effectiveStakingAmount": "2000",
+          "orderId": "",
+          "status": "Success",
+          "createdAt": "1797381000000"
+        }
+      ],
+      "nextPageCursor": ""
+    },
+    "retExtInfo": {},
+    "time": 1797332400000
+  },
+  "interest": {
+    "retCode": 0,
+    "retMsg": "OK",
+    "result": {
+      "nextPageCursor": "1002%3A1%2C1002%3A1",
+      "list": [
+        {
+          "transSubType": "",
+          "symbol": "",
+          "side": "None",
+          "funding": "0",
+          "orderLinkId": "",
+          "orderId": "",
+          "fee": "0.000000000000",
+          "change": "0.04",
+          "cashFlow": "0.04",
+          "transactionTime": "1797380000000",
+          "type": "BYUSDT_INTEREST",
+          "feeRate": "0",
+          "bonusChange": "0",
+          "displayType": "BYUSDT_INTEREST",
+          "size": "0",
+          "qty": "0",
+          "cashBalance": "1000.1",
+          "currency": "BYUSDT",
+          "id": "1-1-1_0000000a-aa00-0000-0aa0-0000aa000a00",
+          "category": "",
+          "tradePrice": "0",
+          "extraFees": "",
+          "tradeId": ""
+        },
+        {
+          "change": "0.06",
+          "transactionTime": "1797380000000",
+          "type": "BYUSDT_INTEREST",
+          "cashBalance": "1000.06",
+          "currency": "BYUSDT",
+          "id": "1-1-2_0000000a-aa00-0000-0aa0-0000aa000a00"
+        }
+      ]
+    },
+    "retExtInfo": {},
+    "time": 1797332400000
+  }
+}

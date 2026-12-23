@@ -1,0 +1,10 @@
+{
+  // Runtime types and `Env` come from .cloudflare/types, written by `cf workers types`.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Uint8Array.toHex: workerd has it.
+    "lib": ["es2024", "esnext.typedarrays"],
+    "types": ["@cloudflare/vitest-plugin/types"]
+  },
+  "include": ["src", "demo", "test", "cloudflare.config.ts", ".cloudflare/types"]
+}
