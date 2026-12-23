@@ -19,10 +19,12 @@ const post = (path: string) =>
   });
 
 /** Again while a source refuses the place the call runs in. `path`: of each call, from the first. */
-async function untilAnswered(path: (call: number) => string): Promise<Response> {
+async function untilAnswered(path: (call: number) => string): Promise<void> {
   for (let call = 1; ; call++) {
     const response = await post(path(call));
-    if (response.ok) return response;
+    // Nobody needs it, but Cloudflare logs a call whose answer is left unread as canceled.
+    await response.arrayBuffer();
+    if (response.ok) return;
     if (response.status !== 503 || call >= SYNC_CALLS)
       throw new Error(`The sync broke: ${path(call)}, HTTP ${response.status}`);
   }
