@@ -1,9 +1,31 @@
 import { type Decimal, decimal, sum } from "../common/decimal.ts";
+import type { Chain } from "../assets/chain.ts";
 import type { OtherPrices } from "../assets/price.ts";
 
 /** `deposit`: put into a protocol or Earn. `reward`: earned in a protocol and not taken yet. */
 export const POSITION_TYPES = ["wallet", "loan", "deposit", "reward"] as const;
 export type PositionType = (typeof POSITION_TYPES)[number];
+
+/** What a wallet has of a position on one chain, in one contract. */
+export type PositionPart = {
+  chain: Chain;
+  /** Below zero for a loan: the parts add up to the position. */
+  qty: Decimal;
+  /** Null: the chain's own coin, which has none. Undefined: the source does not tell it. */
+  contract?: string | null | undefined;
+  /** The contract of the share token the wallet got for a deposit. */
+  receipt: string | null;
+  /** What that token calls itself, like the name of a vault: a stranger's text. */
+  receiptName: string | null;
+};
+
+/** One part for each contract on each chain, the largest first. */
+export const joinedParts = (parts: PositionPart[]): PositionPart[] =>
+  [...Map.groupBy(parts, (one) => `${one.chain} ${one.contract} ${one.receipt}`).values()]
+    .flatMap(([first, ...rest]) =>
+      first ? { ...first, qty: sum([first, ...rest].map(({ qty }) => qty)) } : [],
+    )
+    .toSorted((a, b) => b.qty.abs().comparedTo(a.qty.abs()) ?? 0);
 
 /** What an account has of an asset, or owes. */
 export type Position = {
@@ -19,6 +41,11 @@ export type Position = {
   valueUsd: Decimal | null;
   /** It, or its price, is carried over from the snapshot before: the source did not answer. */
   stale: boolean;
+  /**
+   * Only of a wallet, the largest first. Null in the snapshots from before it was written down, and
+   * left out where nobody needs it: only the latest snapshot is read with it.
+   */
+  parts?: PositionPart[] | null;
 };
 
 /** A coin in one of the account's wallets, as the source tells it. Below zero: a debt. */

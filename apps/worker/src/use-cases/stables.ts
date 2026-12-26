@@ -113,6 +113,8 @@ export const stableUseCases = ({ snapshots, history, payouts, transfers, account
             qty: now?.qty ?? ZERO,
             valueUsd: now ? now.valueUsd : ZERO,
             stale: now?.stale ?? false,
+            /** Null for one that is closed, or not in a wallet. */
+            parts: now?.parts ?? null,
             /** Null when it cannot be told: the history is loading, or there is no price. */
             days: brought?.days ?? null,
             /** Null when it is of less than a week. */

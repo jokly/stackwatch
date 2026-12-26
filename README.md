@@ -61,8 +61,8 @@ What is in a wallet has Zerion's prices. All the rest has Bybit's public ones, w
 | Screen | Shows |
 |---|---|
 | Overview | the total; what you have earned over 24 hours, 7 and 30 days, and which assets brought it; the PnL of your coins; the income of your stablecoins; charts of the value, the PnL and the performance next to BTC and ETH; the allocation by kind, asset and place |
-| Assets | quantity, price, value, average buy price and PnL of each coin; a card of each one with where it is, its trades and its moves; all the trades on a tab of their own |
-| Stables | stablecoins in deposits and idle, the income by day, week or month, the APY of each deposit, what was put in and taken out |
+| Assets | quantity, price, value, average buy price and PnL of each coin; a card of each one with where it is (in a wallet, with the chain and a link to the contract), its trades and its moves; all the trades on a tab of their own |
+| Stables | stablecoins in deposits and idle, the income by day, week or month, the APY of each deposit, the chain and the contract of one in a wallet, what was put in and taken out |
 | Capital | crypto together with the money you keep elsewhere, written down once a month: how much the coins and the deposits have brought, and how much you saved |
 | Settings | how the last sync went, when the API key expires, your wallets, the balances you write down by hand |
 

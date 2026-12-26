@@ -15,7 +15,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 import { sql } from "drizzle-orm";
-import { decimal, decimals } from "./columns.ts";
+import { decimal, decimals, positionParts } from "./columns.ts";
 
 // Times are Unix milliseconds.
 
@@ -146,6 +146,8 @@ export const snapshotPositions = sqliteTable(
     priceUsd: decimal("price_usd"),
     valueUsd: decimal("value_usd"),
     stale: integer({ mode: "boolean" }).notNull(),
+    /** Only of a wallet; null in the ones from before this column. Read by `latest` alone. */
+    parts: positionParts(),
   },
   (table) => [
     uniqueIndex("snapshot_positions_unique").on(

@@ -143,6 +143,37 @@ it("the positions by account keep the places and the debts apart", async () => {
   ]);
 });
 
+it("only a wallet has parts, and not in a snapshot from before they were written down", async () => {
+  const wallet = { id: "evm:0x1", type: "evm_wallet" as const, name: "Main" };
+  await db()
+    .insert(accounts)
+    .values({ ...wallet, createdAt: Date.now() + 2 * DAY });
+  await db()
+    .insert(accounts)
+    .values({ id: "bybit-earn", type: "exchange", name: "Bybit Earn", createdAt: NOW })
+    .onConflictDoNothing();
+  await portfolio();
+  await db()
+    .insert(snapshotPositions)
+    .values([position("evm:0x1", "ETH", "1", "3000"), position("bybit-earn", "SOL", "1", "100")]);
+  const { accounts: places } = await askTool("get_positions", { group_by: "account" });
+  type Told = { account: string; kind: string; positions: { parts: unknown }[] };
+  expect(
+    places.map(({ account, kind, positions }: Told) => [
+      account,
+      kind,
+      [...new Set(positions.map(({ parts }) => parts))],
+    ]),
+  ).toEqual(
+    expect.arrayContaining([
+      ["Bybit", "exchange", [null]],
+      ["Bybit Earn", "exchange", [null]],
+      ["Cash", "manual", [null]],
+      ["Main", "wallet", [null]],
+    ]),
+  );
+});
+
 it("before the first snapshot there is nothing, and no error", async () => {
   expect((await askTool("get_portfolio_summary")).portfolio).toBeNull();
   const none = { takenAt: null, status: null };

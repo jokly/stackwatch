@@ -1,6 +1,6 @@
 import { isStable } from "../assets/asset.ts";
 import { type Decimal, sum } from "../common/decimal.ts";
-import type { Position } from "../portfolio/position.ts";
+import { joinedParts, type Position } from "../portfolio/position.ts";
 import type { Snapshot } from "../portfolio/snapshot.ts";
 
 /** A coin in a protocol, of one account. */
@@ -49,7 +49,8 @@ export const distinctDeposits = (deposits: DepositKey[]): DepositKey[] =>
     .map(({ accountId, protocol, asset }) => ({ accountId, protocol, asset }));
 
 /** How much of a deposit there is. Null, as the value, when nobody tells the price. */
-export type HeldDeposit = DepositKey & Pick<Position, "qty" | "priceUsd" | "valueUsd" | "stale">;
+export type HeldDeposit = DepositKey &
+  Pick<Position, "qty" | "priceUsd" | "valueUsd" | "stale" | "parts">;
 
 const counted = new WeakMap<Position[], HeldDeposit[]>();
 
@@ -79,6 +80,10 @@ function depositsIn(positions: Position[]): HeldDeposit[] {
       valueUsd,
       priceUsd: valueUsd && !qty.isZero() ? valueUsd.div(qty) : null,
       stale: parts.some((part) => part.stale),
+      // Without those of one position the rest would not add up.
+      parts: parts.every((part) => part.parts)
+        ? joinedParts(parts.flatMap((part) => part.parts ?? []))
+        : null,
     };
   });
 }

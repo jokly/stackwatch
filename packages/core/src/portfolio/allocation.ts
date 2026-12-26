@@ -80,7 +80,7 @@ export const byAccount = (snapshot: Snapshot, accounts: Account[]): AccountPart[
   );
 
 /** In the order of `accounts`, only those that have something. A debt is a position of its own. */
-export const positionsByAccount = (snapshot: Snapshot, accounts: Account[]) =>
+export const positionsByAccount = <One extends Account>(snapshot: Snapshot, accounts: One[]) =>
   accounts.flatMap((account) => {
     const positions = snapshot.positions
       .filter(({ accountId }) => accountId === account.id)

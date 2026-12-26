@@ -16,6 +16,7 @@ import { Notice } from "../../ui/Notice.tsx";
 import { Section, Skeleton, Stat } from "../../ui/Section.tsx";
 import { IncompleteHistory } from "../shared/HistoryProgress.tsx";
 import { Moves } from "../shared/Moves.tsx";
+import { Parts } from "../shared/Parts.tsx";
 import { NoSnapshot, SnapshotNotice, SnapshotStatus } from "../shared/Snapshot.tsx";
 import { TradeTable } from "../shared/TradeTable.tsx";
 
@@ -68,7 +69,9 @@ export function CoinScreen() {
           {coin.data && <Summary coin={coin.data} />}
         </>
       )}
-      {coin.data && coin.data.positions.length > 0 && <Places positions={coin.data.positions} />}
+      {coin.data && coin.data.positions.length > 0 && (
+        <Places asset={asset} positions={coin.data.positions} />
+      )}
       {(trades.isPending || trades.isError || shown.length > 0) && (
         <Section title="Trades" className="mt-12">
           {trades.isError && (
@@ -212,7 +215,7 @@ const PLACES: Column<Position>[] = [
   },
 ];
 
-function Places({ positions }: { positions: Position[] }) {
+function Places({ asset, positions }: { asset: string; positions: Position[] }) {
   return (
     <Section title="Where it is" className="mt-12">
       <DataTable
@@ -220,9 +223,10 @@ function Places({ positions }: { positions: Position[] }) {
         columns={PLACES}
         rows={positions}
         rowKey={({ account, protocol, type }) => `${account.id} ${protocol} ${type}`}
-        rowName={({ account, protocol }) =>
-          protocol ? `${protocol}, ${account.name}` : account.name
+        rowName={({ account, protocol, type }) =>
+          [type === "loan" && "Loan", protocol, account.name].filter(Boolean).join(", ")
         }
+        rowMore={({ parts }) => parts && <Parts of={asset} parts={parts} />}
       />
     </Section>
   );

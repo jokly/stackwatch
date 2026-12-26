@@ -44,7 +44,7 @@ What a screen is made of. All of it is on one page: `pnpm dev`, then `/design` (
 | A source and how its last sync went | `SourceRow` in a `ul` |
 | A mark next to a name: a loan, a manual record | `Badge` |
 | An action | `Button`; an icon alone: `IconButton` |
-| A list with numbers | `DataTable`. `detail: true` on the columns a phone does without, `rowAction` for what is done to a row, `rowLink` for a row that opens a card |
+| A list with numbers | `DataTable`. `detail: true` on the columns a phone does without, `rowMore` for what a row has besides its columns, opened under it at any width (the chains and contracts of a deposit), `rowAction` for what is done to a row, `rowLink` for a row that opens a card |
 | A period, buy or sell | `Segmented`; more than five options or long ones: `Select` |
 | A filter | `Select` with a `label`, in the `actions` of a `Section` |
 | A form | `Dialog`, `Field`, `Input`, `AmountInput` for an amount or `Select`, the parts of `screens/shared/form.tsx` |

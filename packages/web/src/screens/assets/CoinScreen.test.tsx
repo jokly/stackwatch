@@ -29,6 +29,7 @@ const SOL = {
       qty: "20",
       valueUsd: "3968.4",
       stale: false,
+      parts: null,
     },
     {
       account: { id: "bybit-earn", name: "Bybit Earn" },
@@ -37,6 +38,7 @@ const SOL = {
       qty: "4.5",
       valueUsd: "892.89",
       stale: false,
+      parts: null,
     },
   ],
 };
@@ -112,6 +114,67 @@ it("tells what a coin is worth, what it brought, where it lies, its trades and i
   ]);
   expect(await screen.findByRole("table", { name: "Trades" })).toBeTruthy();
   expect(await screen.findByRole("table", { name: "Deposits and withdrawals" })).toBeTruthy();
+});
+
+const VAULT = `https://basescan.org/address/0x${"a1".repeat(20)}`;
+const COIN = `https://etherscan.io/address/0x${"c0".repeat(20)}`;
+const IN_WALLET = {
+  ...SOL,
+  positions: [
+    ...SOL.positions,
+    {
+      ...SOL.positions[0],
+      account: { id: "evm:0x1", name: "Main" },
+      parts: [{ chain: "Base", qty: "20", name: null, url: null }],
+    },
+    {
+      ...SOL.positions[1],
+      account: { id: "evm:0x1", name: "Main" },
+      protocol: "Morpho",
+      parts: [
+        { chain: "Base", qty: "4", name: "Example Prime", url: VAULT },
+        { chain: "Ethereum", qty: "0.5", name: null, url: COIN },
+      ],
+    },
+  ],
+};
+
+it("opens the chains and contracts of what is in a wallet, and has nothing to open of an exchange", async () => {
+  open("/assets/coin/SOL", answers(IN_WALLET));
+  expect(await rows("Where it is")).toEqual([
+    "BBybit20$3,968.40",
+    "FFlexible SavingsBybit Earn4.5$892.89",
+    "MMain20$3,968.40",
+    "MMorphoMain4.5$892.89",
+  ]);
+  const table = within(screen.getByRole("table", { name: "Where it is" }));
+  expect(table.getAllByRole("button").map((button) => button.getAttribute("aria-label"))).toEqual([
+    "Details of Main",
+    "Details of Morpho, Main",
+  ]);
+  expect(table.queryByRole("listitem")).toBeNull();
+  const parts = () => table.getAllByRole("listitem").map((part) => part.textContent);
+
+  await userEvent.click(table.getByRole("button", { name: "Details of Main" }));
+  expect(parts()).toEqual(["Base20"]);
+  await userEvent.click(table.getByRole("button", { name: "Details of Morpho, Main" }));
+  expect(parts()).toEqual(["Base20", "Base · Example Prime4", "Ethereum0.5"]);
+  const links = table.getAllByRole("link");
+  expect(links.map((link) => [link.getAttribute("aria-label"), link.getAttribute("href")])).toEqual(
+    [
+      ["Open the contract of Example Prime on Base", VAULT],
+      ["Open the contract of SOL on Ethereum", COIN],
+    ],
+  );
+});
+
+it("hides the quantities of the parts in the private mode", async () => {
+  open("/assets/coin/SOL", answers(IN_WALLET));
+  await userEvent.click(await screen.findByRole("button", { name: "Hide amounts" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Details of Morpho, Main" }));
+  expect(screen.getAllByRole("listitem").map((part) => part.textContent)).toEqual(
+    expect.arrayContaining(["Base · Example Prime****", "Ethereum****"]),
+  );
 });
 
 it("of a stablecoin, or a coin never traded, shows what there is and no empty parts", async () => {

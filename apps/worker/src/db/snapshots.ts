@@ -24,6 +24,9 @@ import type { SnapshotStore, UncountedSnapshots } from "../use-cases/snapshots.t
 import type { SnapshotLog } from "../use-cases/sync.ts";
 import { snapshotPositions, snapshots } from "./schema.ts";
 
+/** Without the parts: only the latest snapshot is shown with them, and to read them takes CPU. */
+export const { parts: _parts, ...withoutParts } = getTableColumns(snapshotPositions);
+
 const DAY = 24 * 3_600_000;
 /** The start of the day of a time (UTC), in SQL. */
 export const dayOf = (at: SQL): SQL => sql`(${at} - ${at} % ${DAY})`;
@@ -111,7 +114,7 @@ export const d1Snapshots = (
           .where(sql`${id} in ${ids}`)
           .orderBy(takenAt),
         db
-          .select()
+          .select(withoutParts)
           .from(snapshotPositions)
           .where(sql`${snapshotPositions.snapshotId} in ${ids}`)
           .orderBy(snapshotPositions.asset),
@@ -157,7 +160,7 @@ export const d1Snapshots = (
           .where(sql`${id} in ${ids}`)
           .orderBy(takenAt),
         db
-          .select()
+          .select(withoutParts)
           .from(snapshotPositions)
           .where(
             and(
@@ -195,7 +198,7 @@ export const d1Snapshots = (
           .where(sql`${id} in ${ids}`)
           .orderBy(takenAt),
         db
-          .select()
+          .select(withoutParts)
           .from(snapshotPositions)
           .where(sql`${snapshotPositions.snapshotId} in ${ids}`),
       ]);
