@@ -15,7 +15,7 @@ export function Parts({ of, parts }: { of: string; parts: NonNullable<PositionPa
           key={i}
           className="col-span-3 grid min-h-9 grid-cols-subgrid items-center pointer-coarse:min-h-11"
         >
-          <span className="wrap-anywhere">
+          <span className="truncate" title={name ?? undefined}>
             {chain}
             {name && <span className="text-ink-soft"> · {name}</span>}
           </span>
