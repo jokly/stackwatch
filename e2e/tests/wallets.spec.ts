@@ -94,24 +94,30 @@ test("the chain and the contract of a deposit are on its screens and in MCP", as
   const name = "Open the contract of Steakhouse Prime USDC on Base";
 
   await page.getByRole("link", { name: "Stables" }).click();
-  const deposit = page
-    .getByRole("table", { name: "Deposits" })
-    .getByRole("row", { name: /Morpho/ });
-  await expect(deposit).toContainText("Base · Steakhouse Prime USDC");
-  await expect(deposit.getByRole("link", { name })).toHaveAttribute("href", url);
+  const deposits = page.getByRole("table", { name: "Deposits" });
+  await expect(deposits.getByRole("rowheader", { name: /Morpho/ })).toHaveText(
+    "MMorphoUSDC · Main",
+  );
+  await expect(deposits.getByRole("link")).toHaveCount(0);
+  await deposits.getByRole("button", { name: "Details of USDC in Morpho, Main" }).click();
+  await expect(deposits.getByRole("listitem")).toHaveText(["Base · Steakhouse Prime USDC1,000"]);
+  await expect(deposits.getByRole("link", { name })).toHaveAttribute("href", url);
+  // The rest is in the columns of a wide table.
+  await expect(deposits.getByRole("definition")).toHaveCount(0);
 
   // A phone: the same, and nothing is wider than the screen.
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect(deposits.getByRole("definition").first()).toBeVisible();
   await page.goto("/assets/coin/USDC");
-  const place = page
-    .getByRole("table", { name: "Where it is" })
-    .getByRole("row", { name: /Morpho/ });
-  await expect(place.getByRole("link", { name })).toHaveAttribute("href", url);
-  await expect(place.getByRole("link", { name })).toBeInViewport({ ratio: 1 });
+  const places = page.getByRole("table", { name: "Where it is" });
+  await places.getByRole("button", { name: "Details of Morpho, Main" }).click();
+  await expect(places.getByRole("link", { name })).toHaveAttribute("href", url);
+  await expect(places.getByRole("link", { name })).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate("document.documentElement.scrollWidth")).toBe(390);
   await page.goto("/assets/coin/ETH");
-  const places = page.getByRole("table", { name: "Where it is" });
-  await expect(places.getByRole("rowheader")).toHaveText(["MMainBase", "BBybit"]);
+  // Only the wallet has something to open, not Bybit.
+  await expect(places.getByRole("rowheader")).toHaveCount(2);
+  await expect(places.getByRole("button")).toHaveCount(1);
 
   const answer = await request.post("/mcp", {
     headers: {

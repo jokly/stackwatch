@@ -139,25 +139,41 @@ const IN_WALLET = {
   ],
 };
 
-it("tells the chains and contracts of what is in a wallet, and nothing of an exchange", async () => {
+it("opens the chains and contracts of what is in a wallet, and has nothing to open of an exchange", async () => {
   open("/assets/coin/SOL", answers(IN_WALLET));
   expect(await rows("Where it is")).toEqual([
     "BBybit20$3,968.40",
     "FFlexible SavingsBybit Earn4.5$892.89",
-    "MMainBase20$3,968.40",
-    "MMorphoMainBase · Example Prime · 4Ethereum · 0.54.5$892.89",
+    "MMain20$3,968.40",
+    "MMorphoMain4.5$892.89",
   ]);
-  const links = within(screen.getByRole("table", { name: "Where it is" })).getAllByRole("link");
+  const table = within(screen.getByRole("table", { name: "Where it is" }));
+  expect(table.getAllByRole("button").map((button) => button.getAttribute("aria-label"))).toEqual([
+    "Details of Main",
+    "Details of Morpho, Main",
+  ]);
+  expect(table.queryByRole("listitem")).toBeNull();
+  const parts = () => table.getAllByRole("listitem").map((part) => part.textContent);
+
+  await userEvent.click(table.getByRole("button", { name: "Details of Main" }));
+  expect(parts()).toEqual(["Base20"]);
+  await userEvent.click(table.getByRole("button", { name: "Details of Morpho, Main" }));
+  expect(parts()).toEqual(["Base20", "Base · Example Prime4", "Ethereum0.5"]);
+  const links = table.getAllByRole("link");
   expect(links.map((link) => [link.getAttribute("aria-label"), link.getAttribute("href")])).toEqual(
     [
       ["Open the contract of Example Prime on Base", VAULT],
       ["Open the contract of SOL on Ethereum", COIN],
     ],
   );
+});
 
-  await userEvent.click(screen.getByRole("button", { name: "Hide amounts" }));
-  expect((await rows("Where it is")).at(-1)).toBe(
-    "MMorphoMainBase · Example Prime · ****Ethereum · ********$****",
+it("hides the quantities of the parts in the private mode", async () => {
+  open("/assets/coin/SOL", answers(IN_WALLET));
+  await userEvent.click(await screen.findByRole("button", { name: "Hide amounts" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Details of Morpho, Main" }));
+  expect(screen.getAllByRole("listitem").map((part) => part.textContent)).toEqual(
+    expect.arrayContaining(["Base · Example Prime****", "Ethereum****"]),
   );
 });
 

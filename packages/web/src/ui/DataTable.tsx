@@ -40,6 +40,11 @@ interface DataTableProps<Row> {
    * details. Null for a row with nothing to do.
    */
   rowAction?: (row: Row) => ReactNode;
+  /**
+   * More of a row than its columns, opened under it at any width, after the details. Null for a row
+   * with nothing more: where the table is wide it has no button.
+   */
+  rowMore?: (row: Row) => ReactNode;
   /** Where a row leads, the router's link: `<Link to="/assets/coin/$asset" … />`. The whole row is pressed. */
   rowLink?: (row: Row) => ReactElement;
   /** The rows are not there yet: shows this many places for them. */
@@ -67,6 +72,7 @@ export function DataTable<Row>({
   rowName,
   defaultSort,
   rowAction,
+  rowMore,
   rowLink,
   loadingRows = 0,
   collapse,
@@ -85,6 +91,10 @@ export function DataTable<Row>({
       ? sortRows(listed, sorted.sort, { direction: sort.direction, text: sorted.text ?? false })
       : listed;
   const details = columns.filter((column) => column.detail);
+  const hasMore = rows.some((row) => Boolean(rowMore?.(row)));
+  const canOpen = details.length > 0 || hasMore;
+  /** Of the buttons: a wide table has nothing else to open. */
+  const openCell = cx("w-11", !hasMore && "@4xl:hidden");
   const hasTotal = columns.some((column) => column.total !== undefined);
 
   /** The same column again: the other way. */
@@ -141,7 +151,7 @@ export function DataTable<Row>({
               </th>
             ))}
             {rowAction && <td className={cx("sticky top-0 z-1 w-px bg-canvas", WIDE_CELL)} />}
-            {details.length > 0 && <td className="sticky top-0 z-1 w-11 bg-canvas @4xl:hidden" />}
+            {canOpen && <td className={cx("sticky top-0 z-1 bg-canvas", openCell)} />}
           </tr>
         </thead>
         <tbody>
@@ -161,6 +171,7 @@ export function DataTable<Row>({
           {shown.map((row, place) => {
             const key = rowKey(row);
             const open = opened.has(key);
+            const more = rowMore?.(row);
             const heading = group?.(row);
             const before = shown[place - 1];
             return (
@@ -206,42 +217,57 @@ export function DataTable<Row>({
                       {rowAction(row)}
                     </td>
                   )}
-                  {details.length > 0 && (
-                    <td className="w-11 text-right @4xl:hidden">
-                      <button
-                        type="button"
-                        aria-expanded={open}
-                        aria-label={`Details of ${rowName(row)}`}
-                        onClick={() => toggle(key)}
-                        className="-mr-2 inline-flex size-11 items-center justify-center rounded-control text-ink-soft hover:text-ink"
-                      >
-                        <ChevronDown
-                          aria-hidden
-                          className={cx("size-4 transition-transform", open && "rotate-180")}
-                        />
-                      </button>
+                  {canOpen && (
+                    <td className={cx("text-right", openCell)}>
+                      {(details.length > 0 || more) && (
+                        <button
+                          type="button"
+                          aria-expanded={open}
+                          aria-label={`Details of ${rowName(row)}`}
+                          onClick={() => toggle(key)}
+                          className={cx(
+                            "-mr-2 inline-flex size-11 items-center justify-center rounded-control text-ink-soft hover:text-ink",
+                            !more && "@4xl:hidden",
+                          )}
+                        >
+                          <ChevronDown
+                            aria-hidden
+                            className={cx("size-4 transition-transform", open && "rotate-180")}
+                          />
+                        </button>
+                      )}
                     </td>
                   )}
                 </tr>
                 {open && (
-                  <tr className="@4xl:hidden">
-                    <td colSpan={columns.length + 1} className="pb-4">
-                      <dl className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-control bg-panel p-3.5">
-                        {details.map((column) => {
-                          const value = column.cell(row);
-                          return (
-                            value !== null && (
-                              <div key={column.key}>
-                                <dt className="text-caption text-ink-soft">
-                                  <Header header={column.header} hint={column.hint} />
-                                </dt>
-                                <dd>{value}</dd>
-                              </div>
-                            )
-                          );
-                        })}
-                      </dl>
-                      {rowAction && <div className="mt-2 flex justify-end">{rowAction(row)}</div>}
+                  <tr className={cx(!more && "@4xl:hidden")}>
+                    <td colSpan={columns.length + (rowAction ? 2 : 1)} className="pb-4">
+                      {/* What is in it does not move the columns above. */}
+                      <div className="contain-inline-size rounded-control bg-panel p-3.5">
+                        {details.length > 0 && (
+                          <dl className="grid grid-cols-2 gap-x-6 gap-y-2 @4xl:hidden">
+                            {details.map((column) => {
+                              const value = column.cell(row);
+                              return (
+                                value !== null && (
+                                  <div key={column.key}>
+                                    <dt className="text-caption text-ink-soft">
+                                      <Header header={column.header} hint={column.hint} />
+                                    </dt>
+                                    <dd>{value}</dd>
+                                  </div>
+                                )
+                              );
+                            })}
+                          </dl>
+                        )}
+                        {more && (
+                          <div className={cx(details.length > 0 && "mt-3 @4xl:mt-0")}>{more}</div>
+                        )}
+                      </div>
+                      {rowAction && (
+                        <div className="mt-2 flex justify-end @4xl:hidden">{rowAction(row)}</div>
+                      )}
                     </td>
                   </tr>
                 )}
@@ -284,7 +310,7 @@ export function DataTable<Row>({
                 </td>
               ))}
               {rowAction && <td className={WIDE_CELL} />}
-              {details.length > 0 && <td className="@4xl:hidden" />}
+              {canOpen && <td className={openCell} />}
             </tr>
           </tfoot>
         )}

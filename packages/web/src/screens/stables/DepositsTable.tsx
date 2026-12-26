@@ -11,15 +11,10 @@ const COLUMNS: Column<StableDeposit>[] = [
     key: "deposit",
     header: "Deposit",
     text: true,
-    cell: ({ protocol, asset, account, qty, parts }) => (
+    cell: ({ protocol, asset, account, qty }) => (
       <Asset
         symbol={protocol}
-        name={
-          <>
-            {`${asset} · ${account}`}
-            <Parts of={asset} parts={parts} />
-          </>
-        }
+        name={`${asset} · ${account}`}
         badge={qty === "0" && <Badge>Closed</Badge>}
       />
     ),
@@ -71,7 +66,8 @@ export function DepositsTable({ deposits }: { deposits: StableDeposit[] }) {
       columns={COLUMNS}
       rows={deposits}
       rowKey={({ accountId, protocol, asset }) => `${accountId}/${protocol}/${asset}`}
-      rowName={({ protocol, asset }) => `${asset} in ${protocol}`}
+      rowName={({ protocol, asset, account }) => `${asset} in ${protocol}, ${account}`}
+      rowMore={({ asset, parts }) => parts && <Parts of={asset} parts={parts} />}
     />
   );
 }

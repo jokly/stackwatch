@@ -192,23 +192,16 @@ function Summary({ coin: { historyComplete, held, ...traded } }: { coin: AssetDe
   );
 }
 
-const places = (asset: string): Column<Position>[] => [
+const PLACES: Column<Position>[] = [
   {
     key: "account",
     header: "Account",
     text: true,
     // As on "Stables": the protocol first, the account under it.
-    cell: ({ account, protocol, type, parts }) => (
+    cell: ({ account, protocol, type }) => (
       <Asset
         symbol={protocol ?? account.name}
-        name={
-          protocol === null && parts === null ? undefined : (
-            <>
-              {protocol !== null && account.name}
-              <Parts of={asset} parts={parts} />
-            </>
-          )
-        }
+        name={protocol === null ? undefined : account.name}
         badge={type === "loan" && <Badge>Loan</Badge>}
       />
     ),
@@ -227,12 +220,13 @@ function Places({ asset, positions }: { asset: string; positions: Position[] }) 
     <Section title="Where it is" className="mt-12">
       <DataTable
         label="Where it is"
-        columns={places(asset)}
+        columns={PLACES}
         rows={positions}
         rowKey={({ account, protocol, type }) => `${account.id} ${protocol} ${type}`}
-        rowName={({ account, protocol }) =>
-          protocol ? `${protocol}, ${account.name}` : account.name
+        rowName={({ account, protocol, type }) =>
+          [type === "loan" && "Loan", protocol, account.name].filter(Boolean).join(", ")
         }
+        rowMore={({ parts }) => parts && <Parts of={asset} parts={parts} />}
       />
     </Section>
   );
