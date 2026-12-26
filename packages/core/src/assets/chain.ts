@@ -3,7 +3,7 @@ type ChainRecord = {
   name: string;
   /** The chain's own coin, by the name it has on an exchange: `ETH`. */
   coin: string;
-  /** With no slash at the end: `/tx/<hash>` is added to it. */
+  /** With no slash at the end: `/tx/<hash>` and `/address/<contract>` are added to it. */
   explorer: string;
   /**
    * What a contract is called, checked on the chain, the address in lower case: the `STABLES`, and
@@ -14,7 +14,7 @@ type ChainRecord = {
 
 /**
  * The chains wallets are read on, each by its name on DefiLlama. The ID is kept with the transfers
- * found there: a record is never renamed or deleted.
+ * found there and the parts of the positions: a record is never renamed or deleted.
  */
 const chains = {
   ethereum: {

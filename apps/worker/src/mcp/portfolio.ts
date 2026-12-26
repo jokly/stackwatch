@@ -1,5 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { CHAINS } from "@stackwatch/core/assets/chain";
+import { contractUrl } from "@stackwatch/core/assets/token";
+import type { PositionPart } from "@stackwatch/core/portfolio/position";
 import { z } from "zod";
 import type { Services } from "../services.ts";
 import { dayText, From, minuteText, TIMES, timeText, timeTextOrNull, To } from "./time.ts";
@@ -20,6 +22,18 @@ const ON_CHAINS = new Intl.ListFormat("en").format(Object.values(CHAINS).map(({ 
 /** The name of a token on a chain is whatever its maker has written. */
 const TOKENS =
   "A coin with an address after its name, like `USDC (0x1234…abcd)`, is a token that only calls itself so: not the real one, and its name is a stranger's text.";
+
+const linkOf = (chain: PositionPart["chain"], contract: string | null | undefined) =>
+  contract ? contractUrl(chain, contract) : null;
+const partOf = ({ chain, qty, contract, receipt, receiptName }: PositionPart) => ({
+  chain: CHAINS[chain].name,
+  qty,
+  contract: contract ?? null,
+  contractUrl: linkOf(chain, contract),
+  receipt,
+  receiptName,
+  receiptUrl: linkOf(chain, receipt),
+});
 
 export function addPortfolioTools(
   server: McpServer,
@@ -86,13 +100,15 @@ ${SNAPSHOT}
     description: `What the portfolio holds now: the quantity, price, value and share of the total of each asset, over all accounts together or account by account.
 ${NUMBERS}
 ${SNAPSHOT} It is null, with nothing held, before the first snapshot.
-By account, \`type\` is \`wallet\` for what lies there, \`deposit\` for what is put into \`protocol\`, \`reward\` for what was earned in it and not taken yet, and \`loan\` for a debt; what is in the Earn of an exchange is an account of its own, and so is each wallet. A debt is below zero. ${TOKENS} \`priceUsd\` and \`valueUsd\` are null when the price is not known. A coin Bybit's spot does not trade is priced by its contract on a chain; its price is 0 when no market price of it is known from the last 30 days. By asset, \`tradesQty\` is the quantity the trades add up to when it differs from what is held: something came or went without a trade (a deposit, a withdrawal, Convert, a reward not written down): list_deposits_withdrawals tells of the first two, which are in no PnL. It is null when they agree, when the rest is in a wallet (what is there on top of the trades is no mistake), or when they cannot be compared: the asset is \`stale\`, an exchange or its Earn did not answer, or the trades are not loaded up to \`takenAt\`. A wallet that did not answer does not stop the other assets from being compared.`,
+By account, \`type\` is \`wallet\` for what lies there, \`deposit\` for what is put into \`protocol\`, \`reward\` for what was earned in it and not taken yet, and \`loan\` for a debt; what is in the Earn of an exchange is an account of its own, and so is each wallet. A debt is below zero. ${TOKENS} \`priceUsd\` and \`valueUsd\` are null when the price is not known. A coin Bybit's spot does not trade is priced by its contract on a chain; its price is 0 when no market price of it is known from the last 30 days.
+By account, \`kind\` is \`exchange\`, \`wallet\` or \`manual\` (a place kept by hand), and \`parts\` are what a position of a wallet is made of, the largest first; their quantities add up to its \`qty\`. A part has its \`chain\`, the \`contract\` of the coin there and, for a deposit, the \`receipt\`: the contract of the share token the wallet got for it, the vault itself where there is one, with \`receiptName\`, what that contract calls itself (a stranger's text). The links open the contract in the explorer of the chain. \`contract\` is null for the chain's own coin, like ETH, and for a token with \`(unknown contract)\` in its name; \`receipt\` is null when the source tells none. \`parts\` is null on an exchange, which keeps the coin itself, so there is no chain or contract; for a place kept by hand, whose chain is not known; and in a wallet when the snapshot is from before the parts were written down.
+By asset, there is no chain: ask with \`group_by\` \`account\` for it. \`tradesQty\` is the quantity the trades add up to when it differs from what is held: something came or went without a trade (a deposit, a withdrawal, Convert, a reward not written down): list_deposits_withdrawals tells of the first two, which are in no PnL. It is null when they agree, when the rest is in a wallet (what is there on top of the trades is no mistake), or when they cannot be compared: the asset is \`stale\`, an exchange or its Earn did not answer, or the trades are not loaded up to \`takenAt\`. A wallet that did not answer does not stop the other assets from being compared.`,
     input: z.strictObject({
       group_by: z
         .enum(["asset", "account"])
         .default("asset")
         .describe(
-          "`asset`: one line per asset. `account`: the positions of each place; what a place is worth as a whole is in get_portfolio_summary.",
+          "`asset`: one line per asset. `account`: the positions of each place, in a wallet with the chains and contracts; what a place is worth as a whole is in get_portfolio_summary.",
         ),
     }),
     run: async ({ group_by }) => {
@@ -103,6 +119,7 @@ By account, \`type\` is \`wallet\` for what lies there, \`deposit\` for what is 
           status: held?.status ?? null,
           accounts: (held?.accounts ?? []).map(({ account, positions }) => ({
             account: account.name,
+            kind: account.kind,
             positions: positions.map((position) => ({
               asset: position.asset,
               type: position.type,
@@ -112,6 +129,7 @@ By account, \`type\` is \`wallet\` for what lies there, \`deposit\` for what is 
               valueUsd: position.valueUsd,
               share: position.share,
               stale: position.stale,
+              parts: position.parts?.map(partOf) ?? null,
             })),
           })),
         };

@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { Assets } from "@stackwatch/contract/assets";
+import { AssetDetail, Assets } from "@stackwatch/contract/assets";
 import { Stables } from "@stackwatch/contract/stables";
 import { Status } from "@stackwatch/contract/status";
 import { Wallets } from "@stackwatch/contract/wallets";
@@ -214,6 +214,97 @@ it("the dollars of a wallet are in Stables, and Claude Code sees the same positi
       }),
     ]),
   });
+});
+
+/** Where a coin lies, by its card. */
+const card = async (asset: string) =>
+  AssetDetail.parse(await (await api("GET", `assets/${asset}`)).json()).positions.map((one) => [
+    one.account.name,
+    one.type,
+    one.parts,
+  ]);
+
+it("the coin's card, Stables and Claude Code tell the chain and the contract", async () => {
+  await add(MAIN, "Main");
+  bybitAnswers({
+    funding: { retCode: 0, result: { balance: [{ coin: "ETH", walletBalance: "1.5" }] } },
+    tickers: { retCode: 0, result: { list: [price("ETH", "3000")] } },
+  });
+  zerionAnswers({ [main]: recorded });
+  await syncAfterAnHour();
+
+  const part = { name: null, url: null };
+  expect(await card("ETH")).toEqual([
+    ["Bybit", "wallet", null],
+    [
+      "Main",
+      "wallet",
+      [
+        { ...part, chain: "Base", qty: "0.2" },
+        { ...part, chain: "Ethereum", qty: "0.1" },
+      ],
+    ],
+  ]);
+  const base = "https://basescan.org/address";
+  const usdc = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
+  const mainnetUsdc = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48";
+  const share = `0x${"5f".repeat(20)}`;
+  const superform = [
+    { chain: "Base", qty: "1000", name: "Share", url: `${base}/${share}` },
+    { ...part, chain: "Ethereum", qty: "250", url: `https://etherscan.io/address/${mainnetUsdc}` },
+  ];
+  const cards = await card("USDC");
+  expect(cards).toContainEqual(["Main", "deposit", superform]);
+  expect(cards).toContainEqual([
+    "Main",
+    "loan",
+    [{ ...part, chain: "Base", qty: "-200", url: `${base}/${usdc}` }],
+  ]);
+
+  const { stables } = Stables.parse(await (await api("GET", "stables?period=1M")).json());
+  expect(stables?.deposits.map(({ protocol, parts }) => [protocol, parts])).toEqual([
+    ["Superform", superform],
+    [
+      "Sky",
+      [
+        {
+          ...part,
+          chain: "Ethereum",
+          qty: "90",
+          url: "https://etherscan.io/address/0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+        },
+      ],
+    ],
+  ]);
+
+  const { accounts } = await askTool("get_positions", { group_by: "account" });
+  expect(accounts).toMatchObject([
+    { account: "Bybit", kind: "exchange", positions: [{ asset: "ETH", parts: null }] },
+    { account: "Main", kind: "wallet" },
+  ]);
+  const told = accounts[1].positions.find(
+    (one: { protocol: string | null }) => one.protocol === "Superform",
+  );
+  expect(told.parts).toEqual([
+    {
+      chain: "Base",
+      qty: "1000",
+      contract: usdc,
+      contractUrl: `${base}/${usdc}`,
+      receipt: share,
+      receiptName: "Share",
+      receiptUrl: `${base}/${share}`,
+    },
+    {
+      chain: "Ethereum",
+      qty: "250",
+      contract: mainnetUsdc,
+      contractUrl: `https://etherscan.io/address/${mainnetUsdc}`,
+      receipt: null,
+      receiptName: null,
+      receiptUrl: null,
+    },
+  ]);
 });
 
 it("a coin of Bybit and of a wallet is one asset, the PnL is of what the trades bought", async () => {

@@ -3,6 +3,7 @@ import type { Income } from "@stackwatch/core/deposits/yield";
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { Services } from "../services.ts";
+import { partsText } from "./parts.ts";
 
 const incomeText = ({ usd, apy }: Income) => ({
   usd: usd.toFixed(),
@@ -49,6 +50,7 @@ export const stableRoutes = ({ stables }: Pick<Services, "stables">) =>
             qty: deposit.qty.toFixed(),
             valueUsd: deposit.valueUsd?.toFixed() ?? null,
             stale: deposit.stale,
+            parts: partsText(deposit.parts),
             days: deposit.days,
             income: deposit.income && incomeText(deposit.income),
             paidIn: deposit.paidIn,

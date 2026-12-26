@@ -1,6 +1,7 @@
-import { type Decimal, sum, ZERO } from "../common/decimal.ts";
+import { type Decimal, ZERO } from "../common/decimal.ts";
 import {
   type Balance,
+  joinedParts,
   type Position,
   type PositionPart,
   positionsOf,
@@ -89,7 +90,7 @@ export function walletPositions(accountId: string, tokens: HeldToken[]): Positio
   );
 }
 
-/** One for each contract on each chain. What is not an address is left out: it would go into a link. */
+/** What is not an address is left out: it would go into a link. */
 function partsOf(tokens: HeldToken[], type: PositionType): PositionPart[] {
   const parts = tokens
     .filter(({ qty }) => !qty.isZero())
@@ -103,11 +104,7 @@ function partsOf(tokens: HeldToken[], type: PositionType): PositionPart[] {
         receiptName: (share && nameOf(receiptName ?? "", LONGEST)) || null,
       };
     });
-  return [...Map.groupBy(parts, (one) => `${one.chain} ${one.contract} ${one.receipt}`).values()]
-    .flatMap(([first, ...rest]) =>
-      first ? { ...first, qty: sum([first, ...rest].map(({ qty }) => qty)) } : [],
-    )
-    .toSorted((a, b) => b.qty.abs().comparedTo(a.qty.abs()) ?? 0);
+  return joinedParts(parts);
 }
 
 const isPriced = ({ valueUsd, priceUsd }: HeldToken) =>

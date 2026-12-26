@@ -6,11 +6,16 @@ import type { WalletStore } from "../use-cases/wallets.ts";
 import { accounts } from "./schema.ts";
 
 export const d1Accounts = (db: DrizzleD1Database): PortfolioAccounts => ({
-  oldestFirst: () =>
-    db
-      .select({ id: accounts.id, name: accounts.name })
+  oldestFirst: async () => {
+    const rows = await db
+      .select({ id: accounts.id, name: accounts.name, type: accounts.type })
       .from(accounts)
-      .orderBy(accounts.createdAt, accounts.id),
+      .orderBy(accounts.createdAt, accounts.id);
+    return rows.map(({ type, ...account }) => ({
+      ...account,
+      kind: type === "evm_wallet" ? "wallet" : type,
+    }));
+  },
 });
 
 export const d1Wallets = (db: DrizzleD1Database): WalletStore => ({

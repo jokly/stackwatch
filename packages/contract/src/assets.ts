@@ -2,6 +2,26 @@ import { z } from "zod";
 
 // Money, quantities and ratios are text with every digit. A ratio of 0.0412 is 4.12%.
 
+/**
+ * What a position of a wallet is made of, the largest first: the quantities add up to its own. Null
+ * for what is not in a wallet, and in a snapshot from before it was written down.
+ */
+export const PositionParts = z
+  .array(
+    z.object({
+      /** As a person reads it: `Base`. */
+      chain: z.string(),
+      /** Below zero for a loan. */
+      qty: z.string(),
+      /** What the share token of a deposit calls itself, like a vault: a stranger's text. */
+      name: z.string().nullable(),
+      /** The contract in the explorer of the chain; null for the chain's own coin. */
+      url: z.string().nullable(),
+    }),
+  )
+  .nullable();
+export type PositionParts = z.infer<typeof PositionParts>;
+
 /** `GET /api/assets`: what the latest snapshot holds. Empty before the first one. */
 export const Assets = z.object({
   /** False while the trade history loads: the average prices and the PnL are of a part of it. */
@@ -62,6 +82,7 @@ export const AssetDetail = z.object({
       /** Null when no source tells the price. */
       valueUsd: z.string().nullable(),
       stale: z.boolean(),
+      parts: PositionParts,
     }),
   ),
 });

@@ -19,6 +19,14 @@ export type PositionPart = {
   receiptName: string | null;
 };
 
+/** One part for each contract on each chain, the largest first. */
+export const joinedParts = (parts: PositionPart[]): PositionPart[] =>
+  [...Map.groupBy(parts, (one) => `${one.chain} ${one.contract} ${one.receipt}`).values()]
+    .flatMap(([first, ...rest]) =>
+      first ? { ...first, qty: sum([first, ...rest].map(({ qty }) => qty)) } : [],
+    )
+    .toSorted((a, b) => b.qty.abs().comparedTo(a.qty.abs()) ?? 0);
+
 /** What an account has of an asset, or owes. */
 export type Position = {
   accountId: string;
