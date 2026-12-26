@@ -4,16 +4,22 @@ import { Asset } from "../../ui/Asset.tsx";
 import { Badge } from "../../ui/Badge.tsx";
 import { type Column, DataTable } from "../../ui/DataTable.tsx";
 import { Change, Dash, Money } from "../../ui/Money.tsx";
+import { Parts } from "../shared/Parts.tsx";
 
 const COLUMNS: Column<StableDeposit>[] = [
   {
     key: "deposit",
     header: "Deposit",
     text: true,
-    cell: ({ protocol, asset, account, qty }) => (
+    cell: ({ protocol, asset, account, qty, parts }) => (
       <Asset
         symbol={protocol}
-        name={`${asset} · ${account}`}
+        name={
+          <>
+            {`${asset} · ${account}`}
+            <Parts of={asset} parts={parts} />
+          </>
+        }
         badge={qty === "0" && <Badge>Closed</Badge>}
       />
     ),

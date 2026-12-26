@@ -4,7 +4,7 @@ import morpho from "@stackwatch/worker/test/zerion/morpho.json" with { type: "js
 import positions from "@stackwatch/worker/test/zerion/positions.json" with { type: "json" };
 import transactions from "@stackwatch/worker/test/zerion/transactions.json" with { type: "json" };
 import type { Page } from "@playwright/test";
-import { bybitLoaded, expect, test } from "./stackwatch.ts";
+import { bybitLoaded, expect, MCP_TOKEN, test } from "./stackwatch.ts";
 
 const ADDRESS = "0xabcdef0123456789abcdef0123456789abcdef01";
 
@@ -80,4 +80,52 @@ test("a transfer into a protocol is found in the wallet's history, and may be le
   );
   await found.getByRole("button", { name: /^Don't count/ }).click();
   await expect(found.getByText("Not counted")).toBeVisible();
+});
+
+test("the chain and the contract of a deposit are on its screens and in MCP", async ({
+  page,
+  request,
+  sources,
+}) => {
+  onBybit(sources);
+  sources[`/v1/wallets/${ADDRESS}/positions/`] = morpho;
+  await addWallet(page);
+  const url = "https://basescan.org/address/0xbeef0e0834849acc03f0089f01f4f1eeb06873c9";
+  const name = "Open the contract of Steakhouse Prime USDC on Base";
+
+  await page.getByRole("link", { name: "Stables" }).click();
+  const deposit = page
+    .getByRole("table", { name: "Deposits" })
+    .getByRole("row", { name: /Morpho/ });
+  await expect(deposit).toContainText("Base · Steakhouse Prime USDC");
+  await expect(deposit.getByRole("link", { name })).toHaveAttribute("href", url);
+
+  // A phone: the same, and nothing is wider than the screen.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/assets/coin/USDC");
+  const place = page
+    .getByRole("table", { name: "Where it is" })
+    .getByRole("row", { name: /Morpho/ });
+  await expect(place.getByRole("link", { name })).toHaveAttribute("href", url);
+  await expect(place.getByRole("link", { name })).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate("document.documentElement.scrollWidth")).toBe(390);
+  await page.goto("/assets/coin/ETH");
+  const places = page.getByRole("table", { name: "Where it is" });
+  await expect(places.getByRole("rowheader")).toHaveText(["MMainBase", "BBybit"]);
+
+  const answer = await request.post("/mcp", {
+    headers: {
+      Accept: "application/json, text/event-stream",
+      Authorization: `Bearer ${MCP_TOKEN}`,
+    },
+    data: {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name: "get_positions", arguments: { group_by: "account" } },
+    },
+  });
+  expect(await answer.text()).toContain(
+    String.raw`\"receiptName\":\"Steakhouse Prime USDC\",\"receiptUrl\":\"${url}\"`,
+  );
 });

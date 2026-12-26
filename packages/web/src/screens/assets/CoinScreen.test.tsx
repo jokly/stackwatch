@@ -29,6 +29,7 @@ const SOL = {
       qty: "20",
       valueUsd: "3968.4",
       stale: false,
+      parts: null,
     },
     {
       account: { id: "bybit-earn", name: "Bybit Earn" },
@@ -37,6 +38,7 @@ const SOL = {
       qty: "4.5",
       valueUsd: "892.89",
       stale: false,
+      parts: null,
     },
   ],
 };
@@ -112,6 +114,51 @@ it("tells what a coin is worth, what it brought, where it lies, its trades and i
   ]);
   expect(await screen.findByRole("table", { name: "Trades" })).toBeTruthy();
   expect(await screen.findByRole("table", { name: "Deposits and withdrawals" })).toBeTruthy();
+});
+
+const VAULT = `https://basescan.org/address/0x${"a1".repeat(20)}`;
+const COIN = `https://etherscan.io/address/0x${"c0".repeat(20)}`;
+const IN_WALLET = {
+  ...SOL,
+  positions: [
+    ...SOL.positions,
+    {
+      ...SOL.positions[0],
+      account: { id: "evm:0x1", name: "Main" },
+      parts: [{ chain: "Base", qty: "20", name: null, url: null }],
+    },
+    {
+      ...SOL.positions[1],
+      account: { id: "evm:0x1", name: "Main" },
+      protocol: "Morpho",
+      parts: [
+        { chain: "Base", qty: "4", name: "Example Prime", url: VAULT },
+        { chain: "Ethereum", qty: "0.5", name: null, url: COIN },
+      ],
+    },
+  ],
+};
+
+it("tells the chains and contracts of what is in a wallet, and nothing of an exchange", async () => {
+  open("/assets/coin/SOL", answers(IN_WALLET));
+  expect(await rows("Where it is")).toEqual([
+    "BBybit20$3,968.40",
+    "FFlexible SavingsBybit Earn4.5$892.89",
+    "MMainBase20$3,968.40",
+    "MMorphoMainBase · Example Prime · 4Ethereum · 0.54.5$892.89",
+  ]);
+  const links = within(screen.getByRole("table", { name: "Where it is" })).getAllByRole("link");
+  expect(links.map((link) => [link.getAttribute("aria-label"), link.getAttribute("href")])).toEqual(
+    [
+      ["Open the contract of Example Prime on Base", VAULT],
+      ["Open the contract of SOL on Ethereum", COIN],
+    ],
+  );
+
+  await userEvent.click(screen.getByRole("button", { name: "Hide amounts" }));
+  expect((await rows("Where it is")).at(-1)).toBe(
+    "MMorphoMainBase · Example Prime · ****Ethereum · ********$****",
+  );
 });
 
 it("of a stablecoin, or a coin never traded, shows what there is and no empty parts", async () => {
