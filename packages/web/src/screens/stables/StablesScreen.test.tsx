@@ -13,6 +13,7 @@ const SAVINGS = {
   qty: "2000",
   valueUsd: "2000",
   stale: false,
+  parts: null as object[] | null,
   days: 30,
   income: { usd: "8.2", apy: "0.0512" },
   paidIn: "USDT",
@@ -85,6 +86,26 @@ it("shows the total, the income with its days and APY, and why a new deposit has
   expect(screen.getAllByText("5.12%")).not.toHaveLength(0);
   expect((await row(/Flexible Savings/)).getByText("+$8.20")).toBeTruthy();
   expect((await row(/Sky/)).getByText("3 of 7 days")).toBeTruthy();
+});
+
+it("opens the chain and the contract of a deposit of a wallet, under its other details", async () => {
+  const url = `https://etherscan.io/address/0x${"a3".repeat(20)}`;
+  const parts = [{ chain: "Ethereum", qty: "149", name: null, url }];
+  open("/stables", site({ deposits: [SAVINGS, { ...SHARES, parts }] }));
+  expect((await screen.findByRole("rowheader", { name: /Sky/ })).textContent).toBe(
+    "SSkysUSDS · Main",
+  );
+  const table = within(screen.getByRole("table", { name: "Deposits" }));
+  await userEvent.click(
+    table.getByRole("button", { name: "Details of USDT in Flexible Savings, Bybit Earn" }),
+  );
+  expect(table.queryByRole("listitem")).toBeNull();
+
+  await userEvent.click(table.getByRole("button", { name: "Details of sUSDS in Sky, Main" }));
+  const part = table.getByRole("listitem");
+  expect(part.textContent).toBe("Ethereum149");
+  const link = within(part).getByRole("link", { name: "Open the contract of sUSDS on Ethereum" });
+  expect(link.getAttribute("href")).toBe(url);
 });
 
 it("too little data and a history that is loading are said, not shown as a zero", async () => {

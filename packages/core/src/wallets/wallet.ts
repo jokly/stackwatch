@@ -1,12 +1,14 @@
 import { type Decimal, ZERO } from "../common/decimal.ts";
 import {
   type Balance,
+  joinedParts,
   type Position,
+  type PositionPart,
   positionsOf,
   type PositionType,
 } from "../portfolio/position.ts";
 import { refuseFaults } from "../common/refusal.ts";
-import { assetOf, shortAddress, type Token } from "../assets/token.ts";
+import { assetOf, isAddress, nameOf, shortAddress, type Token } from "../assets/token.ts";
 
 /** An address on the chains, an account of its own. */
 export type Wallet = { accountId: string; address: string; name: string };
@@ -50,7 +52,12 @@ export type HeldToken = Token & {
   priceUsd: Decimal | null;
   /** The contract of the share token the wallet got for a deposit, on the same chain. */
   receipt: string | null;
+  /** What the share token calls itself, when the source tells it. */
+  receiptName?: string | null;
 };
+
+/** The longest name of a share token that is kept. */
+const LONGEST = 40;
 
 /**
  * One position for a coin, whatever chains it is on, unless it is in different protocols. A token
@@ -70,9 +77,34 @@ export function walletPositions(accountId: string, tokens: HeldToken[]): Positio
         accountId,
         type === "loan" ? held.map(owed) : held,
         (asset) => prices.get(asset) ?? null,
-      ).map((position) => ({ ...position, type, protocol })),
+      ).map((position) => ({
+        ...position,
+        type,
+        protocol,
+        parts: partsOf(
+          held.filter(({ asset }) => asset === position.asset),
+          type,
+        ),
+      })),
     ),
   );
+}
+
+/** What is not an address is left out: it would go into a link. */
+function partsOf(tokens: HeldToken[], type: PositionType): PositionPart[] {
+  const parts = tokens
+    .filter(({ qty }) => !qty.isZero())
+    .map(({ chain, contract, receipt, receiptName, qty }): PositionPart => {
+      const share = receipt !== null && isAddress(receipt) ? receipt : null;
+      return {
+        chain,
+        qty: type === "loan" ? qty.negated() : qty,
+        contract: contract && !isAddress(contract) ? undefined : contract,
+        receipt: share,
+        receiptName: (share && nameOf(receiptName ?? "", LONGEST)) || null,
+      };
+    });
+  return joinedParts(parts);
 }
 
 const isPriced = ({ valueUsd, priceUsd }: HeldToken) =>

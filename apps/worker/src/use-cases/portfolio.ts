@@ -63,7 +63,9 @@ export type TradeSums = {
   /** After `from`, through `to`, oldest first; Earn's interest in coins is not in it. */
   between(range: TimeWindow): Promise<TradeSum[]>;
 };
-export type PortfolioAccounts = { oldestFirst(): Promise<Account[]> };
+export type PortfolioAccounts = {
+  oldestFirst(): Promise<(Account & { kind: "exchange" | "wallet" | "manual" })[]>;
+};
 
 /** The points of one answer: a year of days, 15 days of hours. */
 const HISTORY_PAGE = 366;

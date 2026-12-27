@@ -4,6 +4,7 @@ import { Asset } from "../../ui/Asset.tsx";
 import { Badge } from "../../ui/Badge.tsx";
 import { type Column, DataTable } from "../../ui/DataTable.tsx";
 import { Change, Dash, Money } from "../../ui/Money.tsx";
+import { Parts } from "../shared/Parts.tsx";
 
 const COLUMNS: Column<StableDeposit>[] = [
   {
@@ -65,7 +66,8 @@ export function DepositsTable({ deposits }: { deposits: StableDeposit[] }) {
       columns={COLUMNS}
       rows={deposits}
       rowKey={({ accountId, protocol, asset }) => `${accountId}/${protocol}/${asset}`}
-      rowName={({ protocol, asset }) => `${asset} in ${protocol}`}
+      rowName={({ protocol, asset, account }) => `${asset} in ${protocol}, ${account}`}
+      rowMore={({ asset, parts }) => parts && <Parts of={asset} parts={parts} />}
     />
   );
 }

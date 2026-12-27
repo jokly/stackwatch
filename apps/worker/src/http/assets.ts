@@ -2,6 +2,7 @@ import type { AssetDetail, Assets } from "@stackwatch/contract/assets";
 import type { Holding } from "@stackwatch/core/portfolio/holding";
 import { Hono } from "hono";
 import type { Services } from "../services.ts";
+import { partsText } from "./parts.ts";
 
 const rowOf = (holding: Holding) => ({
   asset: holding.asset,
@@ -42,6 +43,7 @@ export const assetRoutes = ({ assets }: Pick<Services, "assets">) =>
           qty: position.qty.toFixed(),
           valueUsd: position.valueUsd?.toFixed() ?? null,
           stale: position.stale,
+          parts: partsText(position.parts),
         })),
       } satisfies AssetDetail);
     });

@@ -128,6 +128,7 @@ const POSITION_COLUMNS: Column<DemoPosition>[] = [
   {
     key: "apy",
     header: "APY",
+    detail: true,
     cell: (position) => (position.apy === null ? <Dash /> : percent(position.apy)),
   },
   { key: "income", header: "Income", cell: (position) => <Change value={position.income} /> },
@@ -220,7 +221,7 @@ export function Numbers() {
       <Specimen
         title="Table"
         from="DataTable.tsx"
-        note="Sorted by a button in the header. Where it is narrow, two or three columns stay and the rest opens under the row; nothing scrolls sideways. A dotted line marks a value carried over, a triangle a quantity that differs from the trades. Rows of crumbs are put away under one that opens them. A row that leads to a card of its own is pressed as a whole. Rows in the order of time go under a heading of their day."
+        note="Sorted by a button in the header. Where it is narrow, two or three columns stay and the rest opens under the row; nothing scrolls sideways. What a row has besides its columns opens under it at any width. A dotted line marks a value carried over, a triangle a quantity that differs from the trades. Rows of crumbs are put away under one that opens them. A row that leads to a card of its own is pressed as a whole. Rows in the order of time go under a heading of their day."
       >
         <DataTable
           label="Assets"
@@ -239,6 +240,7 @@ export function Numbers() {
             rows={POSITIONS}
             rowKey={(position) => position.protocol + String(position.loan)}
             rowName={(position) => position.protocol}
+            rowMore={(position) => !position.loan && `${position.token}, in one contract`}
           />
           <DataTable
             label="Trades"

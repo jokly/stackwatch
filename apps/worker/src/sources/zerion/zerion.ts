@@ -44,7 +44,11 @@ const Positions = z.object({
         flags: z.object({ displayable: z.boolean() }),
         /** The share token the wallet has got for a deposit. */
         receipt: z
-          .object({ fungible_info: z.object({ implementations: Contracts }).nullish() })
+          .object({
+            fungible_info: z
+              .object({ name: z.string().nullish(), implementations: Contracts })
+              .nullish(),
+          })
           .nullish(),
       }),
       relationships: z.object({
@@ -225,6 +229,7 @@ function held({ data }: Answer): HeldToken[] {
       valueUsd: attributes.value ?? null,
       priceUsd: attributes.price ?? null,
       receipt: contractOn(chain, attributes.receipt?.fungible_info?.implementations ?? []) ?? null,
+      receiptName: attributes.receipt?.fungible_info?.name ?? null,
     };
   });
 }

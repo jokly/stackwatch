@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PositionParts } from "./assets.ts";
 import { BarUnit, barDay, HistoryPeriod } from "./portfolio.ts";
 
 // Money, quantities and ratios are text with every digit. A ratio of 0.0412 is 4.12%.
@@ -41,6 +42,8 @@ export const Stables = z.object({
           valueUsd: z.string().nullable(),
           /** Carried over from an earlier snapshot. */
           stale: z.boolean(),
+          /** Null also for a closed one. */
+          parts: PositionParts,
           /** Of the period, those there is data of; null while the history of interest loads, or without a price. */
           days: z.number().nullable(),
           /** Over `days`; null when they are less than a week. */

@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import type * as chains from "./chain.ts";
-import { assetOf, type Token, transactionUrl } from "./token.ts";
+import { assetOf, contractUrl, type Token, transactionUrl } from "./token.ts";
 
 /** A chain nobody has, next to the real ones. */
 const MADE_UP = "made-up" as chains.Chain;
@@ -67,4 +67,5 @@ it("a chain with a coin of its own needs only its record", () => {
   const dollar = "0xABCD000000000000000000000000000000000001";
   expect(assetOf(token({ chain: MADE_UP, contract: dollar, symbol: "?" }))).toBe("USDC");
   expect(transactionUrl(MADE_UP, "0x01")).toBe("https://explorer.example/tx/0x01");
+  expect(contractUrl(MADE_UP, dollar)).toBe(`https://explorer.example/address/${dollar}`);
 });

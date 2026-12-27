@@ -3,7 +3,7 @@ import { and, asc, desc, eq, gte, lt, type SQL, sql } from "drizzle-orm";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
 import type { DepositHistory } from "../use-cases/stables.ts";
 import { snapshotPositions, snapshots } from "./schema.ts";
-import { dayOf, lastOfDays } from "./snapshots.ts";
+import { dayOf, lastOfDays, withoutParts } from "./snapshots.ts";
 
 const { id, takenAt } = snapshots;
 const { accountId, asset, protocol, snapshotId, type } = snapshotPositions;
@@ -21,7 +21,7 @@ export const d1Deposits = (db: DrizzleD1Database): DepositHistory => ({
     const taken = (order: SQL) => db.select().from(end(order));
     const positions = (order: SQL) =>
       db
-        .select()
+        .select(withoutParts)
         .from(snapshotPositions)
         .where(eq(snapshotId, db.select({ id: end(order).id }).from(end(order))));
     const [[first], [last], atFirst, atLast] = await db.batch([
@@ -62,7 +62,7 @@ export const d1Deposits = (db: DrizzleD1Database): DepositHistory => ({
       where ${takenAt} >= max(${of("from")}, ${dayOf(sql`day.at`)}) and ${takenAt} <= day.at and ${has}
       order by ${takenAt} limit 1)`;
     const found = await db
-      .select({ nth: sql<number>`asked.key`, takenAt, position: snapshotPositions })
+      .select({ nth: sql<number>`asked.key`, takenAt, position: withoutParts })
       .from(sql`json_each(${JSON.stringify(list)}) as asked`)
       .innerJoin(snapshots, eq(id, first))
       // The plus keeps SQLite from putting `first` here too and looking for it twice.

@@ -49,8 +49,8 @@ A wallet is read on every chain there is a record of. A chain that is not EVM is
 No other migration, nothing in `contract`, `web` or MCP: they take the names from the records.
 
 - The own coins of all the chains are kept from other tokens: a verified token `POL` on Ethereum is `POL (0x…)`, apart from the POL of Polygon, until its contract is in the record of Ethereum.
-- A record is never renamed or deleted: the transfers found on the chain are kept with its ID.
-- The history of a wallet that is connected already is not read again for a new chain, and a position does not know its chain. So when the wallet has a deposit there of the same protocol and dollar as elsewhere, it looks like income once, and the person writes it down as a transfer by hand. Say so when the chain is released.
+- A record is never renamed or deleted: the transfers found on the chain and the parts of the positions are kept with its ID.
+- The history of a wallet that is connected already is not read again for a new chain, and a deposit is one on all chains: they are only in the `parts` of its position, not in what it is known by. So when the wallet has a deposit there of the same protocol and dollar as elsewhere, it looks like income once, and the person writes it down as a transfer by hand. Say so when the chain is released.
 
 ## A new deposit token
 
@@ -85,6 +85,7 @@ What it gives:
 - Only chains there is a record of, by our IDs. Addresses and hashes are in lower case.
 - The chain's own coin has `contract: null`, whatever the source sends for it (an empty text, an address of zeros). A contract it does not tell is `undefined`, and then `verified` is false.
 - `verified` is the source's word that the token is what it is called: always true lets spam take the name of a coin, always false leaves every coin but the dollars with its address in the name.
+- `receiptName` is what the share token calls itself, like the name of a vault, as the source tells it: the core cleans and cuts it.
 - A debt has a quantity above zero. A price it does not know is null, never zero.
 - No spam, and not the share token of a deposit as one more coin of the wallet: it would count twice.
 - The `kind` of a transaction is `deposit` or `withdraw` for a protocol, anything else is as it likes. A window with too much in it is null: a shorter one is asked for.
@@ -101,6 +102,7 @@ What it gives:
 - Rows that only make sense together (the trades of a step and the cursor of their history) are one method of the port and one `db.batch()`.
 - A snapshot is made of readings, one per account (`core/portfolio/snapshot.ts`): its positions, or null when the source did not answer, and then they are carried over. A new source of positions adds its readings in `use-cases/sync.ts`; a coin that comes without a value is priced by `positionsOf` (`core/portfolio/position.ts`). Manual balances are such a source, an account per place (`core/portfolio/manualBalance.ts`). A renamed place keeps its ID: find a place by its name (`placeOf`), never by an ID made from it.
 - A wallet is an account, `evm:<address>`, read by the source of the wallets (Zerion) in the same sync. Each wallet fails by itself, and never takes an exchange with it. Disconnected, it gets `archived_at`: its snapshots stay, new ones are without it, and its deposits are in no income of a period that ends without it.
+- A position of a wallet keeps what it is made of (`parts`: the chain, the quantity, the contract, the share token), one JSON column of `snapshot_positions`, null for an exchange, a manual balance and an old snapshot. It is only told, never counted by. What is not an address is left out where the parts are made (`core/wallets/wallet.ts`), so a link needs no other check. Only `latest` reads the column; any other query of positions takes `withoutParts` (`db/snapshots.ts`), for the CPU.
 - A snapshot writes down its accounts, also the empty ones (`accounts`, `tellsOf` in `core/portfolio/snapshot.ts`): a wallet that was read and has nothing has closed its deposits, one that is not there was not read. Do not tell them apart by the positions.
 - Whether a coin is compared with the trades is decided by the coin, not by the `partial` of the snapshot: every exchange has answered, its Earn too (`exchangesRead`), and nothing of the coin is `stale` (`core/portfolio/holding.ts`).
 - A token on a chain is known by its contract, never by its symbol, which anybody can take (`assetOf`, `core/assets/token.ts`). A new dollar needs two lines: its name in `STABLES` and its contract in the record of the chain (`core/assets/chain.ts`), checked there.

@@ -4,7 +4,7 @@ import morpho from "@stackwatch/worker/test/zerion/morpho.json" with { type: "js
 import positions from "@stackwatch/worker/test/zerion/positions.json" with { type: "json" };
 import transactions from "@stackwatch/worker/test/zerion/transactions.json" with { type: "json" };
 import type { Page } from "@playwright/test";
-import { bybitLoaded, expect, test } from "./stackwatch.ts";
+import { bybitLoaded, expect, MCP_TOKEN, test } from "./stackwatch.ts";
 
 const ADDRESS = "0xabcdef0123456789abcdef0123456789abcdef01";
 
@@ -80,4 +80,58 @@ test("a transfer into a protocol is found in the wallet's history, and may be le
   );
   await found.getByRole("button", { name: /^Don't count/ }).click();
   await expect(found.getByText("Not counted")).toBeVisible();
+});
+
+test("the chain and the contract of a deposit are on its screens and in MCP", async ({
+  page,
+  request,
+  sources,
+}) => {
+  onBybit(sources);
+  sources[`/v1/wallets/${ADDRESS}/positions/`] = morpho;
+  await addWallet(page);
+  const url = "https://basescan.org/address/0xbeef0e0834849acc03f0089f01f4f1eeb06873c9";
+  const name = "Open the contract of Steakhouse Prime USDC on Base";
+
+  await page.getByRole("link", { name: "Stables" }).click();
+  const deposits = page.getByRole("table", { name: "Deposits" });
+  await expect(deposits.getByRole("rowheader", { name: /Morpho/ })).toHaveText(
+    "MMorphoUSDC · Main",
+  );
+  await expect(deposits.getByRole("link")).toHaveCount(0);
+  await deposits.getByRole("button", { name: "Details of USDC in Morpho, Main" }).click();
+  await expect(deposits.getByRole("listitem")).toHaveText(["Base · Steakhouse Prime USDC1,000"]);
+  await expect(deposits.getByRole("link", { name })).toHaveAttribute("href", url);
+  // The rest is in the columns of a wide table.
+  await expect(deposits.getByRole("definition")).toHaveCount(0);
+
+  // A phone: the same, and nothing is wider than the screen.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(deposits.getByRole("definition").first()).toBeVisible();
+  await page.goto("/assets/coin/USDC");
+  const places = page.getByRole("table", { name: "Where it is" });
+  await places.getByRole("button", { name: "Details of Morpho, Main" }).click();
+  await expect(places.getByRole("link", { name })).toHaveAttribute("href", url);
+  await expect(places.getByRole("link", { name })).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate("document.documentElement.scrollWidth")).toBe(390);
+  await page.goto("/assets/coin/ETH");
+  // Only the wallet has something to open, not Bybit.
+  await expect(places.getByRole("rowheader")).toHaveCount(2);
+  await expect(places.getByRole("button")).toHaveCount(1);
+
+  const answer = await request.post("/mcp", {
+    headers: {
+      Accept: "application/json, text/event-stream",
+      Authorization: `Bearer ${MCP_TOKEN}`,
+    },
+    data: {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name: "get_positions", arguments: { group_by: "account" } },
+    },
+  });
+  expect(await answer.text()).toContain(
+    String.raw`\"receiptName\":\"Steakhouse Prime USDC\",\"receiptUrl\":\"${url}\"`,
+  );
 });

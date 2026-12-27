@@ -87,6 +87,36 @@ it("opens the details of one row and keeps them open when the order changes", as
   expect(opened.map((button) => button.getAttribute("aria-label"))).toEqual(["Details of Solana"]);
 });
 
+it("opens more of a row only where there is more, and leaves a table without it as it was", async () => {
+  const [name] = COLUMNS;
+  const shown = { rows: COINS, rowKey: (c: Coin) => c.name, rowName: (c: Coin) => c.name };
+  render(
+    <>
+      <DataTable
+        label="Places"
+        columns={name ? [name] : []}
+        {...shown}
+        rowMore={(coin) => coin.name === "Solana" && "In two places"}
+      />
+      <DataTable label="None" columns={name ? [name] : []} {...shown} rowMore={() => null} />
+    </>,
+  );
+  const table = within(screen.getByRole("table", { name: "Places" }));
+  expect(table.queryByText("In two places")).toBeNull();
+  const button = table.getByRole("button", { expanded: false });
+  expect(button.getAttribute("aria-label")).toBe("Details of Solana");
+  // Every row keeps the place of the button, so the columns stay in line.
+  expect(table.getAllByRole("row").map((row) => row.children.length)).toEqual([2, 2, 2, 2, 2]);
+
+  button.focus();
+  await userEvent.keyboard("{Enter}");
+  expect(table.getByText("In two places")).toBeTruthy();
+  expect(button.getAttribute("aria-expanded")).toBe("true");
+  expect(
+    screen.getByRole("table", { name: "None" }).querySelectorAll("tbody td, thead td"),
+  ).toHaveLength(0);
+});
+
 it("starts a column in the same order from the picker of a narrow table", async () => {
   const table = open();
   await userEvent.click(screen.getByRole("combobox", { name: "Sort by" }));

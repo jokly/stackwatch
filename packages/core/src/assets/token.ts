@@ -29,15 +29,19 @@ export function assetOf({ chain, contract, symbol, verified }: Token): string {
   if (contract === null) return CHAINS[chain].coin;
   const known = knownToken(chain, contract);
   if (known) return known;
-  const name = symbol
-    .normalize("NFKC")
-    .replace(/[\p{C}\p{Z}]+/gu, " ")
-    .trim()
-    .slice(0, LONGEST);
+  const name = nameOf(symbol, LONGEST);
   return verified && name && !RESERVED.has(name.toUpperCase())
     ? name
     : `${name || "Token"} (${contract ? shortAddress(contract.toLowerCase()) : "unknown contract"})`;
 }
+
+/** What a stranger calls a token, as plain text of one line. */
+export const nameOf = (text: string, longest: number): string =>
+  text
+    .normalize("NFKC")
+    .replace(/[\p{C}\p{Z}]+/gu, " ")
+    .trim()
+    .slice(0, longest);
 
 /** What a contract is, when the record of the chain has it. */
 export const knownToken = (chain: Chain, contract: string | null | undefined): string | undefined =>
@@ -46,6 +50,13 @@ export const knownToken = (chain: Chain, contract: string | null | undefined): s
 /** Where a person sees a transaction. */
 export const transactionUrl = (chain: Chain, hash: string): string =>
   `${CHAINS[chain].explorer}/tx/${hash}`;
+
+const ADDRESS = /^0x[0-9a-f]{40}$/i;
+export const isAddress = (text: string): boolean => ADDRESS.test(text);
+
+/** Where a person sees a contract. `contract`: only what `isAddress` has let through. */
+export const contractUrl = (chain: Chain, contract: string): string =>
+  `${CHAINS[chain].explorer}/address/${contract}`;
 
 /** `0xd8da…6045`: enough to tell one's own apart. */
 export const shortAddress = (address: string): string =>
