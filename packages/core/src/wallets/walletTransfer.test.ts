@@ -110,6 +110,57 @@ it("sUSDS is its own share token, and any dollar pays for it", () => {
   });
 });
 
+it("a deposit is of the dollars less what came back: a swap on the way, the change", () => {
+  expect(
+    found(
+      transaction("a", `out 500 ${USDC}`, `in 500 ${USDS}`, `out 500 ${USDS}`, `in 446 ${SUSDS}`),
+      transaction("b", `out 500 ${USDC}`, `in 20 ${USDC}`, `in 428 ${SUSDS}`),
+      transaction("c", `out 1000 ${USDC}`, `in 10 ${USDC}`, `in 940 ${SHARE}`),
+      transaction("d", `out 500 ${USDT}`, `in 500 ${USDC}`, `out 500 ${USDC}`, `in 475 ${SHARE}`),
+    ),
+  ).toEqual({
+    transfers: [
+      "Sky sUSDS in 500 0xa",
+      "Sky sUSDS in 480 0xb",
+      "Morpho USDC in 990 0xc",
+      "Morpho USDC in 500 0xd",
+    ],
+    unmatched: [],
+  });
+});
+
+it("a withdrawal counts a swap on the way once, and all that left the deposit, also if spent", () => {
+  expect(
+    found(
+      transaction("a", `out 446 ${SUSDS}`, `in 500 ${USDS}`, `out 500 ${USDS}`, `in 500 ${USDC}`),
+      transaction("b", `out 950 ${SHARE}`, `in 1000 ${USDC}`, `out 400 ${USDC}`),
+      transaction("c", `out 446 ${SUSDS}`, `in 500 ${USDS}`, `out 500 ${USDS}`, "in 0.1 ETH"),
+      // Swapped together with 100 of one's own.
+      transaction("d", `out 446 ${SUSDS}`, `out 100 ${USDC}`, `in 600 ${USDT}`),
+    ),
+  ).toEqual({
+    transfers: [
+      "Sky sUSDS out 500 0xa",
+      "Morpho USDC out 1000 0xb",
+      "Sky sUSDS out 500 0xc",
+      "Sky sUSDS out 500 0xd",
+    ],
+    unmatched: [],
+  });
+});
+
+it("a share whose dollars about all came back, or were bought with another coin, is unmatched", () => {
+  expect(
+    found(
+      transaction("zero", `out 500 ${USDC}`, `in 500 ${USDS}`, `in 446 ${SUSDS}`),
+      transaction("cents", `out 500 ${USDC}`, `in 499.9 ${USDS}`, `in 446 ${SUSDS}`),
+      transaction("less", `out 500 ${USDC}`, `in 600 ${USDS}`, `in 446 ${SUSDS}`),
+      // 100 of one's own and 400 for the ether: 500 went in, not 100.
+      transaction("bought", "out 0.1 ETH", `in 400 ${USDS}`, `out 500 ${USDS}`, `in 446 ${SUSDS}`),
+    ),
+  ).toEqual({ transfers: [], unmatched: ["0xzero", "0xcents", "0xless", "0xbought"] });
+});
+
 it("what moves no share token is no transfer: a swap, a coin from the exchange, a reward", () => {
   expect(
     found(
