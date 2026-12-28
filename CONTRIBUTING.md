@@ -38,7 +38,7 @@ Once an hour, or when you press "Refresh", the Worker asks the sources and store
  Bybit        │     ▲        │
  Zerion       ▼     └────────┘
  DefiLlama   core
-             the rules and the arithmetic
+ Ethereum    the rules and the arithmetic
 
  D1 ───► use-cases + core ───► http ───► the dashboard
                           └──► mcp  ───► Claude Code

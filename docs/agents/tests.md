@@ -13,7 +13,7 @@
 
 - Calculations (average price, PnL, yield): unit tests in `packages/core`, with numbers worked out by hand. A silent mistake costs most here.
 - The API: requests to the Worker itself (`exports.default.fetch`), with rows in D1. `api("POST", "trades", body)` of `apps/worker/test/api.ts` sends one as the dashboard does.
-- Sources (Bybit, Zerion): recorded answers, with keys, addresses and real amounts taken out. `bybitAnswers` (`apps/worker/test/bybit/fake.ts`) gives them by the kind of request, `zerionAnswers` (`test/zerion/fake.ts`) by the address of the wallet; in e2e the `sources` fixture, by the path. What holds for any exchange is tested with a made-up one: `fakeExchange` and `apiWith` (`test/exchange/fake.ts`), and for any source of wallets, `fakeWallets` and `apiReading` (`test/wallets/fake.ts`).
+- Sources (Bybit, Zerion): recorded answers, with keys, addresses and real amounts taken out. `bybitAnswers` (`apps/worker/test/bybit/fake.ts`) gives them by the kind of request, `zerionAnswers` (`test/zerion/fake.ts`) by the address of the wallet; the Ethereum node that tells the rate of sUSDS is the `ethereum` of `bybitAnswers`; in e2e the `sources` fixture, by the path. What holds for any exchange is tested with a made-up one: `fakeExchange` and `apiWith` (`test/exchange/fake.ts`), and for any source of wallets, `fakeWallets` and `apiReading` (`test/wallets/fake.ts`).
 - Screens: what the user sees, found by role and name.
 - A path through the whole app (the dashboard, the API, the database, the config of the Worker): e2e, one scenario per path that must keep working. Not every state of a screen: that is a test in `packages/web`.
 

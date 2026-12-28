@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, vi } from "vitest";
 import apiKey from "./apiKey.json";
 
+/** What a contract with 18 digits after the point answers `convertToAssets` of one share. */
+export function rateOf(rate: string) {
+  const [whole = "", part = ""] = rate.split(".");
+  const word = BigInt(whole + part.padEnd(18, "0")).toString(16);
+  return { jsonrpc: "2.0", id: 1, result: `0x${word.padStart(64, "0")}` };
+}
+
 const NOTHING = {
   key: apiKey,
   trades: { retCode: 0, result: { list: [] } },
@@ -18,6 +25,8 @@ const NOTHING = {
   coinInfo: { retCode: 0, result: { rows: [] } },
   /** Not Bybit's: the prices of the coins off its spot. */
   defillama: { coins: {} },
+  /** Not Bybit's either: a share of sUSDS is worth 1.12 USDS. */
+  ethereum: rateOf("1.12"),
 };
 type Endpoint = keyof typeof NOTHING;
 const PATHS: Record<string, Endpoint> = {
@@ -39,6 +48,7 @@ const PATHS: Record<string, Endpoint> = {
 function endpointOf(request: Request): Endpoint | undefined {
   const { host, pathname, searchParams } = new URL(request.url);
   if (host === "coins.llama.fi") return "defillama";
+  if (host === "eth.drpc.org") return "ethereum";
   return PATHS[pathname] ?? PATHS[`${pathname}?${searchParams.get("category")}`];
 }
 

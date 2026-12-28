@@ -54,7 +54,7 @@ Each part is optional.
 | Wallets on Ethereum and Base | coins, deposits in DeFi protocols, loans and rewards, by the public address, as [Zerion](https://zerion.io) tells them |
 | Written down by hand | balances kept elsewhere, trades, rewards, transfers of deposits, money in a bank or in cash |
 
-What is in a wallet has Zerion's prices. All the rest has Bybit's public ones, which need no account; a coin on Bybit that has no price there gets one from [DefiLlama](https://defillama.com).
+What is in a wallet has Zerion's prices. All the rest has Bybit's public ones, which need no account; a coin on Bybit that has no price there gets one from [DefiLlama](https://defillama.com). The income of sUSDS is counted by the rate its contract tells, asked of a public Ethereum node ([dRPC](https://drpc.org)), which needs no key.
 
 ## Screens
 
@@ -97,7 +97,7 @@ Prefer to have it done? [Give the steps to an AI agent](docs/install.md#with-an-
 
 ```mermaid
 flowchart TB
-  sources["Bybit · Zerion · DefiLlama"] -->|"only read"| worker["Your Worker on Cloudflare<br>a snapshot every hour"]
+  sources["Bybit · Zerion · DefiLlama · Ethereum node"] -->|"only read"| worker["Your Worker on Cloudflare<br>a snapshot every hour"]
   worker <--> db[("Your D1 database")]
   worker --> access{{"Cloudflare Access<br>your login"}} --> dashboard["Dashboard<br>computer, phone"]
   worker --> token{{"MCP_TOKEN<br>a password"}} --> claude["Claude Code"]
@@ -109,7 +109,7 @@ The Worker asks the sources once an hour, or when you press "Refresh", and store
 
 - **It only reads.** The API key of the exchange is one that can only read; "Settings" warns if yours can do more. Of a wallet it takes only the public address.
 - **Your data is in your account.** The history is in your D1 database, the keys are in the secrets of your Worker. There is no server of ours and no analytics.
-- **What the sources learn.** Zerion gets the addresses of your wallets. DefiLlama gets the contracts of the coins it is asked to price, with no amounts. If you connect Claude Code, what it asks for goes to Anthropic.
+- **What the sources learn.** Zerion gets the addresses of your wallets. DefiLlama gets the contracts of the coins it is asked to price, with no amounts. The Ethereum node (dRPC) gets the contract of sUSDS, only while you hold it, with no address or amount of yours. If you connect Claude Code, what it asks for goes to Anthropic.
 - **The login is Cloudflare Access.** The app has no login of its own: whoever Access lets in sees everything. That is why the installation closes the address before the first deploy, and checks it after.
 - **Two paths are open without that login.** `/mcp` is closed by a token of its own. `/public` is open to everyone and holds only the pictures of the app: its icons and the one an iPhone shows while it opens.
 

@@ -27,6 +27,7 @@ import { accountsOf, earnAccount, type Exchange } from "./exchange.ts";
 import { connect, type HistoryStore } from "./history.ts";
 import { BROKE, PRICES, type SyncLog } from "./log.ts";
 import type { MarketSource, PriceUseCases } from "./prices.ts";
+import type { RateUseCases } from "./rates.ts";
 import type { TransferImport } from "./transfers.ts";
 import type { WalletUseCases } from "./wallets.ts";
 
@@ -46,6 +47,7 @@ type Ports = {
   histories: Pick<HistoryStore, "connect">;
   coins: Pick<CoinUseCases, "renew">;
   offSpot: PriceUseCases;
+  rates: RateUseCases;
   wallets: Pick<WalletUseCases, "readings">;
   transfers: Pick<TransferImport, "import">;
 };
@@ -59,6 +61,7 @@ export const syncUseCases = ({
   histories,
   coins,
   offSpot,
+  rates,
   wallets,
   transfers,
 }: Ports) => {
@@ -119,7 +122,10 @@ export const syncUseCases = ({
         return ticker.data?.priceUsd(asset) ?? null;
       };
       const [btcUsd, ethUsd] = [await indexPrice("BTC"), await indexPrice("ETH")];
-      await snapshots.add({ ...snapshot, btcUsd, ethUsd });
+      // The snapshot is whole without it too: only the income of a share is counted by it.
+      const rated = await rates.rated(snapshot.positions, previous?.positions ?? []);
+      error ??= rated.error;
+      await snapshots.add({ ...snapshot, positions: rated.positions, btcUsd, ethUsd });
     }
     for (const one of read) if (!one.error) await log.succeeded(one.exchange.id, now);
     await (error ? log.failed(PRICES, error.message, now) : log.succeeded(PRICES, now));

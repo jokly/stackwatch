@@ -39,6 +39,11 @@ export type Position = {
   /** Null when nobody tells it. Such a coin is shown, but it is in no total. */
   priceUsd: Decimal | null;
   valueUsd: Decimal | null;
+  /**
+   * How much of its coin a share is worth, as its contract says (`RateContract`): its income is
+   * counted by this, its value never. Null for the rest, and when nobody has told it.
+   */
+  rate?: Decimal | null;
   /** It, or its price, is carried over from the snapshot before: the source did not answer. */
   stale: boolean;
   /**

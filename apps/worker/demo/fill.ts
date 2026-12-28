@@ -3,7 +3,7 @@ import { type Services, services } from "../src/services.ts";
 import { exchangeAt } from "./exchange.ts";
 import { COLD, DAY, moneyAt, REWARD, timeOf, WALLET } from "./portfolio.ts";
 import { priceOf, TRADED } from "./prices.ts";
-import { walletsAt } from "./wallet.ts";
+import { savingsPrice, walletsAt } from "./wallet.ts";
 
 const HOUR = 3_600_000;
 /** Fourteen months: "1Y" and "All" are not the same. */
@@ -19,6 +19,10 @@ const EVENING = 23 * HOUR + 5 * 60_000;
 export function demoAt(env: Env, now: number, start: number): Services {
   globalThis.fetch = async (input) => {
     const { host, pathname } = new URL(input instanceof Request ? input.url : input);
+    if (host === "eth.drpc.org") {
+      const rate = decimal(savingsPrice(now, start)).shiftedBy(18).toFixed();
+      return Response.json({ result: `0x${BigInt(rate).toString(16).padStart(64, "0")}` });
+    }
     if (pathname !== "/v5/market/tickers")
       throw new Error(`a request to ${host}: the demo does not reach the network`);
     const list = TRADED.map((asset) => ({

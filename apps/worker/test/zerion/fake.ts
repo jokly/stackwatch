@@ -29,7 +29,7 @@ export function zerionAnswers(answers: Record<string, Answer | Answer[]>) {
     const request = new Request(input, init);
     const { host, pathname } = new URL(request.url);
     if (host !== "api.zerion.io")
-      return others ? others(input, init) : Promise.reject(new Error(`a request to ${host}`));
+      return others ? others(request) : Promise.reject(new Error(`a request to ${host}`));
     const [, , , address = "", kind] = pathname.toLowerCase().split("/");
     const key = kind === "transactions" ? `${address}/transactions` : address;
     const list = [answers[key] ?? (kind === "transactions" ? NONE : [])].flat();
