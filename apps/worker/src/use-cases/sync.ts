@@ -123,7 +123,7 @@ export const syncUseCases = ({
       };
       const [btcUsd, ethUsd] = [await indexPrice("BTC"), await indexPrice("ETH")];
       // The snapshot is whole without it too: only the income of a share is counted by it.
-      const rated = await rates.rated(snapshot.positions, previous?.positions ?? []);
+      const rated = await rates.rated(snapshot, previous);
       error ??= rated.error;
       await snapshots.add({ ...snapshot, positions: rated.positions, btcUsd, ethUsd });
     }

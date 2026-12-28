@@ -30,14 +30,14 @@ afterEach(() => {
 
 const isShare = ({ attributes }: (typeof recorded.data)[number]) =>
   attributes.fungible_info.symbol === "sUSDS";
-/** 100 sUSDS and nothing else, worth this on the market. */
-const held = (value: number) => ({
+/** 100 sUSDS and nothing else, worth this on the market. Null: nobody tells the price. */
+const held = (value: number | null) => ({
   data: recorded.data.filter(isShare).map((one) => ({
     ...one,
     attributes: {
       ...one.attributes,
       quantity: { numeric: "100" },
-      price: value / 100,
+      price: value && value / 100,
       value,
     },
   })),
@@ -137,6 +137,33 @@ it("with no rate before it stays without one, and the error says so", async () =
   expect(await pricesError()).toBe(
     "The Ethereum node eth.drpc.org answered HTTP 503: the income of sUSDS is counted by its market price",
   );
+});
+
+it("a rate more than 5% off the market price is refused, and a right one after it is taken", async () => {
+  bybitAnswers({ ethereum: ["1.2", "1.12", "1.06", "1.07"].map(rateOf) });
+  zerionAnswers({ [WALLET]: held(112) });
+  const OFF = "The rate of sUSDS is more than 5% off its market price";
+  const COUNTED = "the income of sUSDS is counted by";
+  for (const [i, [rate, error]] of [
+    // The very first one: there is none before to take.
+    [null, `${OFF}: ${COUNTED} its market price`],
+    ["1.12", null],
+    ["1.12", `${OFF}: ${COUNTED} the rate of the snapshot before`],
+    ["1.07", null],
+  ].entries()) {
+    vi.setSystemTime(NOW + i * HOUR);
+    await sync();
+    expect(await latest()).toEqual(["ok", "112", "112", rate]);
+    expect(await pricesError()).toBe(error);
+  }
+});
+
+it("with no market price to compare with, the rate is taken as told", async () => {
+  bybitAnswers({ ethereum: rateOf("1.12") });
+  zerionAnswers({ [WALLET]: held(null) });
+  await sync();
+  expect((await latest()).at(-1)).toBe("1.12");
+  expect(await pricesError()).toBeNull();
 });
 
 it("without a share in the wallet the node is not asked", async () => {
