@@ -64,6 +64,22 @@ it("reads three full pages, and the empty one after them is no fourth", async ()
   expect(await zerion({ ZERION_API_KEY: "test-key" }).transactions(address, window)).toBeNull();
 });
 
+it("a token without a contract on this chain is still told of", async () => {
+  const [deposit] = recorded.data;
+  const [first] = deposit?.attributes.transfers ?? [];
+  const elsewhere = {
+    fungible_info: { implementations: [{ chain_id: "polygon", address: "0x1" }] },
+  };
+  const attributes = { ...deposit?.attributes, transfers: [{ ...first, ...elsewhere }] };
+  vi.spyOn(globalThis, "fetch");
+  zerionAnswers({
+    [`${WALLET}/transactions`]: { data: [{ ...deposit, attributes }], links: {} },
+  });
+  const window = { from: 0, to: 1 };
+  const read = await zerion({ ZERION_API_KEY: "test-key" }).transactions(WALLET, window);
+  expect(read?.[0]?.moved).toMatchObject([{ contract: undefined, direction: first?.direction }]);
+});
+
 it("a hash that is not one is not put into a link, and the rest of the page is read", async () => {
   const [deposit] = recorded.data;
   const odd = { ...deposit, attributes: { ...deposit?.attributes, hash: "javascript:alert(1)" } };

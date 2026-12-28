@@ -17,6 +17,7 @@ const WALLET = "evm:0x1";
 const USDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
 const USDT = "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2";
 const SUSDS = "0x5875eee11cf8398102fdad704c9e96607675467a";
+const USDS = "0x820c137fa70c8691f0e44dc420a5e53c168921dc";
 const SHARE = "0xbeef000000000000000000000000000000000001";
 const AT = Date.UTC(2026, 11, 16);
 const MINUTE = 60_000;
@@ -51,7 +52,7 @@ function transaction(kind: string, ...moved: string[]): WalletTransaction {
       return {
         direction: direction === "in" ? "in" : "out",
         qty: decimal(qty ?? ""),
-        contract: contract === "ETH" ? null : (contract ?? null),
+        contract: contract === "ETH" ? null : contract,
       };
     }),
   };
@@ -119,6 +120,33 @@ it("what moves no share token is no transfer: a swap, a coin from the exchange, 
       transaction("deposit", "out 1 ETH", "in 1 0xaweth"),
     ),
   ).toEqual({ transfers: [], unmatched: [] });
+});
+
+it("a swap of one dollar for another is no transfer, whatever the source calls it", () => {
+  expect(
+    found(
+      transaction("deposit", `out 500 ${USDC}`, `in 500 ${USDS}`),
+      transaction("withdraw", `out 500 ${USDS}`, `in 500 ${USDC}`),
+      transaction("deposit", `out 100 ${USDT}`, `in 99.9 ${USDC}`),
+      // The deposit after it is counted once, by what was put in.
+      transaction("trade", `out 500 ${USDS}`, `in 480 ${SUSDS}`),
+    ),
+  ).toEqual({ transfers: ["Sky sUSDS in 500 0xtrade"], unmatched: [] });
+});
+
+it("dollars one way, with a token not known, or back as change may be a deposit: unmatched", () => {
+  const maybe = [
+    ["out-only", `out 500 ${USDC}`],
+    ["in-only", `in 500 ${USDC}`],
+    ["not-known", `out 500 ${USDC}`, `in 5 ${USDS}`, "in 495 0xunknownshare"],
+    // The source does not tell the contract.
+    ["not-told", `out 500 ${USDC}`, `in 5 ${USDS}`, "in 495"],
+    ["change", `out 500 ${USDC}`, `in 5 ${USDC}`],
+  ].map(([hash = "", ...moved]) => ({ ...transaction("deposit", ...moved), hash }));
+  expect(found(...maybe)).toEqual({
+    transfers: [],
+    unmatched: ["out-only", "in-only", "not-known", "not-told", "change"],
+  });
 });
 
 it("a transaction that failed or waits is no transfer", () => {

@@ -24,8 +24,11 @@ export type WalletTransaction = {
   kind: string;
   /** Neither failed nor still waiting. */
   confirmed: boolean;
-  /** The coins that came into the wallet or left it. Null: the chain's own coin. */
-  moved: { contract: string | null; direction: "in" | "out"; qty: Decimal }[];
+  /**
+   * The coins that came into the wallet or left it. The contract is null for the chain's own coin,
+   * undefined for what the source does not tell the contract of.
+   */
+  moved: { contract: string | null | undefined; direction: "in" | "out"; qty: Decimal }[];
 };
 
 /** A transfer found in the history of a wallet. */
@@ -54,7 +57,8 @@ const PROTOCOL_KINDS = new Set(["deposit", "withdraw"]);
  * the transfer's. The share token of a deposit that is a token itself (sUSDS) is the token, and any
  * dollar pays for it: its income is counted in dollars. What moves a share token without its coin,
  * or more than one share token, or is a deposit of dollars to the source and moves no share token
- * known, is `unmatched`.
+ * known, is `unmatched`; but not a swap of one dollar for another, which the source may call a
+ * deposit too.
  */
 export function transfersOf(
   accountId: string,
@@ -82,20 +86,31 @@ export function transfersOf(
     const dollars = moved.some(({ contract }) => isStable(knownToken(chain, contract) ?? ""));
     if (
       found.length < shares.length ||
-      (shares.length === 0 && PROTOCOL_KINDS.has(kind) && dollars)
+      (shares.length === 0 && PROTOCOL_KINDS.has(kind) && dollars && !isSwap(chain, moved))
     )
       unmatched.push({ chain, hash, at });
   }
   return { transfers, unmatched };
 }
 
+/** Only known dollars moved, and one came in that did not go out: the change of a deposit is no swap. */
+function isSwap(chain: Chain, moved: WalletTransaction["moved"]): boolean {
+  const coins = moved.map((one) => ({ ...one, asset: knownToken(chain, one.contract) ?? "" }));
+  const paid = coins.filter(({ direction }) => direction === "out").map(({ asset }) => asset);
+  return (
+    paid.length > 0 &&
+    coins.every(({ asset }) => isStable(asset)) &&
+    coins.some(({ asset, direction }) => direction === "in" && !paid.includes(asset))
+  );
+}
+
 /** The deposit a token is the share of, and what coin pays for it; null when it is none. */
 function depositBy(
   accountId: string,
   chain: Chain,
-  contract: string | null,
+  contract: string | null | undefined,
   receipts: Receipt[],
-): (DepositKey & { paysFor: (contract: string | null) => boolean }) | null {
+): (DepositKey & { paysFor: (contract: string | null | undefined) => boolean }) | null {
   const receipt = receipts.find(
     (one) => one.accountId === accountId && one.chain === chain && one.contract === contract,
   );
