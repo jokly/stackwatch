@@ -128,13 +128,16 @@ it("a swap of one dollar for another is no transfer, whatever the source calls i
       transaction("deposit", `out 500 ${USDC}`, `in 500 ${USDS}`),
       transaction("withdraw", `out 500 ${USDS}`, `in 500 ${USDC}`),
       transaction("deposit", `out 100 ${USDT}`, `in 99.9 ${USDC}`),
+      transaction("deposit", `out 500 ${USDC}`, `in 475 ${USDS}`),
+      // As much in all.
+      transaction("deposit", `out 300 ${USDC}`, `out 200 ${USDT}`, `in 499 ${USDS}`),
       // The deposit after it is counted once, by what was put in.
       transaction("trade", `out 500 ${USDS}`, `in 480 ${SUSDS}`),
     ),
   ).toEqual({ transfers: ["Sky sUSDS in 500 0xtrade"], unmatched: [] });
 });
 
-it("dollars one way, with a token not known, or back as change may be a deposit: unmatched", () => {
+it("dollars one way, with a token not known, or of another amount may be a deposit: unmatched", () => {
   const maybe = [
     ["out-only", `out 500 ${USDC}`],
     ["in-only", `in 500 ${USDC}`],
@@ -142,10 +145,15 @@ it("dollars one way, with a token not known, or back as change may be a deposit:
     // The source does not tell the contract.
     ["not-told", `out 500 ${USDC}`, `in 5 ${USDS}`, "in 495"],
     ["change", `out 500 ${USDC}`, `in 5 ${USDC}`],
+    ["same-coin", `out 500 ${USDC}`, `in 499 ${USDC}`],
+    ["reward", `out 500 ${USDC}`, `in 2 ${USDS}`],
+    ["change-and-reward", `out 1000 ${USDC}`, `in 990 ${USDC}`, `in 2 ${USDS}`],
+    ["too-little", `out 500 ${USDC}`, `in 474.99 ${USDS}`],
+    ["too-much", `out 500 ${USDC}`, `in 525.01 ${USDS}`],
   ].map(([hash = "", ...moved]) => ({ ...transaction("deposit", ...moved), hash }));
   expect(found(...maybe)).toEqual({
     transfers: [],
-    unmatched: ["out-only", "in-only", "not-known", "not-told", "change"],
+    unmatched: maybe.map(({ hash }) => hash),
   });
 });
 

@@ -1,6 +1,6 @@
 import { isStable } from "../assets/asset.ts";
 import { type DepositKey, depositOf, isShare } from "../deposits/deposit.ts";
-import { type Decimal, sum } from "../common/decimal.ts";
+import { type Decimal, isClose, sum, ZERO } from "../common/decimal.ts";
 import type { Chain } from "../assets/chain.ts";
 import { assetOf, knownToken } from "../assets/token.ts";
 import type { TimeWindow } from "../trades/tradeHistory.ts";
@@ -93,15 +93,20 @@ export function transfersOf(
   return { transfers, unmatched };
 }
 
-/** Only known dollars moved, and one came in that did not go out: the change of a deposit is no swap. */
+/**
+ * Only known dollars moved, and about as much came in one as went in another. The change of a
+ * coin is taken off what went first: a deposit with change and a reward is no swap.
+ */
 function isSwap(chain: Chain, moved: WalletTransaction["moved"]): boolean {
-  const coins = moved.map((one) => ({ ...one, asset: knownToken(chain, one.contract) ?? "" }));
-  const paid = coins.filter(({ direction }) => direction === "out").map(({ asset }) => asset);
-  return (
-    paid.length > 0 &&
-    coins.every(({ asset }) => isStable(asset)) &&
-    coins.some(({ asset, direction }) => direction === "in" && !paid.includes(asset))
-  );
+  const net = new Map<string, Decimal>();
+  for (const { contract, direction, qty } of moved) {
+    const asset = knownToken(chain, contract) ?? "";
+    if (!isStable(asset)) return false;
+    net.set(asset, (net.get(asset) ?? ZERO).plus(direction === "in" ? qty : qty.negated()));
+  }
+  const got = sum([...net.values()].filter((qty) => qty.gt(ZERO)));
+  const paid = got.minus(sum([...net.values()]));
+  return paid.gt(ZERO) && isClose(got, paid);
 }
 
 /** The deposit a token is the share of, and what coin pays for it; null when it is none. */
