@@ -55,8 +55,9 @@ export const assetRoutes = ({ assets, priceHistory }: Pick<Services, "assets" | 
     })
     .get("/assets/:asset/prices", async (c) => {
       const { period } = queryOf(PricesQuery, c);
-      const points = await priceHistory.of(c.req.param("asset"), period, Date.now());
+      const { points, goneAt } = await priceHistory.of(c.req.param("asset"), period, Date.now());
       return c.json({
+        lastDay: goneAt === null ? null : new Date(goneAt).toISOString().slice(0, 10),
         points: points.map(({ at, priceUsd, candle, trades }) => ({
           at,
           priceUsd: priceUsd.toFixed(),

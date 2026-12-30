@@ -25,4 +25,6 @@ export const assetPricesQuery = (asset: string, period: HistoryPeriod) =>
       ...(await get(`assets/${encodeURIComponent(asset)}/prices`, AssetPrices, { period })),
     }),
     placeholderData: keepPreviousData,
+    // The source may take ten seconds not to answer, and a person waits.
+    retry: 1,
   });

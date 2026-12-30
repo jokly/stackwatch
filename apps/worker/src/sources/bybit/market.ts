@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { CandleSource } from "../../use-cases/priceHistory.ts";
 import type { Market, MarketSource } from "../../use-cases/prices.ts";
 import { number, time } from "./fields.ts";
-import { ask, UnknownParameter } from "./http.ts";
+import { ask, UnknownPair } from "./http.ts";
 
 const Tickers = z.object({
   list: z.array(z.object({ symbol: z.string(), lastPrice: z.string() })),
@@ -44,7 +44,7 @@ export const bybitMarket = (base: string): MarketSource & CandleSource => ({
         }))
         .toReversed();
     } catch (error) {
-      if (error instanceof UnknownParameter) return null;
+      if (error instanceof UnknownPair) return null;
       throw error;
     }
   },

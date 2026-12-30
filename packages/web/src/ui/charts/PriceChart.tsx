@@ -55,7 +55,7 @@ type Drawn = {
   series: ISeriesApi<"Candlestick" | "Line">;
   timeOf: TimeOf;
 };
-type TimeOf = (point: PricePoint) => UTCTimestamp;
+type TimeOf = (point: Pick<PricePoint, "at">) => UTCTimestamp;
 
 /**
  * The price over time, candles or a line, with a B under it where the coin was bought and an S over it
@@ -165,6 +165,8 @@ function draw(place: HTMLDivElement, points: readonly PricePoint[], unit: PriceU
     rightPriceScale: { borderVisible: false, entireTextOnly: true },
     timeScale: {
       borderVisible: false,
+      // Without it a mark within a day comes to the formatter as one more day.
+      timeVisible: unit === "time",
       // Five hundred weeks fit on a phone.
       minBarSpacing: 0.1,
       tickMarkFormatter: (time: UTCTimestamp, type: TickMarkType) => {
@@ -243,8 +245,8 @@ const EDGE = 12;
 const LOGO_LINK = "https://www.tradingview.com/";
 
 /** One for all the buys of a point and one for all its sells, with their number: `B 3`. */
-function markersOf(
-  points: readonly PricePoint[],
+export function markersOf(
+  points: readonly Pick<PricePoint, "at" | "trades">[],
   timeOf: TimeOf,
   colours: Record<PriceTrade["side"], string>,
 ): SeriesMarker<UTCTimestamp>[] {

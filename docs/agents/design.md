@@ -59,7 +59,7 @@ What a screen is made of. All of it is on one page: `pnpm dev`, then `/design` (
 |---|---|
 | Loading | `Skeleton` in the size of the content, `loadingRows` of a table |
 | Nothing yet | `Empty` with the action that fills it |
-| The request failed | `Notice tone="error"` with "Try again" |
+| The request failed | `Notice tone="error"` with "Try again"; the price of a coin that came before stays under it (`Loaded keep`) |
 | A partial snapshot | `SnapshotStatus partial`, `Notice tone="warn"` that names the source, `carried` on the values, `partial` on the chart's points |
 | The trade history is loading | `Notice tone="info"` that says up to when |
 | The quantity differs from the trades | A triangle in the table, `Notice tone="warn"` |

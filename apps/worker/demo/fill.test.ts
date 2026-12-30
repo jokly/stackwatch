@@ -89,7 +89,7 @@ it("the demo has all of its screens and no warning", async () => {
   const eth = AssetPrices.parse(await read("assets/ETH/prices?period=All")).points;
   expect(eth.flatMap(({ trades }) => trades.map(({ side }) => side))).toHaveLength(8);
   const dollar = AssetPrices.parse(await read("assets/sUSDS/prices?period=1M")).points;
-  expect(dollar.map(({ candle }) => candle)).toEqual(Array.from({ length: 180 }, () => null));
+  expect(dollar.map(({ candle }) => candle)).toEqual(Array.from({ length: 181 }, () => null));
 
   const { points } = PortfolioHistory.parse(await read("portfolio/history?period=All"));
   expect(points.length).toBeGreaterThan(50);

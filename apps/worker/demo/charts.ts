@@ -16,7 +16,8 @@ const BEFORE = 200 * DAY;
 /** The candles of Bybit's spot as it would answer, by the prices the trades of the demo are made at. */
 export function candlesOf(asked: URLSearchParams, now: number, start: number) {
   const asset = asked.get("symbol")?.replace(/USDT$/, "") ?? "";
-  if (!TRADED.includes(asset)) return { retCode: 10001, result: {} };
+  if (!TRADED.includes(asset))
+    return { retCode: 10001, retMsg: "Not supported symbols", result: {} };
   const step = INTERVALS[asked.get("interval") ?? ""] ?? DAY;
   const shift = step === 7 * DAY ? MONDAY : 0;
   const from = Math.max(Number(asked.get("start")), start - BEFORE);

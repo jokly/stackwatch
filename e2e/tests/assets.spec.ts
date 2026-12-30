@@ -137,3 +137,31 @@ test("the chart of a price is read by a tap and the keys, with the trades on it"
   expect(outside).toEqual([]);
   await context.close();
 });
+
+test("the chart of a coin taken off Bybit says so, and stays when a later request fails", async ({
+  page,
+  sources,
+  db,
+}) => {
+  await db.batch(bybitLoaded(db));
+  const DAY = 24 * 3_600_000;
+  const last = Date.UTC(2026, 4, 28);
+  const list = Array.from({ length: 30 }, (_, i) =>
+    [last - i * DAY, 200 - i, 205 - i, 190 - i, 201 - i, 1, 1].map(String),
+  );
+  sources["/v5/market/kline"] = { retCode: 0, result: { list } };
+  await page.goto("/assets/coin/SOL");
+  const chart = page.getByRole("slider", { name: "Price of SOL" });
+  await expect(chart).toHaveAttribute("aria-valuetext", "May 28, 2026: $201.00");
+  await expect(page.getByText("Last price on Bybit: May 2026")).toBeVisible();
+
+  delete sources["/v5/market/kline"];
+  // As when a person comes back to the tab.
+  await page.evaluate("window.dispatchEvent(new Event('visibilitychange'))");
+  const error = page.getByRole("alert").filter({ hasText: "Could not load the prices" });
+  await expect(error).toBeVisible();
+  await expect(chart).toBeVisible();
+  await page.getByRole("radio", { name: "1W" }).click();
+  await expect(chart).toBeHidden();
+  await expect(error).toBeVisible();
+});

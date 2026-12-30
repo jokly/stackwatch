@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CatchBoundary, getRouteApi } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import { assetPricesQuery } from "../../api/assets.ts";
+import { barName } from "../../ui/charts/BarChart.tsx";
 import type { PriceUnit } from "../../ui/charts/PriceChart.tsx";
 import { Button } from "../../ui/Button.tsx";
 import { Notice } from "../../ui/Notice.tsx";
@@ -35,15 +36,20 @@ export function PriceHistory({ asset }: { asset: string }) {
   const prices = useQuery(assetPricesQuery(asset, period));
   return (
     <Section title="Price" className="mt-12">
-      <Loaded what="the prices" query={prices}>
-        {({ points, period: of }) =>
+      <Loaded what="the prices" query={prices} keep height="h-70">
+        {({ points, lastDay, period: of }) =>
           points.length === 0 ? (
             <Empty title="No price history">
               Neither Bybit nor DefiLlama has prices of {asset} for this period.
             </Empty>
           ) : (
             <CatchBoundary getResetKey={() => period} errorComponent={NotDrawn}>
-              <Suspense fallback={<Skeleton className="h-64 w-full" />}>
+              {lastDay !== null && (
+                <p className="mb-3 text-ink-soft">
+                  Last price on Bybit: {barName("month", lastDay)}
+                </p>
+              )}
+              <Suspense fallback={<Skeleton className="h-70 w-full" />}>
                 <PriceChart label={`Price of ${asset}`} points={points} unit={UNITS[of]} />
               </Suspense>
             </CatchBoundary>

@@ -27,6 +27,13 @@ export type PricePoint = {
   candle: { openUsd: Decimal; highUsd: Decimal; lowUsd: Decimal } | null;
 };
 
+/** From the start of the step the period begins in: a trade of its first hours has a candle too. */
+export function wholeSteps(period: HistoryPeriod, now: number): TimeWindow {
+  const { from, to } = upTo(period, now);
+  const step = STEPS[STEP_OF[period]];
+  return { from: from - (from % step), to };
+}
+
 /**
  * The window to ask for again when the prices end before now: the coin is not traded any more, and
  * its period is up to its last price. Null while it is traded. `last` may be the start of a week, so
@@ -48,11 +55,12 @@ export function lastPeriod(points: PricePoint[], period: HistoryPeriod): PricePo
   return points.filter(({ at }) => at >= upTo(period, end).from);
 }
 
-/** From the first price to the end of the last one. */
-export const windowOf = (points: PricePoint[], period: HistoryPeriod): TimeWindow => ({
-  from: points[0]?.at ?? 0,
-  to: (points.at(-1)?.at ?? 0) + STEPS[STEP_OF[period]],
-});
+/** From the first price to the end of the last candle. The last price of a line holds until now. */
+export function windowOf(points: PricePoint[], period: HistoryPeriod, now: number): TimeWindow {
+  const last = points.at(-1);
+  const end = (last?.at ?? 0) + STEPS[STEP_OF[period]];
+  return { from: points[0]?.at ?? 0, to: last?.candle ? end : Math.max(end, now) };
+}
 
 type Bought = Omit<Order, "side"> & { side: Exclude<Side, "reward"> };
 /**

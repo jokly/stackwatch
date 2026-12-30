@@ -98,6 +98,8 @@ export const PricesQuery = z.object({ period: HistoryPeriod });
  * the source does not answer. Empty: nobody has a price of the coin in the period.
  */
 export const AssetPrices = z.object({
+  /** `2026-05-28`, of UTC: the last day of a coin that has not been traded on Bybit for a week. Else null. */
+  lastDay: z.string().nullable(),
   points: z.array(
     z.object({
       /** The start of a candle, or the moment of a price: an hour apart in 1W, 4 in 1M, a week in All, else a day. */

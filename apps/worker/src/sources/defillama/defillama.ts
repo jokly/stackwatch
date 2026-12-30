@@ -60,7 +60,8 @@ export const defillama = (): TokenMarket & LineSource => ({
     );
   },
   line: async (key, step, { from, to }) => {
-    const span = Math.min(MOST, Math.ceil((to - from) / STEPS[step]));
+    // Both ends: the first price is the one the period begins with.
+    const span = Math.min(MOST, Math.ceil((to - from) / STEPS[step]) + 1);
     const end = Math.floor(to / 1000);
     const answer = Line.safeParse(
       await ask(`/chart/${key}?end=${end}&span=${span}&period=${step}`),

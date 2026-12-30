@@ -1,7 +1,14 @@
 import { expect, it } from "vitest";
 import { decimal } from "../common/decimal.ts";
 import type { Order } from "../trades/order.ts";
-import { lastPeriod, type PricePoint, windowOf, windowOfGone, withTrades } from "./prices.ts";
+import {
+  lastPeriod,
+  type PricePoint,
+  wholeSteps,
+  windowOf,
+  windowOfGone,
+  withTrades,
+} from "./prices.ts";
 
 const DAY = 24 * 3_600_000;
 const START = Date.UTC(2026, 0, 1);
@@ -40,7 +47,21 @@ it("puts an order at the last price before it, and leaves rewards out", () => {
     [3],
     [5],
   ]);
-  expect(windowOf(points, "3M")).toEqual({ from: START, to: START + 3 * DAY });
+});
+
+it("the trades are asked for to the end of the last candle, or to now after the last price of a line", () => {
+  const now = START + 9 * DAY;
+  const points = [0, 1, 2].map(pointOn);
+  expect(windowOf(points, "3M", now)).toEqual({ from: START, to: now });
+  const candle = { openUsd: decimal("1"), highUsd: decimal("1"), lowUsd: decimal("1") };
+  const candles = points.map((point) => ({ ...point, candle }));
+  expect(windowOf(candles, "3M", now)).toEqual({ from: START, to: START + 3 * DAY });
+});
+
+it("the candles are asked for from the start of the one the period begins in", () => {
+  const now = START + 100.4 * DAY;
+  expect(wholeSteps("3M", now)).toEqual({ from: START + 10 * DAY, to: now });
+  expect(wholeSteps("All", now)).toEqual({ from: 0, to: now });
 });
 
 it("a coin that is traded has no other window than the period up to now", () => {

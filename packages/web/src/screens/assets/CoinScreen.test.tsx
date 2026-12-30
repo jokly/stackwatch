@@ -80,7 +80,7 @@ const moves = (list: object[]) => ({
 });
 const answers = (coin: object, trades: object[] = [sell], moved: object[] = [deposit]) => ({
   "assets/SOL": coin,
-  "assets/SOL/prices?period=3M": { points: [] },
+  "assets/SOL/prices?period=3M": { lastDay: null, points: [] },
   "trades?asset=SOL": page(trades),
   "moves?asset=SOL": moves(moved),
   "snapshots/latest": { snapshot: { takenAt: Date.now(), status: "ok" } },
@@ -207,8 +207,11 @@ it("hides its amounts and quantities in the private mode, but not the prices and
   ]);
 });
 
+/** The prices are asked for once more, a second later, before it is an error. */
+const failed = () => screen.findByRole("alert", {}, { timeout: 4000 });
+
 it("says when there is no history of the price, and keeps another period in the address", async () => {
-  const asked = { ...answers(SOL), "assets/SOL/prices?period=1Y": { points: [] } };
+  const asked = { ...answers(SOL), "assets/SOL/prices?period=1Y": { lastDay: null, points: [] } };
   const router = open("/assets/coin/SOL", asked);
   expect(await screen.findByText("No price history")).toBeTruthy();
   await userEvent.click(screen.getByRole("radio", { name: "1Y" }));
@@ -221,9 +224,24 @@ it("a price that did not come can be asked for again, and the rest of the card i
   const { "assets/SOL/prices?period=3M": good, ...asked } = answers(SOL);
   const site: Record<string, unknown> = asked;
   open("/assets/coin/SOL", site);
-  expect((await screen.findByRole("alert")).textContent).toContain("Could not load the prices");
+  expect((await failed()).textContent).toContain("Could not load the prices");
   expect(await rows("Where it is")).toHaveLength(2);
   site["assets/SOL/prices?period=3M"] = good;
   await userEvent.click(screen.getByRole("button", { name: "Try again" }));
   expect(await screen.findByText("No price history")).toBeTruthy();
+});
+
+it("prices that came stay under the error of a later request, but not for another period", async () => {
+  const site: Record<string, unknown> = answers(SOL);
+  open("/assets/coin/SOL", site);
+  await screen.findByText("No price history");
+  delete site["assets/SOL/prices?period=3M"];
+  await userEvent.click(screen.getByRole("radio", { name: "1W" }));
+  expect((await failed()).textContent).toContain("Could not load the prices");
+  expect(screen.queryByText("No price history")).toBeNull();
+
+  await userEvent.click(screen.getByRole("radio", { name: "3M" }));
+  expect(await screen.findByText("No price history")).toBeTruthy();
+  expect((await failed()).textContent).toContain("Could not load the prices");
+  expect(screen.getByText("No price history")).toBeTruthy();
 });
