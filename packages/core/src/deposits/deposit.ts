@@ -7,12 +7,30 @@ import type { Snapshot } from "../portfolio/snapshot.ts";
 export type DepositKey = { accountId: string; protocol: string; asset: string };
 
 /**
+ * Who tells how much of its coin a share is worth: an ERC-4626 contract on Ethereum, also for the
+ * same token on other chains. `decimals` are of the share, `paidDecimals` of the coin.
+ */
+export type RateContract = { contract: string; decimals: number; paidDecimals: number };
+
+/**
  * Tokens that are a deposit themselves: a source gives them as any coin of a wallet, with no
  * protocol. `shareOf`: the quantity stays and the price grows, it was paid for with this coin.
  */
-const DEPOSIT_TOKENS: Record<string, { protocol: string; shareOf: string | null }> = {
-  BYUSDT: { protocol: "Easy Earn", shareOf: null },
-  sUSDS: { protocol: "Sky", shareOf: "USDS" },
+const DEPOSIT_TOKENS: Record<
+  string,
+  { protocol: string; shareOf: string | null; rate: RateContract | null }
+> = {
+  BYUSDT: { protocol: "Easy Earn", shareOf: null, rate: null },
+  sUSDS: {
+    protocol: "Sky",
+    shareOf: "USDS",
+    // December 2026.
+    rate: {
+      contract: "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+      decimals: 18,
+      paidDecimals: 18,
+    },
+  },
 };
 
 /** Whether the deposit grows in price, not in quantity. */
@@ -36,6 +54,15 @@ export function depositOf({
   return token ? { accountId, protocol: token.protocol, asset } : null;
 }
 
+/** The shares among the deposits of these positions, each once, with who tells the rate. */
+export const ratedIn = (positions: Position[]): Map<string, RateContract> =>
+  new Map(
+    positions.flatMap((position) => {
+      const rate = depositOf(position) && DEPOSIT_TOKENS[position.asset]?.rate;
+      return rate ? [[position.asset, rate] as const] : [];
+    }),
+  );
+
 /** As a person reads it: `USDT in Flexible Savings`. */
 export const depositName = ({ asset, protocol }: DepositKey): string => `${asset} in ${protocol}`;
 
@@ -50,7 +77,10 @@ export const distinctDeposits = (deposits: DepositKey[]): DepositKey[] =>
 
 /** How much of a deposit there is. Null, as the value, when nobody tells the price. */
 export type HeldDeposit = DepositKey &
-  Pick<Position, "qty" | "priceUsd" | "valueUsd" | "stale" | "parts">;
+  Pick<Position, "qty" | "priceUsd" | "valueUsd" | "stale" | "parts"> & {
+    /** Of a share: by the rate of its contract, its coin a dollar. Null when a part has no rate. */
+    ratedUsd: Decimal | null;
+  };
 
 const counted = new WeakMap<Position[], HeldDeposit[]>();
 
@@ -74,10 +104,12 @@ function depositsIn(positions: Position[]): HeldDeposit[] {
     const qty = sum(parts.map((part) => part.qty));
     const values = parts.flatMap((part) => part.valueUsd ?? []);
     const valueUsd = values.length === parts.length ? sum(values) : null;
+    const rated = parts.flatMap(({ qty: held, rate }) => (rate ? held.times(rate) : []));
     return {
       ...key,
       qty,
       valueUsd,
+      ratedUsd: rated.length === parts.length ? sum(rated) : null,
       priceUsd: valueUsd && !qty.isZero() ? valueUsd.div(qty) : null,
       stale: parts.some((part) => part.stale),
       // Without those of one position the rest would not add up.

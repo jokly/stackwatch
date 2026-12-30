@@ -16,6 +16,7 @@ import { d1FoundTransfers, d1Transfers } from "./db/transfers.ts";
 import { bybit } from "./sources/bybit/bybit.ts";
 import { bybitMarket } from "./sources/bybit/market.ts";
 import { defillama } from "./sources/defillama/defillama.ts";
+import { ethereum } from "./sources/ethereum/ethereum.ts";
 import { zerion } from "./sources/zerion/zerion.ts";
 import { type AssetUseCases, assetUseCases } from "./use-cases/assets.ts";
 import { type BalanceUseCases, balanceUseCases } from "./use-cases/balances.ts";
@@ -32,6 +33,7 @@ import {
 import { type MoveUseCases, moveUseCases } from "./use-cases/moves.ts";
 import { type PortfolioUseCases, portfolioUseCases } from "./use-cases/portfolio.ts";
 import { priceUseCases } from "./use-cases/prices.ts";
+import { rateUseCases } from "./use-cases/rates.ts";
 import { type SnapshotUseCases, snapshotUseCases } from "./use-cases/snapshots.ts";
 import { type StableUseCases, stableUseCases } from "./use-cases/stables.ts";
 import { type StatusUseCases, statusUseCases } from "./use-cases/status.ts";
@@ -125,6 +127,7 @@ export function services(
       histories,
       coins,
       offSpot: priceUseCases(d1PriceLinks(db), defillama()),
+      rates: rateUseCases(ethereum()),
       wallets,
       transfers: transferImport(walletSource, d1FoundTransfers(db), syncs),
     }),

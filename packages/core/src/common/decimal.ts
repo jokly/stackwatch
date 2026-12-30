@@ -22,3 +22,8 @@ export const ZERO = decimal("0");
 
 export const sum = (numbers: Decimal[]): Decimal =>
   numbers.reduce((total, number) => total.plus(number), ZERO);
+
+const CLOSE = decimal("0.05");
+/** Whether `one` is within 5% of `other`: a fee or the market makes such a difference, no more. */
+export const isClose = (one: Decimal, other: Decimal): boolean =>
+  one.minus(other).abs().lte(other.abs().times(CLOSE));

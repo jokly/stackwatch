@@ -17,8 +17,9 @@ const usdc = (qty: string, price = "1"): Position => ({
   valueUsd: decimal(qty).times(decimal(price)),
   stale: false,
 });
-const susds = (qty: string, price: string): Position => ({
+const susds = (qty: string, price: string, rate: string | null = null): Position => ({
   ...usdc(qty, price),
+  rate: rate === null ? null : decimal(rate),
   asset: "sUSDS",
   type: "wallet",
   protocol: null,
@@ -94,6 +95,30 @@ it("a share grows in price, so it is counted in dollars", () => {
   const ends = [on(0, susds("100", "1.08")), on(10, susds("150", "1.09"))] as const;
   // 163.5 − 108 − 54 = 1.5; 108 × 10 + 54 × 5 + 0.75 × 10.
   expect(told(...ends, [move(5, "in", "54", SKY)], SKY)).toEqual([10, "1.5", "1357.5"]);
+});
+
+it("a share with a rate at both ends is counted by it, whatever the market does", () => {
+  const start = on(0, susds("100", "1.125", "1.12"));
+  expect(told(start, on(10, susds("100", "1.12", "1.13")), [], SKY)?.[1]).toBe("1");
+  // 50 more for 56, 40 taken out for 45.2: 110 × 1.13 − 112 − 56 + 45.2 = 1.5;
+  // 112 × 10 + 56 × 5 − 45.2 × 2 + 0.75 × 10.
+  const transfers = [move(5, "in", "56", SKY), move(8, "out", "45.2", SKY)];
+  expect(told(start, on(10, susds("110", "1.12", "1.13")), transfers, SKY)).toEqual([
+    10,
+    "1.5",
+    "1317.1",
+  ]);
+  // Closed: 113 − 112.
+  expect(told(start, on(10), [move(9, "out", "113", SKY)], SKY)?.[1]).toBe("1");
+});
+
+it("a share without a rate at one end is counted by the market at both", () => {
+  const [rated, unrated] = [susds("100", "1.08", "1.12"), susds("100", "1.08")];
+  const [later, laterUnrated] = [susds("100", "1.09", "1.13"), susds("100", "1.09")];
+  expect(told(on(0, unrated), on(10, later), [], SKY)?.[1]).toBe("1");
+  expect(told(on(0, rated), on(10, laterUnrated), [], SKY)?.[1]).toBe("1");
+  // Of two parts only one has it: 218 − 216.
+  expect(told(on(0, rated, rated), on(10, later, laterUnrated), [], SKY)?.[1]).toBe("2");
 });
 
 it("the same deposit on two networks is one, a debt in the same coin is none of it", () => {

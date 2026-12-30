@@ -11,6 +11,10 @@ const grown = (apy: number, days: number) => (1 + apy) ** (days / 365);
 /** Nobody's address or transaction: zeros, and a number at the end. */
 const madeUp = (n: number, digits: number) => `0x${n.toString(16).padStart(digits, "0")}`;
 
+/** What a share of sUSDS is worth: the demo has no other price of it on the market. */
+export const savingsPrice = (now: number, start: number): string =>
+  (SAVINGS.priceUsd * grown(SAVINGS.apy, (now - start) / DAY)).toFixed(8);
+
 const isDemo = (address: string) => address.toLowerCase() === WALLET.address.toLowerCase();
 
 /** Zerion as it would answer at `now`: only of the wallet of the demo, any other one has nothing. */
@@ -81,11 +85,11 @@ function walletAt(now: number, start: number) {
       });
   }
   if (timeOf(SAVINGS.day, start) <= now) {
-    const priceOn = (day: number) => SAVINGS.priceUsd * grown(SAVINGS.apy, day);
-    const qty = text(SAVINGS.usdc / priceOn(SAVINGS.day));
+    const paid = savingsPrice(timeOf(SAVINGS.day, start), start);
+    const qty = text(SAVINGS.usdc / Number(paid));
     const contract = contractOf("ethereum", "sUSDS");
     move("ethereum", SAVINGS.day, "USDC", SAVINGS.usdc, { contract, qty });
-    tokens.push(tokenOf("ethereum", "sUSDS", qty, priceOn(today).toFixed(8)));
+    tokens.push(tokenOf("ethereum", "sUSDS", qty, savingsPrice(now, start)));
   }
   tokens.push(
     tokenOf("base", "ETH", decimal(WALLET.eth), priceOf("ETH", now, start)),

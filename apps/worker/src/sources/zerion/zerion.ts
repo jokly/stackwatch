@@ -250,9 +250,7 @@ function transactionOf({ attributes, relationships }: Transaction): WalletTransa
   const moved = attributes.transfers.flatMap(({ fungible_info: coin, direction, quantity }) => {
     const contract = coin ? contractOn(chain, coin.implementations) : undefined;
     const way = WAYS.find((one) => one === direction);
-    return contract !== undefined && way
-      ? [{ contract, direction: way, qty: quantity.numeric }]
-      : [];
+    return way ? [{ contract, direction: way, qty: quantity.numeric }] : [];
   });
   const { hash, mined_at: at, operation_type: kind, status } = attributes;
   // The hash goes into a link; one that is not a hash leaves the transaction out, not the page.

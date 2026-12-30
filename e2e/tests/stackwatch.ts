@@ -14,8 +14,8 @@ type Recorded = Record<string, object>;
 const NOTHING = { retCode: 0, result: { list: [] } };
 const NO_ROWS = { retCode: 0, result: { rows: [], nextPageCursor: "" } };
 /**
- * Nothing in Earn, no interest, no deposits or withdrawals, no contract of a coin off the spot: a
- * test that is about them says otherwise.
+ * Nothing in Earn, no interest, no deposits or withdrawals, no contract of a coin off the spot, one
+ * rate of sUSDS: a test that is about them says otherwise.
  */
 const NO_EARN: Recorded = {
   "/v5/earn/position": NOTHING,
@@ -25,6 +25,12 @@ const NO_EARN: Recorded = {
   "/v5/asset/deposit/query-internal-record": NO_ROWS,
   "/v5/asset/withdraw/query-record": NO_ROWS,
   "/v5/asset/coin/query-info": NO_ROWS,
+  // The Ethereum node: a share of sUSDS is worth 1.12 USDS.
+  "/": {
+    jsonrpc: "2.0",
+    id: 1,
+    result: `0x${(1_120n * 10n ** 15n).toString(16).padStart(64, "0")}`,
+  },
 };
 let recorded: Recorded = {};
 

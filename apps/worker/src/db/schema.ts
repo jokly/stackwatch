@@ -145,6 +145,8 @@ export const snapshotPositions = sqliteTable(
     qty: decimal().notNull(),
     priceUsd: decimal("price_usd"),
     valueUsd: decimal("value_usd"),
+    /** Only of a share (sUSDS); null also when nobody told it. */
+    rate: decimal(),
     stale: integer({ mode: "boolean" }).notNull(),
     /** Only of a wallet; null in the ones from before this column. Read by `latest` alone. */
     parts: positionParts(),

@@ -1,4 +1,10 @@
-import { type DepositKey, isSameDeposit, isShare, stableDeposits } from "./deposit.ts";
+import {
+  type DepositKey,
+  type HeldDeposit,
+  isSameDeposit,
+  isShare,
+  stableDeposits,
+} from "./deposit.ts";
 import { type Decimal, decimal, sum, ZERO } from "../common/decimal.ts";
 import type { Snapshot } from "../portfolio/snapshot.ts";
 import type { TimeWindow } from "../trades/tradeHistory.ts";
@@ -25,7 +31,9 @@ const MISSED = 3 * HOUR;
  * Null when it has no price.
  *
  * Counted in the coin: over a week a stablecoin moves as much as it earns. A share grows only in
- * price, so it is counted in dollars.
+ * price, so it is counted in dollars: by the rate of its contract, for on the market it moves more
+ * in a day than it earns. Without a rate at one end both are by the market: the difference between
+ * the two would look like income.
  */
 export function growthYield(
   deposit: DepositKey,
@@ -39,8 +47,11 @@ export function growthYield(
   const inDollars = isShare(deposit.asset);
   // Taken out whole, it has no price at the end any more.
   const priceUsd = inDollars ? ONE : ((after ?? before).priceUsd ?? null);
-  const start = inDollars ? before.valueUsd : before.qty;
-  const end = after ? (inDollars ? after.valueUsd : after.qty) : ZERO;
+  const isRated = before.ratedUsd !== null && after?.ratedUsd !== null;
+  const worth = (one: HeldDeposit) =>
+    inDollars ? (isRated ? one.ratedUsd : one.valueUsd) : one.qty;
+  const start = worth(before);
+  const end = after ? worth(after) : ZERO;
   if (!priceUsd || !start || !end) return null;
 
   const length = last.takenAt - first.takenAt;

@@ -17,6 +17,7 @@ const WALLET = "evm:0x1";
 const USDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
 const USDT = "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2";
 const SUSDS = "0x5875eee11cf8398102fdad704c9e96607675467a";
+const USDS = "0x820c137fa70c8691f0e44dc420a5e53c168921dc";
 const SHARE = "0xbeef000000000000000000000000000000000001";
 const AT = Date.UTC(2026, 11, 16);
 const MINUTE = 60_000;
@@ -51,7 +52,7 @@ function transaction(kind: string, ...moved: string[]): WalletTransaction {
       return {
         direction: direction === "in" ? "in" : "out",
         qty: decimal(qty ?? ""),
-        contract: contract === "ETH" ? null : (contract ?? null),
+        contract: contract === "ETH" ? null : contract,
       };
     }),
   };
@@ -109,6 +110,57 @@ it("sUSDS is its own share token, and any dollar pays for it", () => {
   });
 });
 
+it("a deposit is of the dollars less what came back: a swap on the way, the change", () => {
+  expect(
+    found(
+      transaction("a", `out 500 ${USDC}`, `in 500 ${USDS}`, `out 500 ${USDS}`, `in 446 ${SUSDS}`),
+      transaction("b", `out 500 ${USDC}`, `in 20 ${USDC}`, `in 428 ${SUSDS}`),
+      transaction("c", `out 1000 ${USDC}`, `in 10 ${USDC}`, `in 940 ${SHARE}`),
+      transaction("d", `out 500 ${USDT}`, `in 500 ${USDC}`, `out 500 ${USDC}`, `in 475 ${SHARE}`),
+    ),
+  ).toEqual({
+    transfers: [
+      "Sky sUSDS in 500 0xa",
+      "Sky sUSDS in 480 0xb",
+      "Morpho USDC in 990 0xc",
+      "Morpho USDC in 500 0xd",
+    ],
+    unmatched: [],
+  });
+});
+
+it("a withdrawal counts a swap on the way once, and all that left the deposit, also if spent", () => {
+  expect(
+    found(
+      transaction("a", `out 446 ${SUSDS}`, `in 500 ${USDS}`, `out 500 ${USDS}`, `in 500 ${USDC}`),
+      transaction("b", `out 950 ${SHARE}`, `in 1000 ${USDC}`, `out 400 ${USDC}`),
+      transaction("c", `out 446 ${SUSDS}`, `in 500 ${USDS}`, `out 500 ${USDS}`, "in 0.1 ETH"),
+      // Swapped together with 100 of one's own.
+      transaction("d", `out 446 ${SUSDS}`, `out 100 ${USDC}`, `in 600 ${USDT}`),
+    ),
+  ).toEqual({
+    transfers: [
+      "Sky sUSDS out 500 0xa",
+      "Morpho USDC out 1000 0xb",
+      "Sky sUSDS out 500 0xc",
+      "Sky sUSDS out 500 0xd",
+    ],
+    unmatched: [],
+  });
+});
+
+it("a share whose dollars about all came back, or were bought with another coin, is unmatched", () => {
+  expect(
+    found(
+      transaction("zero", `out 500 ${USDC}`, `in 500 ${USDS}`, `in 446 ${SUSDS}`),
+      transaction("cents", `out 500 ${USDC}`, `in 499.9 ${USDS}`, `in 446 ${SUSDS}`),
+      transaction("less", `out 500 ${USDC}`, `in 600 ${USDS}`, `in 446 ${SUSDS}`),
+      // 100 of one's own and 400 for the ether: 500 went in, not 100.
+      transaction("bought", "out 0.1 ETH", `in 400 ${USDS}`, `out 500 ${USDS}`, `in 446 ${SUSDS}`),
+    ),
+  ).toEqual({ transfers: [], unmatched: ["0xzero", "0xcents", "0xless", "0xbought"] });
+});
+
 it("what moves no share token is no transfer: a swap, a coin from the exchange, a reward", () => {
   expect(
     found(
@@ -119,6 +171,41 @@ it("what moves no share token is no transfer: a swap, a coin from the exchange, 
       transaction("deposit", "out 1 ETH", "in 1 0xaweth"),
     ),
   ).toEqual({ transfers: [], unmatched: [] });
+});
+
+it("a swap of one dollar for another is no transfer, whatever the source calls it", () => {
+  expect(
+    found(
+      transaction("deposit", `out 500 ${USDC}`, `in 500 ${USDS}`),
+      transaction("withdraw", `out 500 ${USDS}`, `in 500 ${USDC}`),
+      transaction("deposit", `out 100 ${USDT}`, `in 99.9 ${USDC}`),
+      transaction("deposit", `out 500 ${USDC}`, `in 475 ${USDS}`),
+      // As much in all.
+      transaction("deposit", `out 300 ${USDC}`, `out 200 ${USDT}`, `in 499 ${USDS}`),
+      // The deposit after it is counted once, by what was put in.
+      transaction("trade", `out 500 ${USDS}`, `in 480 ${SUSDS}`),
+    ),
+  ).toEqual({ transfers: ["Sky sUSDS in 500 0xtrade"], unmatched: [] });
+});
+
+it("dollars one way, with a token not known, or of another amount may be a deposit: unmatched", () => {
+  const maybe = [
+    ["out-only", `out 500 ${USDC}`],
+    ["in-only", `in 500 ${USDC}`],
+    ["not-known", `out 500 ${USDC}`, `in 5 ${USDS}`, "in 495 0xunknownshare"],
+    // The source does not tell the contract.
+    ["not-told", `out 500 ${USDC}`, `in 5 ${USDS}`, "in 495"],
+    ["change", `out 500 ${USDC}`, `in 5 ${USDC}`],
+    ["same-coin", `out 500 ${USDC}`, `in 499 ${USDC}`],
+    ["reward", `out 500 ${USDC}`, `in 2 ${USDS}`],
+    ["change-and-reward", `out 1000 ${USDC}`, `in 990 ${USDC}`, `in 2 ${USDS}`],
+    ["too-little", `out 500 ${USDC}`, `in 474.99 ${USDS}`],
+    ["too-much", `out 500 ${USDC}`, `in 525.01 ${USDS}`],
+  ].map(([hash = "", ...moved]) => ({ ...transaction("deposit", ...moved), hash }));
+  expect(found(...maybe)).toEqual({
+    transfers: [],
+    unmatched: maybe.map(({ hash }) => hash),
+  });
 });
 
 it("a transaction that failed or waits is no transfer", () => {
