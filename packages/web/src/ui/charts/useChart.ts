@@ -23,7 +23,7 @@ export function useReading(count: number, nearest: (x: number) => number) {
   // The period may have changed to a shorter one under a resting pointer.
   const index = active === null ? null : Math.min(active, last);
 
-  function read(event: PointerEvent<SVGSVGElement>) {
+  function read(event: PointerEvent) {
     setActive(nearest(event.clientX - event.currentTarget.getBoundingClientRect().left));
   }
 
@@ -50,7 +50,7 @@ export function useReading(count: number, nearest: (x: number) => number) {
   return {
     /** Null: none is read. */
     index,
-    /** For the `svg`, which is a `slider`. */
+    /** For what is a `slider`: the `svg`, or what lies over a canvas. */
     handlers: {
       tabIndex: 0,
       onPointerDown: read,

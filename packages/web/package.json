@@ -17,6 +17,7 @@
     "@tanstack/react-router": "catalog:",
     "d3-array": "catalog:",
     "d3-time": "catalog:",
+    "lightweight-charts": "catalog:",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

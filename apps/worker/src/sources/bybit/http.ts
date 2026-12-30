@@ -26,7 +26,19 @@ const REFUSALS: Record<number, string> = {
   33004: "the API key has expired",
 };
 
-const Answer = z.object({ retCode: z.number(), result: z.unknown() });
+/** Bybit has never had the pair. */
+export class UnknownPair extends SourceRefused {
+  override name = "UnknownPair";
+}
+/** The code alone is of anything wrong in a request. Only compared: `retMsg` is never shown. */
+const isUnknownPair = (retCode: number, retMsg?: string) =>
+  retCode === 10001 && retMsg === "Not supported symbols";
+
+const Answer = z.object({
+  retCode: z.number(),
+  retMsg: z.string().optional(),
+  result: z.unknown(),
+});
 /** Open to everyone, unless the headers sign it. Throws a `SourceError`. */
 export async function ask<T>(
   base: string,
@@ -53,10 +65,11 @@ export async function ask<T>(
 
   const answer = Answer.safeParse(json(text));
   if (!answer.success) throw new SourceError(`${who} answered HTTP ${status}`);
-  const { retCode, result } = answer.data;
+  const { retCode, retMsg, result } = answer.data;
   if (retCode === 10006) throw new SourceBusy(`${who}: ${REFUSALS[retCode]} (${retCode})`);
   // A clock that is off is set right soon; the rest stays as it is.
-  const Refusal = retCode === 10002 ? SourceError : SourceRefused;
+  const Refusal =
+    retCode === 10002 ? SourceError : isUnknownPair(retCode, retMsg) ? UnknownPair : SourceRefused;
   if (retCode !== 0)
     throw new Refusal(`${who}: ${REFUSALS[retCode] ?? "the request was refused"} (${retCode})`);
 

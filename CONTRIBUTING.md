@@ -28,7 +28,7 @@ Open http://localhost:5180: the whole app with a made-up portfolio. It needs no 
 
 ## How it works
 
-Once an hour, or when you press "Refresh", the Worker asks the sources and stores what they say. The dashboard and Claude Code read only what is stored.
+Once an hour, or when you press "Refresh", the Worker asks the sources and stores what they say. The dashboard and Claude Code read only what is stored; only the chart of a coin's price is asked for when it is opened.
 
 ```
  every hour, "Refresh"

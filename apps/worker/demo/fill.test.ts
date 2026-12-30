@@ -1,4 +1,4 @@
-import { Assets } from "@stackwatch/contract/assets";
+import { AssetPrices, Assets } from "@stackwatch/contract/assets";
 import { Capital } from "@stackwatch/contract/capital";
 import {
   Portfolio,
@@ -84,6 +84,12 @@ it("the demo has all of its screens and no warning", async () => {
   ]);
   const { assets } = Assets.parse(await read("assets"));
   expect(assets.filter(({ tradesQty, stale }) => tradesQty !== null || stale)).toEqual([]);
+
+  // Of the exchange, and of what is off it; the buys of the demo are on the candles of their days.
+  const eth = AssetPrices.parse(await read("assets/ETH/prices?period=All")).points;
+  expect(eth.flatMap(({ trades }) => trades.map(({ side }) => side))).toHaveLength(8);
+  const dollar = AssetPrices.parse(await read("assets/sUSDS/prices?period=1M")).points;
+  expect(dollar.map(({ candle }) => candle)).toEqual(Array.from({ length: 181 }, () => null));
 
   const { points } = PortfolioHistory.parse(await read("portfolio/history?period=All"));
   expect(points.length).toBeGreaterThan(50);

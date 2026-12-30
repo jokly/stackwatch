@@ -1,5 +1,6 @@
 import { decimal } from "@stackwatch/core/common/decimal";
 import { type Services, services } from "../src/services.ts";
+import { candlesOf, lineOf } from "./charts.ts";
 import { exchangeAt } from "./exchange.ts";
 import { COLD, DAY, moneyAt, REWARD, timeOf, WALLET } from "./portfolio.ts";
 import { priceOf, TRADED } from "./prices.ts";
@@ -18,11 +19,14 @@ const EVENING = 23 * HOUR + 5 * 60_000;
  */
 export function demoAt(env: Env, now: number, start: number): Services {
   globalThis.fetch = async (input) => {
-    const { host, pathname } = new URL(input instanceof Request ? input.url : input);
+    const { host, pathname, searchParams } = new URL(input instanceof Request ? input.url : input);
     if (host === "eth.drpc.org") {
       const rate = decimal(savingsPrice(now, start)).shiftedBy(18).toFixed();
       return Response.json({ result: `0x${BigInt(rate).toString(16).padStart(64, "0")}` });
     }
+    if (pathname === "/v5/market/kline") return Response.json(candlesOf(searchParams, now, start));
+    if (pathname.startsWith("/chart/"))
+      return Response.json(lineOf(pathname.slice("/chart/".length), searchParams, start));
     if (pathname !== "/v5/market/tickers")
       throw new Error(`a request to ${host}: the demo does not reach the network`);
     const list = TRADED.map((asset) => ({

@@ -67,3 +67,101 @@ test("a coin off Bybit's spot is in the total at the price of its contract", asy
   const table = page.getByRole("table", { name: "Assets" });
   await expect(table.getByRole("row", { name: /BOGUS/ })).toContainText("$2.00");
 });
+
+test("the chart of a price is read by a tap and the keys, with the trades on it", async ({
+  browser,
+  site,
+  sources,
+  db,
+}) => {
+  const DAY = 24 * 3_600_000;
+  const today = Math.floor(Date.now() / DAY) * DAY;
+  const add = db.prepare(
+    `INSERT INTO trades (account_id, source, asset, side, qty, price_usd, quote_asset, fee_qty, fee_asset, fee_usd, ts)
+     VALUES ('bybit', 'bybit', 'SOL', ?, ?, '200', 'USDT', '0', 'USDT', '0', ?)`,
+  );
+  await db.batch([
+    ...bybitLoaded(db),
+    add.bind("buy", "1.5", today - DAY + 3_600_000),
+    add.bind("buy", "2.5", today - DAY + 7_200_000),
+    add.bind("sell", "3", today - 3 * DAY),
+  ]);
+  const list = Array.from({ length: 30 }, (_, i) =>
+    [today - i * DAY, 200 - i, 205 - i, 190 - i, 201 - i, 1, 1].map(String),
+  );
+  sources["/v5/market/kline"] = { retCode: 0, result: { list } };
+
+  const context = await browser.newContext({
+    baseURL: site.url,
+    hasTouch: true,
+    timezoneId: "UTC",
+    viewport: { width: 320, height: 640 },
+  });
+  const page = await context.newPage();
+  const outside: string[] = [];
+  page.on("request", (request) => {
+    const { origin } = new URL(request.url());
+    if (origin !== new URL(site.url).origin && origin !== "null") outside.push(request.url());
+  });
+  await page.goto("/assets/coin/SOL");
+  const chart = page.getByRole("slider", { name: "Price of SOL" });
+  await expect(chart).toHaveAttribute("aria-valuemax", "29");
+  await expect(chart).toHaveAttribute("aria-valuetext", /: \$201\.00$/);
+
+  await chart.press("ArrowLeft");
+  const readout = page.getByText("Bought 1.5 at $200.00");
+  await expect(readout).toBeVisible();
+  await expect(chart).toHaveAttribute(
+    "aria-valuetext",
+    /: \$200\.00; Bought 1\.5 at \$200\.00, .*01:00; Bought 2\.5 at \$200\.00, .*02:00$/,
+  );
+  await chart.press("Escape");
+  await expect(readout).toBeHidden();
+
+  // What a tap reads stays after the finger is gone, until a tap elsewhere.
+  await chart.tap({ position: { x: 2, y: 100 } });
+  await expect(chart).toHaveAttribute("aria-valuenow", "0");
+  await expect(page.getByText("$172.00")).toBeVisible();
+  await page.getByRole("heading", { name: "Price", exact: true }).tap();
+  await expect(page.getByText("$172.00")).toBeHidden();
+
+  // The address of the app and the coin are not told to who made the library.
+  const logo = page.getByTitle("Charting by TradingView");
+  await expect(logo).toHaveAttribute("href", "https://www.tradingview.com/");
+  await logo.click({ trial: true });
+
+  await page.getByRole("button", { name: "Hide amounts" }).click();
+  await chart.press("ArrowLeft");
+  await expect(page.getByText("Bought **** at $200.00")).toHaveCount(2);
+  expect(await page.evaluate("document.documentElement.scrollWidth")).toBe(320);
+  expect(outside).toEqual([]);
+  await context.close();
+});
+
+test("the chart of a coin taken off Bybit says so, and stays when a later request fails", async ({
+  page,
+  sources,
+  db,
+}) => {
+  await db.batch(bybitLoaded(db));
+  const DAY = 24 * 3_600_000;
+  const last = Date.UTC(2026, 4, 28);
+  const list = Array.from({ length: 30 }, (_, i) =>
+    [last - i * DAY, 200 - i, 205 - i, 190 - i, 201 - i, 1, 1].map(String),
+  );
+  sources["/v5/market/kline"] = { retCode: 0, result: { list } };
+  await page.goto("/assets/coin/SOL");
+  const chart = page.getByRole("slider", { name: "Price of SOL" });
+  await expect(chart).toHaveAttribute("aria-valuetext", "May 28, 2026: $201.00");
+  await expect(page.getByText("Last price on Bybit: May 2026")).toBeVisible();
+
+  delete sources["/v5/market/kline"];
+  // As when a person comes back to the tab.
+  await page.evaluate("window.dispatchEvent(new Event('visibilitychange'))");
+  const error = page.getByRole("alert").filter({ hasText: "Could not load the prices" });
+  await expect(error).toBeVisible();
+  await expect(chart).toBeVisible();
+  await page.getByRole("radio", { name: "1W" }).click();
+  await expect(chart).toBeHidden();
+  await expect(error).toBeVisible();
+});

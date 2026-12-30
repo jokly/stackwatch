@@ -45,4 +45,4 @@ There is no store (Zustand, Redux, a context of our own): nothing needs one. Tak
 - `react-hook-form` with `zodResolver` and the schema from `contract`: the same one checks the request in the Worker. `register` works with our `Input` and `AmountInput`; `Segmented` and `Select` need a `Controller`.
 - `screens/shared/form.tsx`: `submit` puts what the server refused (422) at its field, `FormError` shows the rest, `FormActions` are the buttons. The rules are the server's: the dashboard does not repeat them.
 
-Tables and charts are ours (`DataTable`, `ValueChart`, `LineChart`, `BarChart`, `ShareChart`): no library for them.
+Tables and charts are ours (`DataTable`, `ValueChart`, `LineChart`, `BarChart`, `ShareChart`): no library for them. One exception: `PriceChart`, candles with marks of trades, is drawn by Lightweight Charts. Import it only lazily, as `screens/assets/PriceHistory.tsx` does: the library is in a chunk of its own.

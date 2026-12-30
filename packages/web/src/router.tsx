@@ -104,7 +104,7 @@ function Broken({ error }: ErrorComponentProps) {
   );
 }
 
-/** Without one each screen has its own: a week of the value, a month of the income. */
+/** Without one each screen has its own: a week of the value, a month of the income, three of a price. */
 const PeriodSearch = z.object({ period: HistoryPeriod.optional().catch(undefined) });
 
 /** The line of "Overview": the value when there is none. */
@@ -145,7 +145,12 @@ const screens = [
     component: TradesScreen,
   }),
   // Under a word of its own: a coin may be called anything, also TRADES.
-  createRoute({ ...inApp, path: "/assets/coin/$asset", component: CoinScreen }),
+  createRoute({
+    ...inApp,
+    path: "/assets/coin/$asset",
+    validateSearch: PeriodSearch,
+    component: CoinScreen,
+  }),
   createRoute({ ...inApp, path: "/capital", component: CapitalScreen }),
   createRoute({ ...inApp, path: "/settings", component: SettingsScreen }),
   // Any other address, within the frame.

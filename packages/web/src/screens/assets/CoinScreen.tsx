@@ -19,12 +19,13 @@ import { Moves } from "../shared/Moves.tsx";
 import { Parts } from "../shared/Parts.tsx";
 import { NoSnapshot, SnapshotNotice, SnapshotStatus } from "../shared/Snapshot.tsx";
 import { TradeTable } from "../shared/TradeTable.tsx";
+import { PriceHistory } from "./PriceHistory.tsx";
 
 const route = getRouteApi("/app/assets/coin/$asset");
 
 type Position = AssetDetail["positions"][number];
 
-/** A coin's card: what "Assets" says of it, where it lies, its trades and moves. */
+/** A coin's card: what "Assets" says of it, its price, where it lies, its trades and moves. */
 export function CoinScreen() {
   const { asset } = route.useParams();
   const snapshot = useQuery(latestSnapshotQuery);
@@ -69,6 +70,7 @@ export function CoinScreen() {
           {coin.data && <Summary coin={coin.data} />}
         </>
       )}
+      <PriceHistory key={asset} asset={asset} />
       {coin.data && coin.data.positions.length > 0 && (
         <Places asset={asset} positions={coin.data.positions} />
       )}

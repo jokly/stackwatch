@@ -15,7 +15,7 @@ What a screen is made of. All of it is on one page: `pnpm dev`, then `/design` (
 
 - A screen is put together from `ui/`. Look in the table below before you write markup for a look; what is missing becomes a component or a variant there, not a one-off in the screen. No second library of components, charts or icons (icons: `lucide-react`).
 - Only names from the theme. Tailwind's own colours, sizes, radii and shadows are off: `text-red-500`, `text-sm` or `rounded-lg` does nothing. No `[#…]` and no `style` for a look; a value that is missing is added to the theme and to `/design`.
-- `gain` and `loss` are the sign of a change in money (`loss` also an error), `warn` is data that is old, partial or does not add up, `lume` is what is live, selected or focused. None of them decorates or marks a category: a sale is not a loss. A sign, an icon or a word always stands next to the colour.
+- `gain` and `loss` are the sign of a change in money (`loss` also an error), `warn` is data that is old, partial or does not add up, `lume` is what is live, selected or focused. None of them decorates or marks a category: a sale is not a loss. One exception: on `PriceChart` a B is green and an S red, as traders read them. A sign, an icon or a word always stands next to the colour.
 - Amounts and ratios stay text from the API to the component: `format.ts`, `Money`, `Change`, `Allocation`, `ValueChart` and the `sort` of a column take `"48217.364"`, not a number. The dashboard calculates none of them: a total, a share or a PnL that is missing is added to the API. `Number()` only for what is drawn, put in order or put away (a row under $1).
 - A number goes through `format.ts`, `Money` or `Change`: the private mode hides an amount or a quantity there, and only there. Nothing to show is a `Dash`, never a zero. One `Money size="hero"` per screen.
 - Numbers in a column: right, class `num` (DataTable does both).
@@ -36,6 +36,7 @@ What a screen is made of. All of it is on one page: `pnpm dev`, then `/design` (
 | The value over time | `ValueChart`; `signed` for one that goes below zero, as the PnL |
 | What grew better from the same start, in percents | `LineChart`: `ink` for the line it is about, the names and the numbers above; on a phone there are no names at the lines |
 | What each day, week or month brought | `BarChart` |
+| The price of a coin, with its buys and sells | `PriceChart`, loaded lazily: `frontend.md`. A candle up is `gain`, down is `loss`; so are its marks, B and S |
 | How the parts of a whole moved | `ShareChart`, in the colours of `Allocation` |
 | What the portfolio consists of | `Allocation` |
 | One number with its name: cost, profit | `Stat` |
@@ -58,7 +59,7 @@ What a screen is made of. All of it is on one page: `pnpm dev`, then `/design` (
 |---|---|
 | Loading | `Skeleton` in the size of the content, `loadingRows` of a table |
 | Nothing yet | `Empty` with the action that fills it |
-| The request failed | `Notice tone="error"` with "Try again" |
+| The request failed | `Notice tone="error"` with "Try again"; the price of a coin that came before stays under it (`Loaded keep`) |
 | A partial snapshot | `SnapshotStatus partial`, `Notice tone="warn"` that names the source, `carried` on the values, `partial` on the chart's points |
 | The trade history is loading | `Notice tone="info"` that says up to when |
 | The quantity differs from the trades | A triangle in the table, `Notice tone="warn"` |

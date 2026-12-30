@@ -96,6 +96,9 @@ it("opens the chain and the contract of a deposit of a wallet, under its other d
     "SSkysUSDS · Main",
   );
   const table = within(screen.getByRole("table", { name: "Deposits" }));
+  expect(table.getByRole("link", { name: "sUSDS" }).getAttribute("href")).toBe(
+    "/assets/coin/sUSDS",
+  );
   await userEvent.click(
     table.getByRole("button", { name: "Details of USDT in Flexible Savings, Bybit Earn" }),
   );

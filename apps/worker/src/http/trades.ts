@@ -8,25 +8,18 @@ import {
   TradesQuery,
 } from "@stackwatch/contract/trades";
 import { decimal } from "@stackwatch/core/common/decimal";
-import { type Context, Hono } from "hono";
-import type { z } from "zod";
+import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { Services } from "../services.ts";
 import type { TradePlace } from "../use-cases/trades.ts";
 import { body } from "./body.ts";
+import { queryOf } from "./query.ts";
 
 /** A place in the list as the address, and the tool of MCP, has it: `<time>-<id>`. */
 export const placeText = ({ at, id }: TradePlace) => `${at}-${id}`;
 export function placeOf(text: string): TradePlace {
   const [at, id] = text.split("-");
   return { at: Number(at), id: Number(id) };
-}
-
-function queryOf<T>(shape: z.ZodType<T>, c: Context): T {
-  const query = shape.safeParse(c.req.query());
-  if (query.success) return query.data;
-  const where = query.error.issues[0]?.path.join(".");
-  throw new HTTPException(400, { message: `Wrong in the address: ${where}` });
 }
 
 export const tradeRoutes = ({ trades }: Pick<Services, "trades">) =>
