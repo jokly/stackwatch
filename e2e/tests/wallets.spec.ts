@@ -98,7 +98,7 @@ test("the chain and the contract of a deposit are on its screens and in MCP", as
   await expect(deposits.getByRole("rowheader", { name: /Morpho/ })).toHaveText(
     "MMorphoUSDC · Main",
   );
-  await expect(deposits.getByRole("link")).toHaveCount(0);
+  await expect(deposits.getByRole("link", { name })).toHaveCount(0);
   await deposits.getByRole("button", { name: "Details of USDC in Morpho, Main" }).click();
   await expect(deposits.getByRole("listitem")).toHaveText(["Base · Steakhouse Prime USDC1,000"]);
   await expect(deposits.getByRole("link", { name })).toHaveAttribute("href", url);

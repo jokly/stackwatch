@@ -26,6 +26,12 @@ const REFUSALS: Record<number, string> = {
   33004: "the API key has expired",
 };
 
+/** Bybit does not know something in the request, as a pair it has never had. */
+export class UnknownParameter extends SourceRefused {
+  override name = "UnknownParameter";
+}
+const UNKNOWN = 10001;
+
 const Answer = z.object({ retCode: z.number(), result: z.unknown() });
 /** Open to everyone, unless the headers sign it. Throws a `SourceError`. */
 export async function ask<T>(
@@ -56,7 +62,8 @@ export async function ask<T>(
   const { retCode, result } = answer.data;
   if (retCode === 10006) throw new SourceBusy(`${who}: ${REFUSALS[retCode]} (${retCode})`);
   // A clock that is off is set right soon; the rest stays as it is.
-  const Refusal = retCode === 10002 ? SourceError : SourceRefused;
+  const Refusal =
+    retCode === 10002 ? SourceError : retCode === UNKNOWN ? UnknownParameter : SourceRefused;
   if (retCode !== 0)
     throw new Refusal(`${who}: ${REFUSALS[retCode] ?? "the request was refused"} (${retCode})`);
 

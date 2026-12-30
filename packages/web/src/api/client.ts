@@ -13,7 +13,8 @@ export class ServerError extends Error {
 }
 
 async function errorOf(response: Response): Promise<ServerError> {
-  if (response.status >= 500) return new ServerError(response.status);
+  // 502: a source did not answer, and the message says which. Of the rest there is nothing to tell.
+  if (response.status >= 500 && response.status !== 502) return new ServerError(response.status);
   const refused = Refused.partial({ fields: true }).safeParse(
     await response.json().catch(() => null),
   );

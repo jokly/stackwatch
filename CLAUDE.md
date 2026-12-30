@@ -26,7 +26,7 @@ A self-hosted tracker of one person's crypto portfolio: exchanges (Bybit so far,
 - Read-only access to every source. No private keys or seed phrases, only public addresses.
 - Secrets live in Worker secrets and, on this machine, in `.dev.vars` (not in git). Logs hold no keys and no whole answers of an exchange.
 - What comes from outside (a source's answer, a request body, the server's answer in the dashboard) is checked with a zod schema.
-- The dashboard and MCP read only D1, never a source.
+- The dashboard and MCP read only D1, never a source. One exception: the price chart of a coin (`use-cases/priceHistory.ts`) asks Bybit or DefiLlama through the Worker while it is open, and stores nothing.
 
 ## Packages
 

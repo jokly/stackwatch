@@ -3,7 +3,9 @@ import {
   ago,
   axisChange,
   axisMoney,
+  axisPrice,
   dateTime,
+  hideAmounts,
   money,
   moneyChange,
   percentChange,
@@ -63,6 +65,7 @@ it("gives the labels of an axis the decimals its step needs", () => {
   expect(axisMoney(10_000, 60_000)(50_000)).toBe("$50K");
   expect(axisMoney(200, 1000)(800)).toBe("$800");
   expect(axisMoney(50_000, 1_300_000)(1_250_000)).toBe("$1.25M");
+  expect([100, 102.5].map(axisPrice(2.5, 118))).toEqual(["$100.0", "$102.5"]);
 });
 
 it("writes the time on a 24-hour clock", () => {
@@ -94,4 +97,11 @@ it("shortens an address to its ends", () => {
 it("gives an axis of changes signs and the decimals its step needs", () => {
   expect([0.05, 0, -0.1].map(axisChange(0.05))).toEqual(["+5%", "0%", "−10%"]);
   expect(axisChange(0.005)(-0.005)).toBe("−0.5%");
+});
+
+it("hides the labels of amounts in the private mode, not of prices", () => {
+  hideAmounts(true);
+  const labels = [axisMoney(200, 1000)(800), axisPrice(0.000002, 0.00002)(0.000012)];
+  hideAmounts(false);
+  expect(labels).toEqual(["", "$0.000012"]);
 });

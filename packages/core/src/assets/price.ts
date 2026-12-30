@@ -1,4 +1,5 @@
 import { type Decimal, ZERO } from "../common/decimal.ts";
+import { CHAINS } from "./chain.ts";
 
 const DAY = 24 * 3_600_000;
 /** A price this old is of a market that is gone. */
@@ -18,6 +19,32 @@ export type PriceLink = { asset: string; token: Contract | null; checkedAt: numb
 /** The token to ask the price of. Into DefiLlama's address as it is, so nothing but letters and digits. */
 export const tokenOf = (contracts: Contract[]): Contract | null =>
   contracts.find(({ contract }) => /^[A-Za-z0-9]+$/.test(contract)) ?? null;
+
+type InWallet = {
+  asset: string;
+  parts?: { chain: string; contract?: string | null | undefined }[] | null;
+};
+/**
+ * The contract of an asset by what is known already: the records of the chains, then the positions of
+ * the wallets, then what an exchange has told.
+ */
+export function knownContract(
+  asset: string,
+  positions: InWallet[],
+  links: PriceLink[],
+): Contract | null {
+  const recorded = Object.entries(CHAINS).flatMap(([chain, { contracts }]) =>
+    Object.entries(contracts).flatMap(([contract, name]) =>
+      name === asset ? { chain, contract } : [],
+    ),
+  );
+  const held = positions
+    .filter((position) => position.asset === asset)
+    .flatMap(({ parts }) => parts ?? [])
+    .flatMap(({ chain, contract }) => (contract ? { chain, contract } : []));
+  const linked = links.flatMap((link) => (link.asset === asset && link.token ? link.token : []));
+  return tokenOf([...recorded, ...held, ...linked]);
+}
 
 /** As DefiLlama asks and answers: `ethereum:0x…`, in the letters the exchange gave. */
 export const keyOf = ({ chain, contract }: Contract): string => `${chain}:${contract}`;

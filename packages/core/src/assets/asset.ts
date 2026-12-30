@@ -23,4 +23,7 @@ export const STABLES = [
   "GHO",
 ];
 
+/** The coin whose price it has: BYUSDT is USDT, one for one. */
+export const pricedAs = (asset: string): string => (asset === "BYUSDT" ? "USDT" : asset);
+
 export const isStable = (asset: string): boolean => STABLES.includes(asset);

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import type { StableDeposit } from "../../api/stables.ts";
 import { percent, quantity } from "../../format.ts";
 import { Asset } from "../../ui/Asset.tsx";
@@ -14,7 +15,18 @@ const COLUMNS: Column<StableDeposit>[] = [
     cell: ({ protocol, asset, account, qty }) => (
       <Asset
         symbol={protocol}
-        name={`${asset} · ${account}`}
+        name={
+          <>
+            <Link
+              to="/assets/coin/$asset"
+              params={{ asset }}
+              className="text-ink-soft underline underline-offset-4 hover:text-ink"
+            >
+              {asset}
+            </Link>{" "}
+            · {account}
+          </>
+        }
         badge={qty === "0" && <Badge>Closed</Badge>}
       />
     ),

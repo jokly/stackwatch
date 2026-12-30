@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { HistoryPeriod } from "./portfolio.ts";
 
 // Money, quantities and ratios are text with every digit. A ratio of 0.0412 is 4.12%.
 
@@ -87,3 +88,35 @@ export const AssetDetail = z.object({
   ),
 });
 export type AssetDetail = z.infer<typeof AssetDetail>;
+
+/** What `GET /api/assets/<asset>/prices` takes in its address. */
+export const PricesQuery = z.object({ period: HistoryPeriod });
+
+/**
+ * `GET /api/assets/<asset>/prices?period=`: how the price moved, oldest first, up to now or to the last
+ * price of a coin that is not traded any more. Asked of Bybit or DefiLlama at each request: 502 when
+ * the source does not answer. Empty: nobody has a price of the coin in the period.
+ */
+export const AssetPrices = z.object({
+  points: z.array(
+    z.object({
+      /** The start of a candle, or the moment of a price: an hour apart in 1W, 4 in 1M, a week in All, else a day. */
+      at: z.number(),
+      /** Of a candle, its last one. */
+      priceUsd: z.string(),
+      /** Null for every point where the source tells only one price: a line. */
+      candle: z.object({ openUsd: z.string(), highUsd: z.string(), lowUsd: z.string() }).nullable(),
+      /** The orders from this point to the next one, oldest first, without rewards. */
+      trades: z.array(
+        z.object({
+          id: z.number(),
+          side: z.enum(["buy", "sell"]),
+          at: z.number(),
+          qty: z.string(),
+          priceUsd: z.string(),
+        }),
+      ),
+    }),
+  ),
+});
+export type AssetPrices = z.infer<typeof AssetPrices>;

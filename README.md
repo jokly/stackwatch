@@ -54,14 +54,14 @@ Each part is optional.
 | Wallets on Ethereum and Base | coins, deposits in DeFi protocols, loans and rewards, by the public address, as [Zerion](https://zerion.io) tells them |
 | Written down by hand | balances kept elsewhere, trades, rewards, transfers of deposits, money in a bank or in cash |
 
-What is in a wallet has Zerion's prices. All the rest has Bybit's public ones, which need no account; a coin on Bybit that has no price there gets one from [DefiLlama](https://defillama.com). The income of sUSDS is counted by the rate its contract tells, asked of a public Ethereum node ([dRPC](https://drpc.org)), which needs no key.
+What is in a wallet has Zerion's prices. All the rest has Bybit's public ones, which need no account; a coin on Bybit that has no price there gets one from [DefiLlama](https://defillama.com). The chart of a coin's price comes from the same two. The income of sUSDS is counted by the rate its contract tells, asked of a public Ethereum node ([dRPC](https://drpc.org)), which needs no key.
 
 ## Screens
 
 | Screen | Shows |
 |---|---|
 | Overview | the total; what you have earned over 24 hours, 7 and 30 days, and which assets brought it; the PnL of your coins; the income of your stablecoins; charts of the value, the PnL and the performance next to BTC and ETH; the allocation by kind, asset and place |
-| Assets | quantity, price, value, average buy price and PnL of each coin; a card of each one with where it is (in a wallet, with the chain and a link to the contract), its trades and its moves; all the trades on a tab of their own |
+| Assets | quantity, price, value, average buy price and PnL of each coin; a card of each one with a chart of its price and your buys and sells on it, where it is (in a wallet, with the chain and a link to the contract), its trades and its moves; all the trades on a tab of their own |
 | Stables | stablecoins in deposits and idle, the income by day, week or month, the APY of each deposit, the chain and the contract of one in a wallet, what was put in and taken out |
 | Capital | crypto together with the money you keep elsewhere, written down once a month: how much the coins and the deposits have brought, and how much you saved |
 | Settings | how the last sync went, when the API key expires, your wallets, the balances you write down by hand |
@@ -103,13 +103,13 @@ flowchart TB
   worker --> token{{"MCP_TOKEN<br>a password"}} --> claude["Claude Code"]
 ```
 
-The Worker asks the sources once an hour, or when you press "Refresh", and stores what they say. The dashboard and Claude Code see only what is stored. How the code is laid out: [`CONTRIBUTING.md`](CONTRIBUTING.md#how-it-works).
+The Worker asks the sources once an hour, or when you press "Refresh", and stores what they say. The dashboard and Claude Code see only what is stored, but for the chart of a coin's price: the Worker asks for it while you have the coin open. How the code is laid out: [`CONTRIBUTING.md`](CONTRIBUTING.md#how-it-works).
 
 ## Security and your data
 
 - **It only reads.** The API key of the exchange is one that can only read; "Settings" warns if yours can do more. Of a wallet it takes only the public address.
 - **Your data is in your account.** The history is in your D1 database, the keys are in the secrets of your Worker. There is no server of ours and no analytics.
-- **What the sources learn.** Zerion gets the addresses of your wallets. DefiLlama gets the contracts of the coins it is asked to price, with no amounts. The Ethereum node (dRPC) gets the contract of sUSDS, only while you hold it, with no address or amount of yours. If you connect Claude Code, what it asks for goes to Anthropic.
+- **What the sources learn.** Zerion gets the addresses of your wallets. DefiLlama gets the contracts of the coins it is asked to price, with no amounts. When you open a coin, Bybit gets its name, or DefiLlama its contract, for the chart of the price. The Ethereum node (dRPC) gets the contract of sUSDS, only while you hold it, with no address or amount of yours. If you connect Claude Code, what it asks for goes to Anthropic.
 - **The login is Cloudflare Access.** The app has no login of its own: whoever Access lets in sees everything. That is why the installation closes the address before the first deploy, and checks it after.
 - **Two paths are open without that login.** `/mcp` is closed by a token of its own. `/public` is open to everyone and holds only the pictures of the app: its icons and the one an iPhone shows while it opens.
 
@@ -131,4 +131,4 @@ Fixes, new exchanges and better words are welcome: [`CONTRIBUTING.md`](CONTRIBUT
 
 ## License
 
-[AGPL-3.0](LICENSE)
+[AGPL-3.0](LICENSE). The price chart is drawn by [Lightweight Charts](https://github.com/tradingview/lightweight-charts) of TradingView: [`NOTICE`](NOTICE).

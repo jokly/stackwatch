@@ -35,6 +35,12 @@ export function assetOf({ chain, contract, symbol, verified }: Token): string {
     : `${name || "Token"} (${contract ? shortAddress(contract.toLowerCase()) : "unknown contract"})`;
 }
 
+/**
+ * Whether `assetOf` has put the contract into the name: what stands before it is a stranger's word,
+ * nothing to look a price up by. No coin of an exchange ends so.
+ */
+export const isNamedByContract = (asset: string): boolean => asset.endsWith(")");
+
 /** What a stranger calls a token, as plain text of one line. */
 export const nameOf = (text: string, longest: number): string =>
   text

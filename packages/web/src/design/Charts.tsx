@@ -2,6 +2,7 @@ import { money, moneyChange } from "../format.ts";
 import { PageHeader } from "../ui/AppShell.tsx";
 import { BarChart } from "../ui/charts/BarChart.tsx";
 import { ShareChart, type SharePoint } from "../ui/charts/ShareChart.tsx";
+import { type PricePoint, PriceChart } from "../ui/charts/PriceChart.tsx";
 import { LineChart, type LinePoint } from "../ui/charts/LineChart.tsx";
 import type { ValuePoint } from "../ui/charts/chartScale.ts";
 import { ValueChart } from "../ui/charts/ValueChart.tsx";
@@ -76,6 +77,34 @@ const GROWTH: LinePoint[] = Array.from({ length: 30 }, (_, i) => {
   };
 });
 
+const closeOf = (i: number) => 100 + i * 0.4 + wave(i, 5) * 6;
+const PRICES: PricePoint[] = Array.from({ length: 60 }, (_, i) => {
+  const [open, close] = [closeOf(i - 1), closeOf(i)];
+  const at = Date.parse(dayOf(59 - i));
+  const trade = { at: at + DAY / 2, qty: "1.5", priceUsd: String(close) };
+  return {
+    at,
+    priceUsd: String(close),
+    candle: {
+      openUsd: String(open),
+      highUsd: String(Math.max(open, close) + 1.5),
+      lowUsd: String(Math.min(open, close) - 1.5),
+    },
+    trades:
+      i === 12 || i === 40
+        ? [0, 1, 2].slice(i === 40 ? 2 : 0).map((id) => ({ ...trade, id, side: "buy" as const }))
+        : i === 30
+          ? [{ ...trade, id: 3, side: "sell" as const }]
+          : [],
+  };
+});
+const RATES = PRICES.map(({ at }, i): PricePoint => ({
+  at,
+  priceUsd: String(1.1 + i * 0.0001),
+  candle: null,
+  trades: [],
+}));
+
 /** The charts of a time: what is had, what each day brought, what it is made of. */
 export function Charts() {
   return (
@@ -94,6 +123,20 @@ export function Charts() {
         note="What grew better from the same start, in percents: the one it is about is thicker, in the colour of the text. The names above tell the whole period, or the point that is read. A gap: how it grew there is not known."
       >
         <LineChart label="Performance, example" lines={LINES} points={GROWTH} />
+      </Specimen>
+      <Specimen
+        title="Price chart"
+        from="PriceChart.tsx"
+        note="The price of a coin in candles: green where it went up, red where it went down. A green B under it is a buy, a red S over it a sell, with their number when there are several: a reading lists them. The one chart drawn by a library, with the logo its licence asks for."
+      >
+        <PriceChart label="Price, example" points={PRICES} unit="day" />
+      </Specimen>
+      <Specimen
+        title="Price chart, a line"
+        from="PriceChart.tsx"
+        note="Where the source tells only one price of a day."
+      >
+        <PriceChart label="Price of a dollar, example" points={RATES} unit="day" />
       </Specimen>
       <Specimen
         title="Bar chart"

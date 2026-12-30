@@ -1,8 +1,14 @@
-import type { AssetDetail, Assets } from "@stackwatch/contract/assets";
+import {
+  type AssetDetail,
+  type AssetPrices,
+  type Assets,
+  PricesQuery,
+} from "@stackwatch/contract/assets";
 import type { Holding } from "@stackwatch/core/portfolio/holding";
 import { Hono } from "hono";
 import type { Services } from "../services.ts";
 import { partsText } from "./parts.ts";
+import { queryOf } from "./query.ts";
 
 const rowOf = (holding: Holding) => ({
   asset: holding.asset,
@@ -19,7 +25,7 @@ const rowOf = (holding: Holding) => ({
   tradesQty: holding.tradesQty?.toFixed() ?? null,
 });
 
-export const assetRoutes = ({ assets }: Pick<Services, "assets">) =>
+export const assetRoutes = ({ assets, priceHistory }: Pick<Services, "assets" | "priceHistory">) =>
   new Hono()
     .get("/assets", async (c) => {
       const { historyComplete, assets: held } = await assets.list(Date.now());
@@ -46,4 +52,26 @@ export const assetRoutes = ({ assets }: Pick<Services, "assets">) =>
           parts: partsText(position.parts),
         })),
       } satisfies AssetDetail);
+    })
+    .get("/assets/:asset/prices", async (c) => {
+      const { period } = queryOf(PricesQuery, c);
+      const points = await priceHistory.of(c.req.param("asset"), period, Date.now());
+      return c.json({
+        points: points.map(({ at, priceUsd, candle, trades }) => ({
+          at,
+          priceUsd: priceUsd.toFixed(),
+          candle: candle && {
+            openUsd: candle.openUsd.toFixed(),
+            highUsd: candle.highUsd.toFixed(),
+            lowUsd: candle.lowUsd.toFixed(),
+          },
+          trades: trades.map((trade) => ({
+            id: trade.id,
+            side: trade.side,
+            at: trade.at,
+            qty: trade.qty.toFixed(),
+            priceUsd: trade.priceUsd.toFixed(),
+          })),
+        })),
+      } satisfies AssetPrices);
     });

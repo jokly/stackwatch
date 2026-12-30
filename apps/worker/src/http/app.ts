@@ -1,5 +1,6 @@
 import type { Refused } from "@stackwatch/contract/input";
 import { Refusal } from "@stackwatch/core/common/refusal";
+import { SourceError } from "@stackwatch/core/sync/source";
 import { Hono } from "hono";
 import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
@@ -42,6 +43,11 @@ export function httpApp(services: Services): Hono {
       return c.json({ error: error.message || "Bad request" }, error.status);
     if (error instanceof Refusal)
       return c.json({ error: error.message, fields: error.faults } satisfies Refused, 422);
+    // Its message is for the user. Only the prices of a chart are asked for while a person waits.
+    if (error instanceof SourceError) {
+      console.error(error.message);
+      return c.json({ error: error.message }, 502);
+    }
     console.error(error);
     return c.json({ error: "Something broke on the server" }, 500);
   });

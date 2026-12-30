@@ -84,19 +84,26 @@ function signed(value: string, format: Intl.NumberFormat): string {
 export const moneyChange = (value: string) => masked(signed(value, usd));
 export const percentChange = (ratio: string) => signed(ratio, ratio2);
 
+/** Whole but for the error of floating point. */
+const isWhole = (size: number) => Math.abs(size - Math.round(size)) < size * 1e-6;
+
 /**
- * Labels of an axis with this step: `$48K`, `$48.5K`, `$480`, all with the same decimals. Numbers
- * here: the marks of an axis are the chart's own, not amounts of the portfolio.
+ * Labels of an axis of prices with this step: `$48K`, `$48.5K`, `$480`, all with the same decimals.
+ * Numbers here: the marks of an axis are the chart's own, not amounts of the portfolio.
  */
-export function axisMoney(step: number, max: number): (value: number) => string {
+export function axisPrice(step: number, max: number): (value: number) => string {
   const [unit, suffix] = max >= 1e6 ? [1e6, "M"] : max >= 1e4 ? [1e3, "K"] : [1, ""];
-  const digits = Math.max(0, Math.ceil(-Math.log10(step / unit) - 1e-9));
+  // As many as write the step whole: of 2.5 one, of 20 none.
+  let digits = 0;
+  while (digits < 20 && !isWhole((step / unit) * 10 ** digits)) digits++;
   const format = number({ minimumFractionDigits: digits, maximumFractionDigits: digits });
-  // Hidden, an axis has no labels: `$****K` would still tell the size.
-  return (value) =>
-    amountsHidden
-      ? ""
-      : `${value < 0 ? MINUS : ""}$${format.format(Math.abs(value) / unit)}${suffix}`;
+  return (value) => `${value < 0 ? MINUS : ""}$${format.format(Math.abs(value) / unit)}${suffix}`;
+}
+
+/** The same of amounts. Hidden, the axis has no labels: `$****K` would still tell the size. */
+export function axisMoney(step: number, max: number): (value: number) => string {
+  const label = axisPrice(step, max);
+  return (value) => (amountsHidden ? "" : label(value));
 }
 
 /** Labels of an axis of changes with this step, a ratio: `+5%`, `−2.5%`, `0%`. Never hidden. */

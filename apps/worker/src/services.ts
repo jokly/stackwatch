@@ -32,6 +32,7 @@ import {
 } from "./use-cases/history.ts";
 import { type MoveUseCases, moveUseCases } from "./use-cases/moves.ts";
 import { type PortfolioUseCases, portfolioUseCases } from "./use-cases/portfolio.ts";
+import { type PriceHistoryUseCases, priceHistoryUseCases } from "./use-cases/priceHistory.ts";
 import { priceUseCases } from "./use-cases/prices.ts";
 import { rateUseCases } from "./use-cases/rates.ts";
 import { type SnapshotUseCases, snapshotUseCases } from "./use-cases/snapshots.ts";
@@ -51,6 +52,7 @@ export type Services = {
   history: HistoryUseCases;
   moves: MoveUseCases;
   portfolio: PortfolioUseCases;
+  priceHistory: PriceHistoryUseCases;
   snapshots: SnapshotUseCases;
   stables: StableUseCases;
   status: StatusUseCases;
@@ -80,6 +82,8 @@ export function services(
   const deposits = d1Deposits(db);
   const coins = coinUseCases(d1Coins(db));
   const prices = bybitMarket(env.BYBIT_API_BASE);
+  const tokens = defillama();
+  const links = d1PriceLinks(db);
   const histories = d1Histories(db);
   const imported = d1Trades(db);
   const trades = { ...imported, syncedTo: historySyncedTo(histories, TRADES, exchanges) };
@@ -115,6 +119,7 @@ export function services(
     }),
     moves,
     portfolio: portfolioUseCases({ snapshots, accounts, trades, deposits, payouts, transfers }),
+    priceHistory: priceHistoryUseCases({ market: prices, tokens, snapshots, links, trades }),
     snapshots: snapshotUseCases(snapshots, trades),
     stables: stableUseCases({ snapshots, history: deposits, payouts, transfers, accounts }),
     status: statusUseCases(exchanges, syncs, keys, known, walletSource, histories),
@@ -126,7 +131,7 @@ export function services(
       log: syncs,
       histories,
       coins,
-      offSpot: priceUseCases(d1PriceLinks(db), defillama()),
+      offSpot: priceUseCases(links, tokens),
       rates: rateUseCases(ethereum()),
       wallets,
       transfers: transferImport(walletSource, d1FoundTransfers(db), syncs),
